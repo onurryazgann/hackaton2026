@@ -1,10 +1,10 @@
 # Google yol ve uydu haritası
 
-Bu mod, Google Maps JavaScript API ile Karabük merkezini haritada **göstermek** içindir. Google görüntüsünün pikseli indirilmez, önbelleğe alınmaz, SegFormer'a gönderilmez. Analiz sadece yerel izinli Konarı Köyü GeoTIFF dosyasını kullanır. Google görünümündeyken alan çizimi gizlenir; analiz için **Açık haritaya dön** ve **Pilot görüntüsüne git**.
+Google Maps JavaScript API yalnızca uydu/yol altlığını göstermek ve koordinatlı alan seçmek için kullanılır; pikselleri indirilmez veya modele gönderilmez. Konarı pilotunda izinli 0,3 m OAM ortofotosu üzerinde gerçek SegFormer çıkarımı, diğer bölgelerde ESA WorldCover 2021 açık sınıflamasından 10 m bölgesel özet çalışır. İki çıktı birbirinden açıkça ayrılır.
 
 ## Anahtarı edin ve çalıştır
 
-1. [Google Maps Demo Key sayfasından](https://developers.google.com/maps/documentation/javascript/demo-key) kişisel Google hesabınla deneme anahtarı al. Uygun hesaplar için fatura bilgisi gerektirmez, günlük sınırlıdır ve üretim amaçlı değildir. Verilmezse standart Google Cloud anahtarı, etkin Maps JavaScript API ve faturalandırma gerekir.
+1. [Google Maps Demo Key sayfasından](https://developers.google.com/maps/documentation/javascript/demo-key) kişisel Google hesabınla deneme anahtarı al. Uygun hesaplar için fatura bilgisi gerekmez; desteklenen API başına günlük 100 istek sınırı vardır ve üretim amaçlı değildir. Verilmezse standart Google Cloud anahtarı, etkin Maps JavaScript API ve faturalandırma gerekir.
 2. Anahtarı GitHub'a veya bu dosyaya yazma. PowerShell'de bu klasörde şu komutları çalıştır:
 
    ```powershell
@@ -16,8 +16,8 @@ Bu mod, Google Maps JavaScript API ile Karabük merkezini haritada **göstermek*
 
 Standart Cloud anahtarı kullanıyorsan Maps JavaScript API ile sınırlandır ve web sitesi yönlendirenleri arasına `http://127.0.0.1:8765/*` ve kullanacağın alan adını ekle. Tarayıcı anahtarları ağ isteklerinde görünür; sunucu ortam değişkeni anahtarı kaynak depodan uzak tutar, fakat HTTP yönlendiren ve API kısıtları yine gereklidir. Demo anahtarının izin verilen kullanımını ve erişilebilirliğini Google sayfasında doğrula.
 
-Google modunda harita görüntüsüyle yerel AI maskesini birleştirmiyoruz. Google'ın harita görsellerinin makine yorumlaması ve çevrimdışı döşeme çıkarımı ayrı kullanım kısıtlarına tabidir. Karabük merkez için gerçek AI analizi yapmak istersen ayrı izinli yüksek çözünürlüklü uydu/ortofoto verisi ve kaynak kaydı gerekir.
+Google uydu görüntüsünden arazi sınıfı türetilmez. Google Maps içerik koşulları görüntü analizi ve makine yorumlamasına izin vermez. Karabük merkezinde ve diğer illerde 10 m bölgesel sonuç kaldırım, yol gölgesi veya dikim yeri olarak yorumlanamaz; aynı ayrıntıda sonuç için ayrıca izinli yüksek çözünürlüklü ortofoto gerekir.
 
 ## Alan seçimi
 
-Google uydu ve yol görünümünde **Alan seç** düğmesine basıp haritada sürükleyerek dikdörtgen çizebilirsiniz. **Görünümü seç** o anda görünen harita sınırlarını seçer. Seçim koordinatları haritanın altında görünür ve açık haritaya geçince de korunur. Karabük merkez ve diğer pilot dışı alanlarda AI düğmesi devre dışı kalır. Konarı pilotu içinde seçim yaparsanız analiz yerel izinli GeoTIFF ile yapılır; Google görüntü pikselleri modele gönderilmez.
+Google uydu ve yol görünümünde **Alan seç** ile dikdörtgen çizin veya **Görünümü seç** kullanın. Konarı pilot sınırlarının içinde yerel SegFormer, diğer kara alanlarında ağdan ESA WorldCover 2021 verisi kullanılır. Büyük alanlar 10 m analiz sınırını aşarsa daha yakına zoom yapıp küçük alan seçin. ESA sınıflaması 2021 tarihlidir ve 10 m pikselleri yol/tekil ağaç düzeyinde güvenilir değildir. Harita altlığı olarak görünen Google görüntüsünün tarihi farklı olabilir.

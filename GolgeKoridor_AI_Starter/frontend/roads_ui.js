@@ -18,6 +18,7 @@ async function loadRoads(data,mine){
     const roads=await response.json();
     if(mine!==requestNumber)return;
     const features=roads.features;
+    window.onGoogleRoadsReady?.(roads);
     $('roadStatus').textContent=features.length?`${features.length} gerçek OSM yol kesimi · 10 m metrik tampon · %60 asgari geçerli alan. Skor, kalibre edilmemiş ihtiyaç göstergesidir.`:'Bu seçili görüntü alanında OSM yol geometrisi yok.';
     if(!features.length)return;
     roadLayer=L.geoJSON(roads,{style:f=>({color:roadColors[f.properties.priority_band],weight:5,opacity:.95}),
@@ -32,7 +33,7 @@ async function loadRoads(data,mine){
       const p=feature.properties;
       const button=document.createElement('button');
       button.type='button';button.textContent=`${p.length_m} m · ${p.priority_score===null?'veri yok':p.priority_score+'/100'}`;
-      button.addEventListener('click',()=>{showRoadDetail(feature);satelliteMap.fitBounds(L.geoJSON(feature).getBounds(),{padding:[40,40],maxZoom:19})});
+      button.addEventListener('click',()=>{showRoadDetail(feature);if(window.googleViewActive)window.focusGoogleRoad?.(feature);else satelliteMap.fitBounds(L.geoJSON(feature).getBounds(),{padding:[40,40],maxZoom:19})});
       $('roadList').append(button);
     }
   }catch(error){if(mine===requestNumber&&error.name!=='AbortError')$('roadStatus').textContent='Yol katmanı yüklenemedi: '+error.message}

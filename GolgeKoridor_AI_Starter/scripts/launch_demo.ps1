@@ -6,6 +6,11 @@ if (-not (Test-Path -LiteralPath $python)) {
     Write-Error 'Python ortami yok. Once setup.ps1 -Cuda calistirin.'
     exit 1
 }
+& $python -c "import importlib.util, sys; required=('uvicorn','fastapi','rasterio','torch','transformers','shapely','pyproj'); missing=[name for name in required if importlib.util.find_spec(name) is None]; print('Eksik Python paketleri: ' + ', '.join(missing) if missing else 'Python paketleri hazir'); sys.exit(bool(missing))"
+if ($LASTEXITCODE -ne 0) {
+    Write-Error 'Kurulum tamamlanmamis. Internet erisimi olan bir ortamda setup.ps1 -Cuda (GPU) veya setup.ps1 (CPU) calistirin; ag engelliyse setup.ps1 -WheelDir ile uyumlu wheel paketleri kullanin.'
+    exit 1
+}
 
 $expectedKey = [Environment]::GetEnvironmentVariable('GOOGLE_MAPS_API_KEY')
 $url = $null

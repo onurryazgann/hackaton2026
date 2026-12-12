@@ -10,6 +10,7 @@ function resetPlans() {
   clearTimeout(planTimer);
   planAnalysisId = null;
   planData = null;
+  window.onGooglePlansReady?.(null, null);
   if (planLayer) { satelliteMap.removeLayer(planLayer); planLayer = null; }
   $('planCards').replaceChildren();
   $('speciesList').replaceChildren();
@@ -40,6 +41,7 @@ function renderPlans() {
       .bindPopup(`${i+1}. koşullu aday<br>${p.species_alternative}<br>Yol kesimi: ${p.segment_id}<br>Saha onayı gerekli`).addTo(planLayer);
   }
   if ($('showPlans').checked) planLayer.addTo(satelliteMap);
+  window.onGooglePlansReady?.(planData, planStrategy);
   $('speciesList').replaceChildren();
   const heading = document.createElement('h4'); heading.textContent='Türkiye’de doğal yayılışı olan koşullu tür alternatifleri';
   $('speciesList').append(heading);

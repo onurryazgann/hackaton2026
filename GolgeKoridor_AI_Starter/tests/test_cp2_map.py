@@ -36,7 +36,7 @@ def test_crop_preserves_exact_display_bounds_and_rejects_invalid_extent():
     assert output_bounds == pytest.approx(bbox, abs=1e-8)
 
 
-def test_api_real_cuda_inference_and_nodata_accounting(tmp_path, monkeypatch):
+def test_api_real_inference_and_nodata_accounting(tmp_path, monkeypatch):
     if not (ROOT / 'data/imagery' / (main.PILOT_ID + '.tif')).exists():
         pytest.skip('Licensed private pilot raster is absent')
     monkeypatch.setattr(main, 'OUTPUT', tmp_path)
@@ -56,7 +56,8 @@ def test_api_real_cuda_inference_and_nodata_accounting(tmp_path, monkeypatch):
     response = client.post('/api/analyses', json={'bbox':b,'source_id':main.PILOT_ID})
     assert response.status_code == 200, response.text
     result = response.json()
-    assert result['device'] == 'cuda'
+    import torch
+    assert result['device'] == ('cuda' if torch.cuda.is_available() else 'cpu')
     assert result['crs'] == 'EPSG:3857'
     assert result['valid_pixels'] + result['nodata_pixels'] == result['width'] * result['height']
     assert sum(c['pixels'] for c in result['classes'].values()) == result['valid_pixels']

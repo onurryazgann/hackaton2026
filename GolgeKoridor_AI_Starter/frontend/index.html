@@ -24,19 +24,19 @@
       <p class="source-note">İl sınırları: geoBoundaries / OSM Boundaries, CC BY-SA 2.0. Fotoğraf: OpenAerialMap / Open Imagery Network, CC BY 4.0.</p>
     </aside>
     <section class="workspace">
-      <div class="workspace-head"><div><span class="eyebrow">02 / ANALİZ</span><h2 id="mapTitle">Konum seçin</h2><p id="mapSub">Sağ haritayı yakınlaştırıp pilot alanında bir dikdörtgen çizin.</p></div><span id="modelBadge" class="model-badge">Model kontrol ediliyor</span></div>
+      <div class="workspace-head"><div><span class="eyebrow">02 / ANALİZ</span><h2 id="mapTitle">Konum seçin</h2><p id="mapSub">Haritada istediğiniz bölgeyi seçin: Konarı pilotunda ayrıntılı, diğer yerlerde 10 m bölgesel analiz.</p></div><span id="modelBadge" class="model-badge">Model kontrol ediliyor</span></div>
       <div class="map-frame">
         <div id="googleMap" role="application" aria-label="Google yol veya uydu haritasi" hidden></div>
         <div id="satelliteMap" role="application" aria-label="Etkileşimli hava görüntüsü ve analiz haritası"></div>
         <div class="map-tools"><button id="drawArea" type="button">▱ Alan seç</button><button id="useView" type="button">Görünümü seç</button><button id="clearArea" type="button">Temizle</button><button id="offlineMode" type="button" aria-pressed="false">Çevrimdışı pilot</button><button id="googleSatellite" type="button" aria-pressed="false">Google uydu</button><button id="googleRoad" type="button" aria-pressed="false">Google yol</button><button id="openMap" type="button" hidden>Acik haritaya don</button></div>
-        <div class="map-caption">Pilot görüntü: OAM / OIN · Diğer bölgeler için analiz verisi doğrulanmadı</div>
+        <div class="map-caption">Konarı: izinli 0,3 m OAM ortofoto · Diğer bölgeler: ESA WorldCover 2021, 10 m</div>
       </div>
       <p id="mapOfflineNote" class="source-note">İnternet olmadan Çevrimdışı pilot düğmesini kullanın; pilot dışındaki harita altlığı görüntülenmez.</p>
-      <p id="googleMapNote" class="source-note">Google yol/uydu görünümü keşif içindir; AI analizi Konarı pilotunun izinli ortofotosuyla yapılır.</p>
-      <div class="action-row"><div><strong id="aoiLabel">Henüz analiz alanı seçilmedi</strong><small id="aoiDetail">Önce pilot görüntüsüne gidin.</small></div><button id="analyzeBtn" class="primary" disabled type="button">AI ile analiz et <span>↗</span></button></div>
+      <p id="googleMapNote" class="source-note">Google uydu haritasında alan seçin. Konarı pilotunda izinli ortofoto ile ayrıntılı SegFormer; diğer bölgelerde ESA'nın 2021 tarihli 10 m arazi örtüsü sınıflaması gösterilir. Google pikselleri analiz edilmez.</p>
+      <div class="action-row"><div><strong id="aoiLabel">Henüz analiz alanı seçilmedi</strong><small id="aoiDetail">Haritada bir alan çizin.</small></div><button id="analyzeBtn" class="primary" disabled type="button">AI ile analiz et <span>↗</span></button></div>
       <section class="results" aria-live="polite" aria-label="Analiz sonuçları">
         <div class="results-header"><div><span class="eyebrow">03 / SONUÇ</span><h2>Görüntü analizi</h2></div><span id="stateBadge" class="state-badge">BEKLEMEDE</span></div>
-        <div id="message" class="message">İzinli pilot görüntüsünün içinde bir alan seçin. Model yalnızca seçilen gerçek görüntüyü işleyecek.</div>
+        <div id="message" class="message">Bir alan seçin. Konarı için ayrıntılı görüntü analizi, diğer bölgeler için 10 m bölgesel arazi örtüsü gösterilir.</div>
         <div id="resultBody" hidden>
           <div class="metrics"><div class="metric"><span>Ağaç sınıfı</span><strong id="treeMetric">—</strong></div><div class="metric"><span>Yol sınıfı</span><strong id="roadMetric">—</strong></div><div class="metric"><span>Geçerli görüntü</span><strong id="coverageMetric">—</strong></div><div class="metric"><span>İşlem süresi</span><strong id="timeMetric">—</strong></div></div>
           <div class="overlay-controls"><label for="opacity">AI katmanı saydamlığı <output id="opacityValue">60%</output></label><input id="opacity" type="range" min="0" max="100" value="60"><label class="toggle"><input id="showOverlay" type="checkbox" checked> Maskeyi haritada göster</label></div>

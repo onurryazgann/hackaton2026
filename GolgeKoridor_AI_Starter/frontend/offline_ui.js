@@ -16,4 +16,5 @@ offlineButton.addEventListener('click', () => {
     if (satelliteMap.getZoom() >= 14) oamLayer.addTo(satelliteMap);
     $('mapOfflineNote').textContent = 'Çevrimiçi altlık OSM/OAM hizmetlerinden yüklenir.';
   }
+  if (aoiLayer && !resultLayer) updateArea();
 });

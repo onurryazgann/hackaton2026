@@ -50,7 +50,7 @@ def test_metric_segments_valid_tree_and_unknown(tmp_path):
     assert unknown['metadata']['counts']['unknown'] == len(unknown['features'])
 
 
-def test_real_osm_snapshot_and_cuda_road_analysis(tmp_path,monkeypatch):
+def test_real_osm_snapshot_and_road_analysis(tmp_path,monkeypatch):
     path=ROOT/'data/roads/konari_osm.xml'
     if not path.exists() or not (ROOT/'data/imagery'/f'{main.PILOT_ID}.tif').exists():
         pytest.skip('Private OSM/imagery pilot unavailable')
@@ -60,7 +60,8 @@ def test_real_osm_snapshot_and_cuda_road_analysis(tmp_path,monkeypatch):
     response=TestClient(main.app).post('/api/analyses',json={'bbox':b,'source_id':main.PILOT_ID})
     assert response.status_code == 200,response.text
     report=response.json()
-    assert report['device'] == 'cuda'
+    import torch
+    assert report['device'] == ('cuda' if torch.cuda.is_available() else 'cpu')
     assert report['roads_url']
     road_response=TestClient(main.app).get(report['roads_url'])
     assert road_response.status_code == 200

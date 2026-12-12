@@ -15,7 +15,102 @@ let googleScriptPromise = null;
 let updatingFromGoogle = false;
 let googleArea = null;
 let googleDragStart = null;
+let googleAnalysis = null;
+let googleRoadData = null;
+let googlePlanData = null;
+let googlePlanStrategy = 'maximum_shade';
+let googleRgbOverlay = null;
+let googleMaskOverlay = null;
+let googleRoadLines = [];
+let googlePlanCircles = [];
 window.googleViewActive = false;
+
+function clearGoogleLayers() {
+  googleRgbOverlay?.setMap(null);
+  googleMaskOverlay?.setMap(null);
+  googleRgbOverlay = googleMaskOverlay = null;
+  for (const line of googleRoadLines) line.setMap(null);
+  for (const circle of googlePlanCircles) circle.setMap(null);
+  googleRoadLines = [];
+  googlePlanCircles = [];
+}
+
+function drawGoogleLayers() {
+  clearGoogleLayers();
+  if (!window.googleViewActive || !googleMapInstance || !googleAnalysis) return;
+  const [west, south, east, north] = googleAnalysis.bounds;
+  const bounds = {west, south, east, north};
+  // Both PNGs are products of the licensed OAM crop, aligned to its exact grid.
+  // Google imagery is the navigation basemap, never an inference input.
+  if (googleAnalysis.rgb_url) googleRgbOverlay = new google.maps.GroundOverlay(
+    googleAnalysis.rgb_url, bounds, {map:googleMapInstance, clickable:false});
+  googleMaskOverlay = new google.maps.GroundOverlay(googleAnalysis.mask_url, bounds,
+    {map:$('showOverlay').checked ? googleMapInstance : null,
+      clickable:false, opacity:Number($('opacity').value)/100});
+  if (googleRoadData && $('showRoads').checked) {
+    for (const feature of googleRoadData.features) {
+      const lines = feature.geometry.type === 'MultiLineString'
+        ? feature.geometry.coordinates : [feature.geometry.coordinates];
+      for (const coordinates of lines) {
+        const line = new google.maps.Polyline({
+          map:googleMapInstance, path:coordinates.map(([lng,lat])=>({lat,lng})),
+          strokeColor:roadColors[feature.properties.priority_band] || roadColors.unknown,
+          strokeOpacity:.95, strokeWeight:5
+        });
+        line.addListener('click',()=>showRoadDetail(feature));
+        googleRoadLines.push(line);
+      }
+    }
+  }
+  if (googlePlanData && $('showPlans').checked) {
+    const plan = googlePlanData.plans[googlePlanStrategy];
+    if (!plan) return;
+    const color = googlePlanStrategy === 'maximum_shade' ? '#f0a22c' : '#269e8f';
+    for (const point of plan.points) {
+      const [lng,lat] = point.coordinates;
+      googlePlanCircles.push(new google.maps.Circle({
+        map:googleMapInstance, center:{lat,lng}, radius:point.scenario_crown_radius_m,
+        strokeColor:color, strokeWeight:2, strokeOpacity:1,
+        fillColor:color, fillOpacity:.23, clickable:false
+      }));
+    }
+  }
+}
+
+window.onGoogleAnalysisReset = () => {
+  googleAnalysis = googleRoadData = googlePlanData = null;
+  clearGoogleLayers();
+};
+window.onGoogleAnalysisReady = data => {
+  googleAnalysis = data;
+  googleRoadData = googlePlanData = null;
+  drawGoogleLayers();
+  if (window.googleViewActive && googleMapInstance) {
+    const [west,south,east,north] = data.bounds;
+    googleMapInstance.fitBounds({west,south,east,north}, 30);
+    googleStatus(data.mode==='regional_10m'?'ESA WorldCover 2021, 10 m bölgesel sınıflama gösteriliyor; Google yalnızca altlıktır.':'Seçilen 2021 OAM ortofotosu ve AI maskesi gösteriliyor; Google yalnızca altlıktır.');
+  }
+};
+window.onGoogleRoadsReady = roads => { googleRoadData = roads; drawGoogleLayers(); };
+window.onGooglePlansReady = (data,strategy) => {
+  googlePlanData = data;
+  googlePlanStrategy = strategy || 'maximum_shade';
+  drawGoogleLayers();
+};
+window.focusGoogleRoad = feature => {
+  if (!googleMapInstance) return;
+  const bounds = new google.maps.LatLngBounds();
+  const lines = feature.geometry.type === 'MultiLineString'
+    ? feature.geometry.coordinates : [feature.geometry.coordinates];
+  for (const coordinates of lines)
+    for (const [lng,lat] of coordinates) bounds.extend({lat,lng});
+  googleMapInstance.fitBounds(bounds, 60);
+};
+$('opacity').addEventListener('input',()=>googleMaskOverlay?.setOpacity(Number($('opacity').value)/100));
+$('showOverlay').addEventListener('change',()=>googleMaskOverlay?.setMap(
+  window.googleViewActive && $('showOverlay').checked ? googleMapInstance : null));
+$('showRoads').addEventListener('change',drawGoogleLayers);
+$('showPlans').addEventListener('change',drawGoogleLayers);
 
 function syncAreaToGoogle() {
   if (googleArea) googleArea.setMap(null);
@@ -144,6 +239,7 @@ function showOpenMap() {
   setDrawing(false);
   syncLeafletFromGoogle();
   window.googleViewActive = false;
+  clearGoogleLayers();
   googleContainer.hidden = true;
   mapFrame.classList.remove('google-active');
   openMapButton.hidden = true;
@@ -156,7 +252,7 @@ function showOpenMap() {
     if (satelliteMap.getZoom() >= 14 && !satelliteMap.hasLayer(oamLayer)) oamLayer.addTo(satelliteMap);
   }
   satelliteMap.invalidateSize();
-  googleStatus('Açık harita etkin. AI analizi yalnızca izinli Konarı pilot görüntüsünde kullanılabilir.');
+  googleStatus('Açık harita etkin. Alan çizip 10 m bölgesel veri veya Konarı içinde ayrıntılı analiz başlatabilirsiniz.');
 }
 window.showOpenMap = showOpenMap;
 
@@ -189,6 +285,7 @@ async function showGoogleMap(type) {
     }
     window.googleViewActive = true;
     syncAreaToGoogle();
+    drawGoogleLayers();
     if (satelliteMap.hasLayer(osmLayer)) satelliteMap.removeLayer(osmLayer);
     if (satelliteMap.hasLayer(oamLayer)) satelliteMap.removeLayer(oamLayer);
     mapFrame.classList.add('google-active');
@@ -198,7 +295,9 @@ async function showGoogleMap(type) {
       button.classList.toggle('active', selected);
       button.setAttribute('aria-pressed', String(selected));
     }
-    googleStatus('Google haritasında Alan seç ile koordinat belirleyin. AI analizi yalnızca Konarı pilotunda kullanılabilir.');
+    googleStatus(googleAnalysis
+      ? (googleAnalysis.mode==='regional_10m'?'ESA WorldCover 2021, 10 m bölgesel sınıflama gösteriliyor.':'Konarı ortofotosu ve SegFormer maskesi gösteriliyor.')
+      : 'Google uydu haritasında Alan seç ile dikdörtgen çizin veya Görünümü seç kullanın. Pilot dışında 10 m ESA WorldCover sınıflaması gösterilir.');
   } catch (error) {
     googleStatus('Google haritası açılamadı: ' + error.message + ' Mevcut harita kullanılabilir.');
   }

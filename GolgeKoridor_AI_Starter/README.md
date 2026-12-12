@@ -1,5 +1,5 @@
 # GölgeKoridor — Karabük kırsal pilotu (CP5)
-Türkiye'deki 81 ili keşfetmek ve Karabük Konarı Köyü'ndeki izinli UAV ortofotosu üzerinde gerçek SegFormer arazi sınıflandırmasını çalıştırmak için yerel harita demosu. Gerçek OSM yol geometrilerinden açıklanabilir koridor önceliği ve aynı bütçeyle iki koşullu yeşil altyapı senaryosu hesaplanır. Yağış, akış katsayısı ve müdahale adedi değiştirilebilir. Karabük merkezi, KBÜ ve diğer iller için analiz kapsamı iddia edilmez. Yerel etiketli referans bulunmadığından IoU veya yerel doğruluk ölçülmedi.
+Türkiye'deki 81 ili keşfetmek ve Karabük Konarı Köyü'ndeki izinli UAV ortofotosu üzerinde gerçek SegFormer arazi sınıflandırmasını çalıştırmak için yerel harita demosu. Gerçek OSM yol geometrilerinden açıklanabilir koridor önceliği ve aynı müdahale adediyle iki koşullu yeşil altyapı senaryosu hesaplanır. Yağış, akış katsayısı ve müdahale adedi değiştirilebilir. Konarı dışındaki bölgelerde ayrı bir 10 m ESA WorldCover 2021 arazi örtüsü özeti sunulur; yol ve dikim noktası hesabı burada yapılmaz. Yerel etiketli referans bulunmadığından IoU veya yerel doğruluk ölçülmedi.
 
 Doğrulanmış özel pakette pinlenmiş model ağırlıkları `models/satlens/`, iki lisanslı Karabük GeoTIFF'i `data/imagery/`, OSM pilot snapshot'ı `data/roads/`, kaynaklı koşullu tür listesi `data/species.json`, gerçek ekran, sunum ve video bulunur. Public kaynak depoya büyük özel veri/model kopyaları otomatik gönderilmez. Windows RTX 4060 üzerinde gerçek görüntü/yol/plan analizi ve `pytest -q` testleri geçti.
 
@@ -28,7 +28,7 @@ Bu prototip **gerçek gölge/sıcaklık, tutulmuş yağmur suyu, yerel IoU, ger�
 Public GitHub repo ve hackathon sitesi yüklemesi yapılmadı. Takım üyelerinin adları bu pakette bilinmiyor; README'ye kaptan tarafından doğrulanarak eklenmeli. `.gitignore` model, venv, pilot GeoTIFF ve geçici çıktıları dışlar; özel teslim ZIP'i bunları yerel demo için içerir. GitHub'a paylaşmadan önce dağıtım hakları/atıflar ve gizli dosyalar tekrar kontrol edilmelidir.
 
 ## Windows / Python 3.12
-Karabük merkezi için isteğe bağlı **Google yol/uydu görünümü** eklenmiştir. Anahtar alma, maliyet sınırı ve çalıştırma: [Google harita kılavuzu](docs/GOOGLE_MAPS.md). Bu görünüm yalnızca keşif içindir; AI kapsamını genişletmez.
+**Google yol/uydu görünümünde** herhangi bir kara alanı seçebilirsiniz. Konarı pilotunda yerel SegFormer ile 0,3 m ortofoto analizi yapılır; diğer bölgelerde yayımlanmış ESA WorldCover 2021 sınıflaması 10 m ölçekte getirilir. Her iki sonuç da aynı haritada gösterilir. Google pikselleri analiz edilmez. Anahtar alma, günlük sınır ve çalıştırma: [Google harita kılavuzu](docs/GOOGLE_MAPS.md). Bu görünüm AI kapsamını pilot dışına genişletmez.
 
 Open PowerShell in this folder. CPU (default):
 ```powershell

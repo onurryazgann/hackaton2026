@@ -21,9 +21,20 @@ function boundsFrom(b){return [[b[1],b[0]],[b[3],b[2]]]}
 function currentBox(){if(!aoiLayer)return null;const b=aoiLayer.getBounds();return {west:b.getWest(),south:b.getSouth(),east:b.getEast(),north:b.getNorth()}}
 function withinPilot(b){const p=pilot?.bounds;return !!p && b.west>=p[0] && b.south>=p[1] && b.east<=p[2] && b.north<=p[3]}
 function abortOld(){requestNumber++;if(activeController){activeController.abort();activeController=null}}
-function resetResult(){abortOld();resetPlans();if(roadLayer){satelliteMap.removeLayer(roadLayer);roadLayer=null;}if(roadList){roadList.replaceChildren();roadStatus.textContent='Yol verisi bekleniyor.';}if(resultLayer){satelliteMap.removeLayer(resultLayer);resultLayer=null}$('resultBody').hidden=true;$('analyzeBtn').disabled=true}
-function clearArea(){setDrawing(false);resetResult();if(aoiLayer){satelliteMap.removeLayer(aoiLayer);aoiLayer=null}window.onAreaCleared?.();$('aoiLabel').textContent='Henüz alan seçilmedi';$('aoiDetail').textContent='Haritada dikdörtgen bir alan seçin.';setMessage('Analiz için Konarı pilotunda alan seçin.','idle')}
-function updateArea(){resetResult();const b=currentBox();if(!b)return;const ok=withinPilot(b);$('aoiLabel').textContent=ok?'Analiz alanı hazır':'Alan seçildi';const coords=`${b.south.toFixed(5)}, ${b.west.toFixed(5)} - ${b.north.toFixed(5)}, ${b.east.toFixed(5)}`;$('aoiDetail').textContent=ok?coords+' | Konarı pilotu':coords+' | Bu alan için analiz görüntüsü yok';$('analyzeBtn').disabled=!ok;setMessage(ok?'İzinli ortofoto seçilen koordinatlarda analiz edilebilir.':'Seçim kaydedildi. Bu bölge için izinli yüksek çözünürlüklü analiz verisi yok.',ok?'idle':'empty')}
+function resetResult(){abortOld();resetPlans();window.onGoogleAnalysisReset?.();if(roadLayer){satelliteMap.removeLayer(roadLayer);roadLayer=null;}if(roadList){roadList.replaceChildren();roadStatus.textContent='Yol verisi bekleniyor.';}if(resultLayer){satelliteMap.removeLayer(resultLayer);resultLayer=null}$('resultBody').hidden=true;$('analyzeBtn').disabled=true}
+function clearArea(){setDrawing(false);resetResult();if(aoiLayer){satelliteMap.removeLayer(aoiLayer);aoiLayer=null}window.onAreaCleared?.();$('aoiLabel').textContent='Henüz alan seçilmedi';$('aoiDetail').textContent='Haritada dikdörtgen bir alan seçin.';setMessage('Analiz için haritada bir alan seçin.','idle')}
+function updateArea(){
+  resetResult();
+  const b=currentBox();
+  if(!b)return;
+  const detailed=withinPilot(b);
+  const available=detailed || !offlinePilot;
+  const coords=`${b.south.toFixed(5)}, ${b.west.toFixed(5)} - ${b.north.toFixed(5)}, ${b.east.toFixed(5)}`;
+  $('aoiLabel').textContent=available?(detailed?'Yüksek çözünürlüklü analiz hazır':'Bölgesel analiz hazır'):'Çevrimiçi veri gerekli';
+  $('aoiDetail').textContent=coords+(detailed?' | Konarı · 0,3 m SegFormer':' | ESA WorldCover 2021 · 10 m');
+  $('analyzeBtn').disabled=!available;
+  setMessage(!available?'Pilot dışı bölgesel veri için çevrimiçi haritaya geçin.':detailed?'Seçilen izinli ortofoto SegFormer ile analiz edilecek.':'Bu alan 2021 ESA WorldCover ile 10 m ölçekte incelenebilir. Yol/dikim noktası analizi yapılmaz.',available?'idle':'empty');
+}
 function setDrawing(on){drawing=on;dragStart=null;$('drawArea').classList.toggle('active',on);$('drawArea').textContent=on?'Seçimi iptal et':'Alan seç';satelliteMap.getContainer().style.cursor=on?'crosshair':'';if(on)satelliteMap.dragging.disable();else satelliteMap.dragging.enable();window.onDrawingChanged?.(on)}
 satelliteMap.on('mousedown',e=>{if(!drawing)return;dragStart=e.latlng;if(aoiLayer)satelliteMap.removeLayer(aoiLayer);aoiLayer=L.rectangle([dragStart,dragStart],{color:'#d37b2e',weight:2,fillOpacity:.08}).addTo(satelliteMap)});
 satelliteMap.on('mousemove',e=>{if(drawing&&dragStart&&aoiLayer)aoiLayer.setBounds([dragStart,e.latlng])});
@@ -33,18 +44,92 @@ $('drawArea').addEventListener('click',()=>setDrawing(!drawing));
 $('clearArea').addEventListener('click',clearArea);
 $('useView').addEventListener('click',()=>{if(window.googleViewActive)return;clearArea();aoiLayer=L.rectangle(satelliteMap.getBounds(),{color:'#d37b2e',weight:2,fillOpacity:.08}).addTo(satelliteMap);updateArea()});
 
-function chooseCity(code,skipSatellite=false){clearArea();if(selectedLayer)selectedLayer.setStyle({color:'#7aa98b',weight:1,fillColor:'#b6d6bd',fillOpacity:.72});selectedLayer=cityFeatures.get(code)||null;if(!selectedLayer)return;selectedLayer.setStyle({color:'#1e7046',weight:2.5,fillColor:'#5aaf79',fillOpacity:.82});selectedLayer.bringToFront();provinceMap.fitBounds(selectedLayer.getBounds(),{padding:[10,10]});if(!skipSatellite)satelliteMap.fitBounds(selectedLayer.getBounds(),{padding:[28,28],maxZoom:10});$('cityList').value=code;$('mapTitle').textContent=trName(code);$('mapSub').textContent=code==='TR-78'?'Karabük içinde Konarı Köyü pilotuna gidip alan seçebilirsiniz.':'Bu ilde analiz için doğrulanmış yüksek çözünürlüklü görüntü yok.';setMessage(code==='TR-78'?'Pilot alanına git düğmesini kullanın.':'Bu il için analiz verisi yok. Harita keşif amacıyla kullanılabilir.',code==='TR-78'?'idle':'empty')}
+function chooseCity(code,skipSatellite=false){clearArea();if(selectedLayer)selectedLayer.setStyle({color:'#7aa98b',weight:1,fillColor:'#b6d6bd',fillOpacity:.72});selectedLayer=cityFeatures.get(code)||null;if(!selectedLayer)return;selectedLayer.setStyle({color:'#1e7046',weight:2.5,fillColor:'#5aaf79',fillOpacity:.82});selectedLayer.bringToFront();provinceMap.fitBounds(selectedLayer.getBounds(),{padding:[10,10]});if(!skipSatellite)satelliteMap.fitBounds(selectedLayer.getBounds(),{padding:[28,28],maxZoom:10});$('cityList').value=code;$('mapTitle').textContent=trName(code);$('mapSub').textContent=code==='TR-78'?'Konarı pilotunda ayrıntılı, diğer alanlarda 10 m bölgesel analiz yapılabilir.':'Bu ilde 10 m ESA WorldCover 2021 bölgesel analizi yapılabilir.';setMessage(code==='TR-78'?'Pilot alanına git düğmesini kullanın.':'Haritadan alan seçip bölgesel arazi örtüsünü inceleyebilirsiniz.','idle')}
 $('resetCity').addEventListener('click',()=>{clearArea();if(selectedLayer){selectedLayer.setStyle({color:'#7aa98b',weight:1,fillColor:'#b6d6bd',fillOpacity:.72});selectedLayer=null}$('cityList').value='';provinceMap.fitBounds(cityLayer.getBounds(),{padding:[6,6]});satelliteMap.setView([40,34],6);$('mapTitle').textContent='Konum seçin';$('mapSub').textContent='İl seçin veya Karabük pilotuna gidin.'});
 $('cityList').addEventListener('change',e=>chooseCity(e.target.value));
 $('citySearch').addEventListener('input',e=>{const q=fold(e.target.value.trim());for(const option of $('cityList').options){if(option.value)option.hidden=!!q&&!fold(option.textContent).includes(q)}const first=[...$('cityList').options].find(o=>o.value&&!o.hidden);if(q&&first&&[...$('cityList').options].filter(o=>o.value&&!o.hidden).length===1)chooseCity(first.value)});
 $('goPilot').addEventListener('click',()=>{if(!pilot)return;chooseCity('TR-78',true);satelliteMap.stop();satelliteMap.fitBounds(boundsFrom(pilot.bounds),{padding:[40,40],maxZoom:18,animate:false});satelliteMap.invalidateSize()});
 
-async function startAnalysis(){const b=currentBox();if(!b||!withinPilot(b))return;if(window.googleViewActive)window.showOpenMap?.();abortOld();const mine=requestNumber;activeController=new AbortController();$('analyzeBtn').disabled=true;$('resultBody').hidden=true;setMessage('İzinli ortofoto kırpılıyor ve gerçek SegFormer modeli çalışıyor…','loading');try{const response=await fetch('/api/analyses',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({bbox:b,source_id:pilot.source_id}),signal:activeController.signal});const data=await response.json();if(mine!==requestNumber)return;if(!response.ok)throw new Error(data.detail||`HTTP ${response.status}`);if(resultLayer)satelliteMap.removeLayer(resultLayer);resultLayer=L.imageOverlay(data.overlay_url,boundsFrom(data.bounds),{opacity:Number($('opacity').value)/100,interactive:false}).addTo(satelliteMap);satelliteMap.fitBounds(boundsFrom(data.bounds),{padding:[25,25],maxZoom:20});$('treeMetric').textContent=data.classes.Tree.percent_of_valid.toFixed(1)+'%';$('roadMetric').textContent=data.classes.Road.percent_of_valid.toFixed(1)+'%';$('coverageMetric').textContent=data.coverage_percent.toFixed(1)+'%';$('timeMetric').textContent=data.seconds_total.toFixed(1)+' sn';$('resultSource').textContent=`Kaynak: OpenAerialMap / OIN · ${data.source_date.slice(0,10)} · ${data.source_license} · ${data.width}×${data.height} piksel · ${data.device.toUpperCase()} · ${data.model_revision.slice(0,8)}`;$('resultBody').hidden=false;$('showOverlay').checked=true;setMessage('Gerçek görüntü analizi tamamlandı. Renkli katmanı haritada inceleyebilirsiniz.','success');await loadRoads(data,mine);await loadPlans(data,mine)}catch(error){if(error.name==='AbortError'||mine!==requestNumber)return;setMessage('Analiz yapılamadı: '+error.message+' · Alanı küçültüp tekrar deneyin.','error')}finally{if(mine===requestNumber){activeController=null;$('analyzeBtn').disabled=false}}}
+function renderLandCover(data) {
+  const regional=data.mode==='regional_10m';
+  $('treeMetric').closest('.metric').querySelector('span').textContent=regional?'Ağaç örtüsü (10 m)':'Ağaç sınıfı';
+  $('roadMetric').closest('.metric').querySelector('span').textContent=regional?'Yapılaşmış alan (10 m)':'Yol sınıfı';
+  $('roadPanel').hidden=regional;
+  $('planningPanel').hidden=regional;
+  let summary=$('regionalSummary');
+  if(!summary){
+    summary=document.createElement('p');
+    summary.id='regionalSummary';
+    summary.className='source-note';
+    document.querySelector('.metrics').after(summary);
+  }
+  summary.hidden=!regional;
+  if(regional){
+    summary.textContent=Object.values(data.land_cover)
+      .filter(item=>item.pixels>0)
+      .sort((a,b)=>b.pixels-a.pixels)
+      .map(item=>`${item.name} %${item.percent_of_valid.toFixed(1)}`).join(' · ');
+  }
+  $('legend').replaceChildren();
+  const palette=regional?{
+    'Ağaç':'#006400','Çalılık':'#ffbb22','Otlak':'#ffff4c','Tarım':'#f096ff',
+    'Yapılaşmış':'#fa0000','Çıplak zemin':'#b4b4b4','Kar/buz':'#f0f0f0',
+    'Su':'#0064c8','Sulak alan':'#0096a0','Mangrov':'#00cf75','Yosun/liken':'#fae6a0'
+  }:Object.fromEntries(Object.entries(colors).filter(([name])=>name!=='Background').map(([name,color])=>[classNames[name],color]));
+  for(const [name,color] of Object.entries(palette)){
+    const item=document.createElement('span'), swatch=document.createElement('i');
+    swatch.style.background=color;
+    if(color==='#ffffff')swatch.style.border='1px solid #888';
+    item.append(swatch,document.createTextNode(name));
+    $('legend').append(item);
+  }
+}
+async function startAnalysis(){
+  const b=currentBox();
+  if(!b || (offlinePilot && !withinPilot(b)))return;
+  const detailed=withinPilot(b);
+  resetResult();
+  const mine=requestNumber;
+  activeController=new AbortController();
+  setMessage(detailed?'İzinli ortofoto kırpılıyor ve SegFormer çalışıyor…':'ESA WorldCover 2021 sınıflaması getiriliyor…','loading');
+  try{
+    const response=await fetch(detailed?'/api/analyses':'/api/regional-analyses',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify(detailed?{bbox:b,source_id:pilot.source_id}:b),
+      signal:activeController.signal
+    });
+    const data=await response.json();
+    if(mine!==requestNumber)return;
+    if(!response.ok)throw new Error(data.detail||`HTTP ${response.status}`);
+    resultLayer=L.imageOverlay(data.overlay_url,boundsFrom(data.bounds),{
+      opacity:Number($('opacity').value)/100,interactive:false
+    }).addTo(satelliteMap);
+    satelliteMap.fitBounds(boundsFrom(data.bounds),{padding:[25,25],maxZoom:20});
+    renderLandCover(data);
+    $('treeMetric').textContent=data.classes.Tree.percent_of_valid.toFixed(1)+'%';
+    $('roadMetric').textContent=(detailed?data.classes.Road:data.classes.BuiltUp).percent_of_valid.toFixed(1)+'%';
+    $('coverageMetric').textContent=data.coverage_percent.toFixed(1)+'%';
+    $('timeMetric').textContent=data.seconds_total.toFixed(1)+' sn';
+    $('resultSource').textContent=detailed
+      ?`Analiz edilen görüntü: OpenAerialMap / OIN · ${data.source_date.slice(0,10)} · ${data.source_license} · ${data.width}×${data.height} piksel · ${data.device.toUpperCase()} · ${data.model_revision.slice(0,8)}. Google uydu yalnızca harita altlığıdır.`
+      :`Bölgesel veri: © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium · CC BY 4.0 · 10 m · ${data.width}×${data.height} piksel. Bu istekte yerel SegFormer çalışmadı. Google uydu yalnızca harita altlığıdır.`;
+    $('resultBody').hidden=false;
+    $('showOverlay').checked=true;
+    window.onGoogleAnalysisReady?.(data);
+    setMessage(detailed?'Gerçek ortofoto analizi tamamlandı. Renkli katmanı inceleyin.':'Bölgesel 10 m sınıflama gösteriliyor. Bu sonuç kaldırım, gölge veya dikim yeri ölçmez.','success');
+    if(detailed){await loadRoads(data,mine);await loadPlans(data,mine)}
+  }catch(error){
+    if(error.name==='AbortError'||mine!==requestNumber)return;
+    setMessage('Analiz yapılamadı: '+error.message,'error');
+  }finally{
+    if(mine===requestNumber){activeController=null;$('analyzeBtn').disabled=false}
+  }
+}
 $('analyzeBtn').addEventListener('click',startAnalysis);
 $('opacity').addEventListener('input',e=>{const value=Number(e.target.value);$('opacityValue').textContent=value+'%';if(resultLayer)resultLayer.setOpacity(value/100)});
 $('showOverlay').addEventListener('change',e=>{if(!resultLayer)return;if(e.target.checked)resultLayer.addTo(satelliteMap);else satelliteMap.removeLayer(resultLayer)});
 
-async function init(){try{const [provinces,pilotData,health]=await Promise.all([fetch('/api/provinces').then(r=>r.json()),fetch('/api/pilot').then(r=>r.json()),fetch('/api/health').then(r=>r.json())]);if(provinces.features.length!==81)throw new Error('81 il verisi eksik');pilot=pilotData;$('modelBadge').textContent=health.model_ready?(health.cuda_available?'AI hazır · GPU':'AI hazır · CPU'):'Model dosyası eksik';$('modelBadge').classList.add(health.model_ready?'ready':'error');cityLayer=L.geoJSON(provinces,{style:{color:'#7aa98b',weight:1,fillColor:'#b6d6bd',fillOpacity:.72},onEachFeature:(feature,layer)=>{const code=feature.properties.shapeISO;cityFeatures.set(code,layer);layer.bindTooltip(trName(code));layer.on('mouseover',()=>{if(layer!==selectedLayer)layer.setStyle({fillColor:'#7cc794'})});layer.on('mouseout',()=>{if(layer!==selectedLayer)cityLayer.resetStyle(layer)});layer.on('click',()=>chooseCity(code))}}).addTo(provinceMap);provinceMap.fitBounds(cityLayer.getBounds(),{padding:[6,6]});for(let code=1;code<=81;code++){const id='TR-'+String(code).padStart(2,'0');const option=document.createElement('option');option.value=id;option.textContent=trName(id);$('cityList').append(option)}const bounds=boundsFrom(pilot.bounds);previewLayer=L.imageOverlay(pilot.preview_url,bounds,{opacity:1,interactive:false}).addTo(satelliteMap);previewLayer.bringToFront();$('mapSub').textContent='İl seçin veya Karabük pilotuna gidip görüntü üzerinde alan çizin.';setTimeout(()=>{provinceMap.invalidateSize();satelliteMap.invalidateSize()},150)}catch(error){$('modelBadge').textContent='Veri yüklenemedi';$('modelBadge').classList.add('error');setMessage('Harita verileri yüklenemedi: '+error.message,'error')}}
+async function init(){try{const [provinces,pilotData,health]=await Promise.all([fetch('/api/provinces').then(r=>r.json()),fetch('/api/pilot').then(r=>r.json()),fetch('/api/health').then(r=>r.json())]);if(provinces.features.length!==81)throw new Error('81 il verisi eksik');pilot=pilotData;$('modelBadge').textContent=health.model_ready?(health.cuda_available?'AI hazır · GPU':'AI hazır · CPU'):'Model dosyası eksik';$('modelBadge').classList.add(health.model_ready?'ready':'error');cityLayer=L.geoJSON(provinces,{style:{color:'#7aa98b',weight:1,fillColor:'#b6d6bd',fillOpacity:.72},onEachFeature:(feature,layer)=>{const code=feature.properties.shapeISO;cityFeatures.set(code,layer);layer.bindTooltip(trName(code));layer.on('mouseover',()=>{if(layer!==selectedLayer)layer.setStyle({fillColor:'#7cc794'})});layer.on('mouseout',()=>{if(layer!==selectedLayer)cityLayer.resetStyle(layer)});layer.on('click',()=>chooseCity(code))}}).addTo(provinceMap);provinceMap.fitBounds(cityLayer.getBounds(),{padding:[6,6]});for(let code=1;code<=81;code++){const id='TR-'+String(code).padStart(2,'0');const option=document.createElement('option');option.value=id;option.textContent=trName(id);$('cityList').append(option)}const bounds=boundsFrom(pilot.bounds);previewLayer=L.imageOverlay(pilot.preview_url,bounds,{opacity:1,interactive:false}).addTo(satelliteMap);previewLayer.bringToFront();$('mapSub').textContent='İstediğiniz yerde alan seçin; ayrıntı düzeyi veri kaynağına bağlıdır.';setTimeout(()=>{provinceMap.invalidateSize();satelliteMap.invalidateSize()},150)}catch(error){$('modelBadge').textContent='Veri yüklenemedi';$('modelBadge').classList.add('error');setMessage('Harita verileri yüklenemedi: '+error.message,'error')}}
 for(const [name,color] of Object.entries(colors)){
   if(name==='Background')continue;
   const item=document.createElement('span');

@@ -20,6 +20,10 @@ from rasterio.warp import transform_bounds
 
 from golgekoridor.analysis.application.analyze import segment_image
 from golgekoridor.analysis.application.geo_crop import crop_bbox
+from golgekoridor.analysis.application.worldcover import (
+    COLORS as WORLDCOVER_COLORS, NAMES as WORLDCOVER_NAMES,
+    RegionalDataError, colorize, fetch_worldcover,
+)
 from golgekoridor.analysis.application.geotiff import valid_histogram
 from golgekoridor.analysis.data.segformer import DEFAULT_MODEL, SegFormerAdapter, verify_files
 from golgekoridor.analysis.domain.labels import LABELS, PALETTE
@@ -195,6 +199,57 @@ def analyze(request: AnalysisRequest):
     if not road_data:
         result['warnings'].append('Yol analizi kullanılamıyor: '+road_error)
     (directory/'report.json').write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding='utf-8')
+    return result
+
+
+@app.post('/api/regional-analyses')
+def regional_analyze(bbox: BBox):
+    """Coarse, published 2021 classification for locations outside the pilot.
+
+    This endpoint never claims to run SegFormer or to measure street-level shade.
+    """
+    started = time.perf_counter()
+    try:
+        classes, transform = fetch_worldcover((bbox.west, bbox.south, bbox.east, bbox.north))
+    except RegionalDataError as exc:
+        raise HTTPException(422, str(exc)) from exc
+    valid = np.isin(classes, list(WORLDCOVER_COLORS))
+    total = int(valid.sum())
+    output_id = uuid.uuid4().hex
+    directory = OUTPUT / output_id
+    directory.mkdir(parents=True, exist_ok=False)
+    rgba = colorize(classes)
+    Image.fromarray(rgba).save(directory / 'mask.png')
+    Image.fromarray(rgba).save(directory / 'overlay.png')
+    bounds = transform_bounds('EPSG:3857', 'EPSG:4326',
+                              *array_bounds(*classes.shape, transform))
+    amounts = {str(code): {'name': name, 'pixels': int(np.count_nonzero(classes == code)),
+                           'percent_of_valid': round(100 * np.count_nonzero(classes == code) / total, 2)}
+               for code, name in WORLDCOVER_NAMES.items()}
+    result = {
+        'id': output_id, 'status': 'success', 'mode': 'regional_10m',
+        'source_id': 'esa-worldcover-2021-v200', 'source_date': '2021-01-01',
+        'source_license': 'CC BY 4.0', 'model_id': 'ESA WorldCover 2021 v200 (yayımlanmış sınıflama)',
+        'model_revision': 'v200', 'device': 'remote-data',
+        'crs': 'EPSG:3857', 'bounds': bounds, 'width': classes.shape[1],
+        'height': classes.shape[0], 'valid_pixels': total,
+        'nodata_pixels': int(valid.size - total),
+        'coverage_percent': round(100 * total / valid.size, 2),
+        'ground_gsd_m_approx': 10,
+        'land_cover': amounts,
+        'classes': {
+            'Tree': {'pixels': amounts['10']['pixels'], 'percent_of_valid': amounts['10']['percent_of_valid']},
+            'BuiltUp': {'pixels': amounts['50']['pixels'], 'percent_of_valid': amounts['50']['percent_of_valid']},
+        },
+        'rgb_url': None, 'mask_url': f'/api/analyses/{output_id}/mask.png',
+        'overlay_url': f'/api/analyses/{output_id}/overlay.png',
+        'roads_url': None, 'roads_summary': None,
+        'seconds_total': round(time.perf_counter() - started, 3),
+        'warnings': ['2021 tarihli 10 m bölgesel sınıflama; bu istekte yerel SegFormer çalıştırılmadı.',
+                     'Yapılaşmış alan yol, kaldırım veya geçirimsiz yüzey ölçümü değildir.',
+                     'Bu çözünürlükte yol önceliği ve dikim noktası hesaplanmaz.'],
+    }
+    (directory / 'report.json').write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding='utf-8')
     return result
 
 
