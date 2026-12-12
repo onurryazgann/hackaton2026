@@ -1,0 +1,4 @@
+Proje adı: GölgeKoridor
+
+Ne yaptınız? (466 karakter):
+GölgeKoridor, Karabük Konarı Köyü'ndeki izinli 2021 ortofotosunu ön eğitimli SegFormer ile sınıflandırır. Gerçek OSM yol eksenleri boyunca ağaç örtüsü ihtiyacı için bir gösterge üretir. Kullanıcının yağış ve müdahale adedi varsayımlarından, çakışan alanları tek sayarak iki koşullu yeşil altyapı planını karşılaştırır. Türkiye'de doğal yayılışı kayıtlı üç türü saha incelemesine bağlı alternatif olarak sunar. Gölge, sıcaklık, tutulan su ve dikim uygunluğu ölçülmez.

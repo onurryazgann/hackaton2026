@@ -1,0 +1,1 @@
+"""GölgeKoridor application package."""

@@ -1,0 +1,15 @@
+{
+  "provider": "OpenStreetMap API v0.6",
+  "url": "https://api.openstreetmap.org/api/0.6/map?bbox=32.775%2C41.229%2C32.783%2C41.236",
+  "bbox_lonlat": [
+    32.775,
+    41.229,
+    32.783,
+    41.236
+  ],
+  "retrieved_at_utc": "2026-12-12T19:17:29.337015+00:00",
+  "sha256": "b4448f6bfd7c2be595aa98a69f56dd0b8f3362717349fb0707b9a444ba41b197",
+  "license": "ODbL 1.0",
+  "attribution": "\u00a9 OpenStreetMap contributors",
+  "bytes": 296475
+}

@@ -1,0 +1,29 @@
+[
+  {
+    "id": "carpinus_betulus", "scientific_name": "Carpinus betulus", "turkish_name": "Adi gürgen",
+    "native_to_turkiye": true, "karabuk_status": "OGM Karabük raporunda gürgen cinsi bulunur; türün pilot konumdaki varlığı/uyumu doğrulanmadı",
+    "site_status": "conditional_field_review", "climate_compatibility": "unknown_at_pilot", "water_need": "unknown_at_pilot",
+    "root_space_m3": null, "mature_crown_diameter_m": null, "urban_tolerance": "unknown_at_pilot",
+    "wildlife_value": "not_quantified", "flowering_period": null, "invasive_risk": "not_assessed_at_pilot",
+    "infrastructure_compatibility": "unknown_at_pilot",
+    "sources": ["https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:295248-1", "https://www.ogm.gov.tr/sertifikasyon/Zonguldak/KARAB%C3%9CK-FAUNA.pdf"]
+  },
+  {
+    "id": "quercus_cerris", "scientific_name": "Quercus cerris", "turkish_name": "Saçlı meşe",
+    "native_to_turkiye": true, "karabuk_status": "OGM Karabük raporunda meşe cinsi bulunur; bu türün pilot konumdaki varlığı/uyumu doğrulanmadı",
+    "site_status": "conditional_field_review", "climate_compatibility": "unknown_at_pilot", "water_need": "unknown_at_pilot",
+    "root_space_m3": null, "mature_crown_diameter_m": null, "urban_tolerance": "unknown_at_pilot",
+    "wildlife_value": "not_quantified", "flowering_period": null, "invasive_risk": "not_assessed_at_pilot",
+    "infrastructure_compatibility": "unknown_at_pilot",
+    "sources": ["https://powo.science.kew.org/taxon/295941-1", "https://www.ogm.gov.tr/sertifikasyon/Zonguldak/KARAB%C3%9CK-FAUNA.pdf"]
+  },
+  {
+    "id": "tilia_tomentosa", "scientific_name": "Tilia tomentosa", "turkish_name": "Gümüşi ıhlamur",
+    "native_to_turkiye": true, "karabuk_status": "OGM Karabük raporunda ıhlamur cinsi bulunur; bu türün pilot konumdaki varlığı/uyumu doğrulanmadı",
+    "site_status": "conditional_field_review", "climate_compatibility": "unknown_at_pilot", "water_need": "unknown_at_pilot",
+    "root_space_m3": null, "mature_crown_diameter_m": null, "urban_tolerance": "unknown_at_pilot",
+    "wildlife_value": "not_quantified", "flowering_period": null, "invasive_risk": "not_assessed_at_pilot",
+    "infrastructure_compatibility": "unknown_at_pilot",
+    "sources": ["https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:835608-1", "https://www.ogm.gov.tr/sertifikasyon/Zonguldak/KARAB%C3%9CK-FAUNA.pdf"]
+  }
+]

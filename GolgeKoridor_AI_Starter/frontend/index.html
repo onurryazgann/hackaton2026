@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GölgeKoridor — Karabük pilotu</title>
+  <link rel="stylesheet" href="/assets/vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">◒</span><div><strong>GölgeKoridor</strong><small>Yapay zekâ ile yeşil altyapı planlama</small></div></div>
+    <div class="top-meta"><span class="status-dot"></span> Karabük kırsal pilotu <span class="top-divider">/</span> Açık veri</div>
+  </header>
+  <main class="dashboard">
+    <aside class="sidebar">
+      <div class="section-heading"><span class="eyebrow">01 / KEŞFET</span><h1>Türkiye haritası</h1><p>Bir il seçin; sağdaki harita o bölgeye yaklaşır.</p></div>
+      <label for="citySearch" class="field-label">İl ara</label>
+      <input id="citySearch" type="search" placeholder="Örn. Karabük" autocomplete="off">
+      <select id="cityList" aria-label="İl seçimi"><option value="">81 il arasından seçin</option></select>
+      <div id="provinceMap" role="application" aria-label="Türkiye il seçimi haritası"></div>
+      <button id="resetCity" class="text-button" type="button">Türkiye görünümüne dön ↗</button>
+      <div class="pilot-card"><span class="pill">AÇIK PİLOT</span><strong>Konarı Köyü · Karabük</strong><p>17 Mayıs 2021 tarihli izinli UAV ortofotosu. Şehir merkezi veya KBÜ alanı değildir.</p><button id="goPilot" class="secondary" type="button">Pilot görüntüsüne git <span>↗</span></button></div>
+      <p class="source-note">İl sınırları: geoBoundaries / OSM Boundaries, CC BY-SA 2.0. Fotoğraf: OpenAerialMap / Open Imagery Network, CC BY 4.0.</p>
+    </aside>
+    <section class="workspace">
+      <div class="workspace-head"><div><span class="eyebrow">02 / ANALİZ</span><h2 id="mapTitle">Konum seçin</h2><p id="mapSub">Sağ haritayı yakınlaştırıp pilot alanında bir dikdörtgen çizin.</p></div><span id="modelBadge" class="model-badge">Model kontrol ediliyor</span></div>
+      <div class="map-frame">
+        <div id="googleMap" role="application" aria-label="Google yol veya uydu haritasi" hidden></div>
+        <div id="satelliteMap" role="application" aria-label="Etkileşimli hava görüntüsü ve analiz haritası"></div>
+        <div class="map-tools"><button id="drawArea" type="button">▱ Alan seç</button><button id="useView" type="button">Görünümü seç</button><button id="clearArea" type="button">Temizle</button><button id="offlineMode" type="button" aria-pressed="false">Çevrimdışı pilot</button><button id="googleSatellite" type="button" aria-pressed="false">Google uydu</button><button id="googleRoad" type="button" aria-pressed="false">Google yol</button><button id="openMap" type="button" hidden>Acik haritaya don</button></div>
+        <div class="map-caption">Pilot görüntü: OAM / OIN · Diğer bölgeler için analiz verisi doğrulanmadı</div>
+      </div>
+      <p id="mapOfflineNote" class="source-note">İnternet olmadan Çevrimdışı pilot düğmesini kullanın; pilot dışındaki harita altlığı görüntülenmez.</p>
+      <p id="googleMapNote" class="source-note">Google yol/uydu görünümü keşif içindir; AI analizi Konarı pilotunun izinli ortofotosuyla yapılır.</p>
+      <div class="action-row"><div><strong id="aoiLabel">Henüz analiz alanı seçilmedi</strong><small id="aoiDetail">Önce pilot görüntüsüne gidin.</small></div><button id="analyzeBtn" class="primary" disabled type="button">AI ile analiz et <span>↗</span></button></div>
+      <section class="results" aria-live="polite" aria-label="Analiz sonuçları">
+        <div class="results-header"><div><span class="eyebrow">03 / SONUÇ</span><h2>Görüntü analizi</h2></div><span id="stateBadge" class="state-badge">BEKLEMEDE</span></div>
+        <div id="message" class="message">İzinli pilot görüntüsünün içinde bir alan seçin. Model yalnızca seçilen gerçek görüntüyü işleyecek.</div>
+        <div id="resultBody" hidden>
+          <div class="metrics"><div class="metric"><span>Ağaç sınıfı</span><strong id="treeMetric">—</strong></div><div class="metric"><span>Yol sınıfı</span><strong id="roadMetric">—</strong></div><div class="metric"><span>Geçerli görüntü</span><strong id="coverageMetric">—</strong></div><div class="metric"><span>İşlem süresi</span><strong id="timeMetric">—</strong></div></div>
+          <div class="overlay-controls"><label for="opacity">AI katmanı saydamlığı <output id="opacityValue">60%</output></label><input id="opacity" type="range" min="0" max="100" value="60"><label class="toggle"><input id="showOverlay" type="checkbox" checked> Maskeyi haritada göster</label></div>
+          <div id="legend" class="legend"></div>
+          <div class="road-panel" id="roadPanel">
+            <div class="road-head"><h3>Yaya koridoru önceliği</h3><label class="toggle"><input id="showRoads" type="checkbox" checked> Yolları göster</label></div>
+            <p id="roadStatus">Yol verisi bekleniyor.</p>
+            <div class="road-legend"><span><i class="high"></i>Yüksek</span><span><i class="medium"></i>Orta</span><span><i class="low"></i>Düşük</span><span><i class="unknown"></i>Veri yok</span></div>
+            <div id="roadList" class="road-list"></div>
+            <p id="roadDetails" class="road-details">Haritadaki bir yol kesimine tıklayın.</p>
+            <p class="source-note">© OpenStreetMap contributors · ODbL 1.0. Yol ekseni, kaldırımın konumu değildir. Ağaç sınıfı gölge ölçümü değildir; saha incelemesi gerekir.</p>
+          </div>
+          <div class="planning-panel" id="planningPanel">
+            <div class="road-head"><h3>Koşullu yeşil altyapı senaryosu</h3><label class="toggle"><input id="showPlans" type="checkbox" checked> Plan noktalarını göster</label></div>
+            <p class="source-note">Aynı sayıda olası müdahale: azami yol koridoru taç alanı ve su/koridor dengesini karşılaştırın. Noktalar dikim izni veya mühendislik projesi değildir.</p>
+            <div class="plan-inputs">
+              <label>Yağış (mm / olay)<input id="rainfall" type="number" min="0" max="200" step="1" value="20"></label>
+              <label>Akış katsayısı (0–1)<input id="runoff" type="number" min="0" max="1" step="0.05" value="0.8"></label>
+              <label>Müdahale adedi<input id="interventions" type="number" min="1" max="10" step="1" value="3"></label>
+            </div>
+            <p id="planStatus" class="source-note">Analizden sonra planlar hesaplanacak.</p>
+            <div class="strategy-switch" role="group" aria-label="Haritada gösterilen plan"><button id="shadeStrategy" type="button" class="selected">Azami gölge</button><button id="balancedStrategy" type="button">Dengeli sürdürülebilirlik</button></div>
+            <div id="planCards" class="plan-cards"></div>
+            <div id="speciesList" class="species-list"></div>
+            <p class="disclaimer">Taç yarıçapı 5 m, toplama yarıçapı 25 m: kaynaklı tür ölçüsü değil, örnek varsayım. Akış hacmi = yağış × çakışmadan sayılmış sert yüzey vekili × katsayı. Su ancak eğim, drenaj ve uygun giriş sahada doğrulanırsa yönlendirilebilir. Tür uyumu, mülkiyet, kaldırım, kök alanı ve yeraltı hatları ayrıca incelenmelidir.</p>
+          </div>
+          <p class="disclaimer">Sınıf yüzdeleri model tahminidir. Ağaç örtüsü gerçek gölge, sıcaklık veya dikim uygunluğu ölçümü değildir. Saha kontrolü gerekir.</p>
+          <p id="resultSource" class="source-note"></p>
+        </div>
+      </section>
+    </section>
+  </main>
+  <script src="/assets/vendor/leaflet/leaflet.js"></script>
+  <script src="/assets/app.js" defer></script>
+  <script src="/assets/roads_ui.js" defer></script>
+  <script src="/assets/planning_ui.js" defer></script>
+  <script src="/assets/offline_ui.js" defer></script>
+  <script src="/assets/google_map.js" defer></script>
+</body>
+</html>

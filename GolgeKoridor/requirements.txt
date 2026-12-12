@@ -1,0 +1,7 @@
+# CP0 baseline; installation is pending network access on this machine.
+transformers==5.0.0
+huggingface_hub>=1.3,<2
+safetensors>=0.4.5
+Pillow>=10,<13
+numpy>=1.26,<3
+pytest>=8,<10

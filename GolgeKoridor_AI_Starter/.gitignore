@@ -1,0 +1,11 @@
+.venv/
+.cp5_tools/
+.geo_packages/
+models/
+outputs/
+data/imagery/
+__pycache__/
+.pytest_cache/
+*.pyc
+presentation/video_frames/
+presentation/video_check.png

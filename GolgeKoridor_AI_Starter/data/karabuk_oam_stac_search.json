@@ -1,0 +1,396 @@
+{
+  "type": "FeatureCollection",
+  "links": [
+    {
+      "rel": "root",
+      "type": "application/json",
+      "href": "https://api.imagery.hotosm.org/stac/"
+    },
+    {
+      "rel": "self",
+      "type": "application/geo+json",
+      "href": "https://api.imagery.hotosm.org/stac/search"
+    }
+  ],
+  "features": [
+    {
+      "id": "635a64355f1fd800066121f3",
+      "bbox": [
+        32.7763,
+        41.230154,
+        32.781283,
+        41.234196
+      ],
+      "type": "Feature",
+      "links": [
+        {
+          "rel": "collection",
+          "type": "application/json",
+          "href": "https://api.imagery.hotosm.org/stac/collections/openaerialmap"
+        },
+        {
+          "rel": "parent",
+          "type": "application/json",
+          "href": "https://api.imagery.hotosm.org/stac/collections/openaerialmap"
+        },
+        {
+          "rel": "root",
+          "type": "application/json",
+          "href": "https://api.imagery.hotosm.org/stac/"
+        },
+        {
+          "rel": "self",
+          "type": "application/geo+json",
+          "href": "https://api.imagery.hotosm.org/stac/collections/openaerialmap/items/635a64355f1fd800066121f3"
+        }
+      ],
+      "assets": {
+        "visual": {
+          "href": "https://oin-hotosm-prod.s3.amazonaws.com/635a64105f1fd800066121f1/0/635a64105f1fd800066121f2.tif",
+          "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+          "roles": [
+            "data"
+          ],
+          "title": "KONARI KOYU",
+          "alternate": {
+            "s3": {
+              "href": "s3://oin-hotosm-prod/635a64105f1fd800066121f1/0/635a64105f1fd800066121f2.tif",
+              "alternate:name": "S3"
+            }
+          },
+          "file:size": 10701974,
+          "proj:bbox": [
+            481253.24460958893,
+            4564330.918736032,
+            481669.69106591755,
+            4564778.6499296045
+          ],
+          "proj:code": "EPSG:32636",
+          "proj:shape": [
+            7920,
+            7367
+          ],
+          "proj:geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  481253.24460958893,
+                  4564330.918736032
+                ],
+                [
+                  481669.69106591755,
+                  4564330.918736032
+                ],
+                [
+                  481669.69106591755,
+                  4564778.6499296045
+                ],
+                [
+                  481253.24460958893,
+                  4564778.6499296045
+                ],
+                [
+                  481253.24460958893,
+                  4564330.918736032
+                ]
+              ]
+            ]
+          },
+          "alternate:name": "HTTPS",
+          "proj:transform": [
+            0.05652863530997916,
+            0.0,
+            481253.24460958893,
+            0.0,
+            -0.056531716360136715,
+            4564778.6499296045,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "metadata": {
+          "href": "https://oin-hotosm-prod.s3.amazonaws.com/635a64105f1fd800066121f1/0/635a64105f1fd800066121f2_meta.json",
+          "type": "application/json",
+          "roles": [
+            "metadata"
+          ],
+          "title": "metadata",
+          "alternate": {
+            "s3": {
+              "href": "s3://oin-hotosm-prod/635a64105f1fd800066121f1/0/635a64105f1fd800066121f2_meta.json",
+              "alternate:name": "S3"
+            }
+          },
+          "alternate:name": "HTTPS"
+        },
+        "thumbnail": {
+          "href": "https://oin-hotosm-prod.s3.amazonaws.com/635a64105f1fd800066121f1/0/635a64105f1fd800066121f2.png",
+          "type": "image/png",
+          "roles": [
+            "thumbnail"
+          ],
+          "title": "thumbnail",
+          "alternate": {
+            "s3": {
+              "href": "s3://oin-hotosm-prod/635a64105f1fd800066121f1/0/635a64105f1fd800066121f2.png",
+              "alternate:name": "S3"
+            }
+          },
+          "alternate:name": "HTTPS"
+        }
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                32.7763,
+                41.234187
+              ],
+              [
+                32.776314,
+                41.230154
+              ],
+              [
+                32.781283,
+                41.230163
+              ],
+              [
+                32.78127,
+                41.234196
+              ],
+              [
+                32.7763,
+                41.234187
+              ]
+            ]
+          ]
+        ]
+      },
+      "collection": "openaerialmap",
+      "properties": {
+        "gsd": 0.0565317163601,
+        "title": "KONARI KOYU",
+        "created": "2022-10-27T13:57:57.675+03:00",
+        "license": "CC-BY-4.0",
+        "providers": [
+          {
+            "name": "WebODM",
+            "roles": [
+              "producer",
+              "licensor"
+            ],
+            "description": "okan şafak,okn.safak@gmail.com"
+          }
+        ],
+        "instruments": [
+          "DJI FC2103"
+        ],
+        "end_datetime": "2021-05-17T17:55:33Z",
+        "start_datetime": "2021-05-17T16:55:33Z",
+        "oam:platform_type": "uav",
+        "oam:producer_name": "WebODM"
+      },
+      "stac_version": "1.1.0",
+      "stac_extensions": [
+        "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+        "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+        "https://stac-extensions.github.io/alternate-assets/v1.2.0/schema.json",
+        "https://hotosm.github.io/stactools-hotosm/oam/v0.1.0/schema.json"
+      ]
+    },
+    {
+      "id": "635a63dc5f1fd800066121f0",
+      "bbox": [
+        32.776438,
+        41.231327,
+        32.780766,
+        41.234228
+      ],
+      "type": "Feature",
+      "links": [
+        {
+          "rel": "collection",
+          "type": "application/json",
+          "href": "https://api.imagery.hotosm.org/stac/collections/openaerialmap"
+        },
+        {
+          "rel": "parent",
+          "type": "application/json",
+          "href": "https://api.imagery.hotosm.org/stac/collections/openaerialmap"
+        },
+        {
+          "rel": "root",
+          "type": "application/json",
+          "href": "https://api.imagery.hotosm.org/stac/"
+        },
+        {
+          "rel": "self",
+          "type": "application/geo+json",
+          "href": "https://api.imagery.hotosm.org/stac/collections/openaerialmap/items/635a63dc5f1fd800066121f0"
+        }
+      ],
+      "assets": {
+        "visual": {
+          "href": "https://oin-hotosm-prod.s3.amazonaws.com/635a638a5f1fd800066121ee/0/635a638a5f1fd800066121ef.tif",
+          "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+          "roles": [
+            "data"
+          ],
+          "title": "KONARI KOYU",
+          "alternate": {
+            "s3": {
+              "href": "s3://oin-hotosm-prod/635a638a5f1fd800066121ee/0/635a638a5f1fd800066121ef.tif",
+              "alternate:name": "S3"
+            }
+          },
+          "file:size": 6615651,
+          "proj:bbox": [
+            481264.83569898724,
+            4564461.180415697,
+            481626.7183065098,
+            4564782.265180412
+          ],
+          "proj:code": "EPSG:32636",
+          "proj:shape": [
+            6323,
+            7126
+          ],
+          "proj:geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  481264.83569898724,
+                  4564461.180415697
+                ],
+                [
+                  481626.7183065098,
+                  4564461.180415697
+                ],
+                [
+                  481626.7183065098,
+                  4564782.265180412
+                ],
+                [
+                  481264.83569898724,
+                  4564782.265180412
+                ],
+                [
+                  481264.83569898724,
+                  4564461.180415697
+                ]
+              ]
+            ]
+          },
+          "alternate:name": "HTTPS",
+          "proj:transform": [
+            0.05078341390998274,
+            0.0,
+            481264.83569898724,
+            0.0,
+            -0.050780446736415116,
+            4564782.265180412,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "metadata": {
+          "href": "https://oin-hotosm-prod.s3.amazonaws.com/635a638a5f1fd800066121ee/0/635a638a5f1fd800066121ef_meta.json",
+          "type": "application/json",
+          "roles": [
+            "metadata"
+          ],
+          "title": "metadata",
+          "alternate": {
+            "s3": {
+              "href": "s3://oin-hotosm-prod/635a638a5f1fd800066121ee/0/635a638a5f1fd800066121ef_meta.json",
+              "alternate:name": "S3"
+            }
+          },
+          "alternate:name": "HTTPS"
+        },
+        "thumbnail": {
+          "href": "https://oin-hotosm-prod.s3.amazonaws.com/635a638a5f1fd800066121ee/0/635a638a5f1fd800066121ef.png",
+          "type": "image/png",
+          "roles": [
+            "thumbnail"
+          ],
+          "title": "thumbnail",
+          "alternate": {
+            "s3": {
+              "href": "s3://oin-hotosm-prod/635a638a5f1fd800066121ee/0/635a638a5f1fd800066121ef.png",
+              "alternate:name": "S3"
+            }
+          },
+          "alternate:name": "HTTPS"
+        }
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                32.776438,
+                41.234219
+              ],
+              [
+                32.776448,
+                41.231327
+              ],
+              [
+                32.780766,
+                41.231335
+              ],
+              [
+                32.780756,
+                41.234228
+              ],
+              [
+                32.776438,
+                41.234219
+              ]
+            ]
+          ]
+        ]
+      },
+      "collection": "openaerialmap",
+      "properties": {
+        "gsd": 0.05078341391,
+        "title": "KONARI KOYU",
+        "created": "2022-10-27T13:56:28.028+03:00",
+        "license": "CC-BY-4.0",
+        "providers": [
+          {
+            "name": "WebODM",
+            "roles": [
+              "producer",
+              "licensor"
+            ],
+            "description": "okan şafak,okn.safak@gmail.com"
+          }
+        ],
+        "instruments": [
+          "DJI FC2103"
+        ],
+        "end_datetime": "2021-05-17T17:55:29Z",
+        "start_datetime": "2021-05-17T16:55:29Z",
+        "oam:platform_type": "uav",
+        "oam:producer_name": "WebODM"
+      },
+      "stac_version": "1.1.0",
+      "stac_extensions": [
+        "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+        "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+        "https://stac-extensions.github.io/alternate-assets/v1.2.0/schema.json",
+        "https://hotosm.github.io/stactools-hotosm/oam/v0.1.0/schema.json"
+      ]
+    }
+  ],
+  "numberReturned": 2
+}
