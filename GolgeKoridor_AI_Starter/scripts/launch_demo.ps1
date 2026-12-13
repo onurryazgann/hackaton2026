@@ -12,7 +12,40 @@ if ($LASTEXITCODE -ne 0) {
     exit 1
 }
 
-$expectedKey = [Environment]::GetEnvironmentVariable('GOOGLE_MAPS_API_KEY')
+$expectedKey = [string][Environment]::GetEnvironmentVariable('GOOGLE_MAPS_API_KEY')
+# A previous local demo may have been started with a session-only Maps key.
+# Recover its browser key in memory when launching a new backend on another port.
+# Never write it to a file or print it to the console.
+if (-not $expectedKey) {
+    foreach ($existingPort in 8765..8770) {
+        $existing = "http://127.0.0.1:$existingPort/"
+        try {
+            $spec = Invoke-RestMethod -Uri ($existing + 'openapi.json') -TimeoutSec 1
+            if ($spec.info.title -ne 'GölgeKoridor pilot API') { continue }
+            $existingPilot = Invoke-RestMethod -Uri ($existing + 'api/pilot') -TimeoutSec 1
+            if ($existingPilot.source_id -ne '635a64355f1fd800066121f3') { continue }
+            $config = Invoke-RestMethod -Uri ($existing + 'api/google-map-config') -TimeoutSec 1
+            if ($config.enabled -and $config.api_key) {
+                $expectedKey = [string]$config.api_key
+                $env:GOOGLE_MAPS_API_KEY = $expectedKey
+                break
+            }
+        } catch { }
+    }
+}
+$backendHash = (Get-FileHash -LiteralPath (Join-Path $root 'golgekoridor\api\main.py') -Algorithm SHA256).Hash
+$expectedRoot = [IO.Path]::GetFullPath($root).TrimEnd('\')
+function Test-CurrentServer([string]$candidate) {
+    try {
+        $identity = Invoke-RestMethod -Uri ($candidate + 'api/runtime') -TimeoutSec 1
+        if (-not [string]::Equals($identity.root.TrimEnd('\'), $expectedRoot, [StringComparison]::OrdinalIgnoreCase)) { return $false }
+        if ($identity.backend_sha256 -ne $backendHash -or $identity.regional_analyses -ne $true) { return $false }
+        $spec = Invoke-RestMethod -Uri ($candidate + 'openapi.json') -TimeoutSec 1
+        if (-not $spec.paths.PSObject.Properties['/api/regional-analyses']) { return $false }
+        $config = Invoke-RestMethod -Uri ($candidate + 'api/google-map-config') -TimeoutSec 1
+        return $config.api_key -eq $expectedKey
+    } catch { return $false }
+}
 $url = $null
 foreach ($port in 8765..8770) {
     $candidate = "http://127.0.0.1:$port/"
@@ -25,11 +58,8 @@ foreach ($port in 8765..8770) {
     } catch { $occupied = $false }
 
     if ($occupied) {
-        try {
-            $response = Invoke-RestMethod -Uri ($candidate + 'api/google-map-config') -TimeoutSec 2
-            if ($expectedKey -and $response.api_key -ne $expectedKey) { continue }
-            if ($null -ne $response.enabled) { $url = $candidate; break }
-        } catch { }
+        if (Test-CurrentServer $candidate) { $url = $candidate; break }
+        Write-Host "Port $port dolu; bu klasordeki guncel backend dogrulanamadi, sonraki porta geciliyor."
         continue
     }
 
@@ -37,17 +67,20 @@ foreach ($port in 8765..8770) {
     New-Item -ItemType Directory -Path $out -Force | Out-Null
     $proc = Start-Process -FilePath $python -ArgumentList '-m','uvicorn','golgekoridor.api.main:app','--host','127.0.0.1','--port',"$port" -WorkingDirectory $root -WindowStyle Hidden -RedirectStandardOutput (Join-Path $out "server_$port.stdout.log") -RedirectStandardError (Join-Path $out "server_$port.stderr.log") -PassThru
     $proc.Id | Set-Content -LiteralPath (Join-Path $out "server_$port.pid")
-    for ($i=0; $i -lt 40; $i++) {
+    for ($i=0; $i -lt 20; $i++) {
         Start-Sleep -Milliseconds 500
+        if ($proc.HasExited) { break }
         try {
-            $response = Invoke-RestMethod -Uri ($candidate + 'api/google-map-config') -TimeoutSec 2
-            if ($null -ne $response.enabled) { $url = $candidate; break }
-        } catch {
-            if ($proc.HasExited) { break }
-        }
+            if (Test-CurrentServer $candidate) { $url = $candidate; break }
+        } catch { }
     }
     if (-not $url) {
-        Write-Error "Sunucu acilmadi. outputs/server_$port.stderr.log dosyasini kontrol edin."
+        if ($proc.HasExited) {
+            Write-Host "Port $port icin sunucu baslamadi; sonraki port deneniyor. outputs/server_$port.stderr.log"
+            continue
+        }
+        Stop-Process -Id $proc.Id -ErrorAction SilentlyContinue
+        Write-Error "Sunucu dogrulanamadi. outputs/server_$port.stderr.log dosyasini kontrol edin."
         exit 1
     }
     break

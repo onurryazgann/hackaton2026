@@ -1,6 +1,7 @@
 """Single-origin demo API. Model is loaded once, and only catalogued local data is read."""
 
 import json
+import hashlib
 import os
 import threading
 import time
@@ -90,6 +91,15 @@ def google_map_config():
     # Maps JavaScript API and the application's HTTP referrers in Google Cloud.
     key = os.environ.get('GOOGLE_MAPS_API_KEY', '').strip()
     return {'enabled': bool(key), 'api_key': key}
+
+
+@app.get('/api/runtime')
+def runtime_identity():
+    """Identify the running code so the launcher cannot reuse a stale backend."""
+    backend = Path(__file__).resolve()
+    return {'root': str(ROOT.resolve()),
+            'backend_sha256': hashlib.sha256(backend.read_bytes()).hexdigest(),
+            'regional_analyses': True}
 
 
 @app.get('/api/health')

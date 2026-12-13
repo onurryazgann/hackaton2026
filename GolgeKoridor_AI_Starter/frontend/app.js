@@ -100,7 +100,9 @@ async function startAnalysis(){
     });
     const data=await response.json();
     if(mine!==requestNumber)return;
-    if(!response.ok)throw new Error(data.detail||`HTTP ${response.status}`);
+    if(!response.ok)throw new Error(response.status===404 && !detailed
+      ? 'Bu porttaki sunucu bölgesel analiz API’sini içermiyor. run.bat ile güncel uygulamayı açın.'
+      : data.detail||`HTTP ${response.status}`);
     resultLayer=L.imageOverlay(data.overlay_url,boundsFrom(data.bounds),{
       opacity:Number($('opacity').value)/100,interactive:false
     }).addTo(satelliteMap);
