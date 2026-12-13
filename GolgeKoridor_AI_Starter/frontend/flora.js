@@ -1,6 +1,7 @@
 // Flora records are examples, not a local inventory or planting advice.
 let floraCatalog = null;
 let floraPhotos = {};
+let shadeTreeCatalog = null;
 const floraPanel = document.getElementById('floraPanel');
 const floraDialog = document.getElementById('floraDialog');
 
@@ -52,7 +53,8 @@ function openFloraDetail(entry, record, city, photo) {
   };
   add('Bilimsel ad', entry.scientific_name || 'Tür düzeyi belirtilmedi');
   add('İl',city);
-  add('Kayıt türü ve kapsamı',entry.status);
+  add(entry.shade_candidate?'Ön değerlendirme':'Kayıt türü ve kapsamı',entry.status);
+  if(entry.shade_candidate){add('Gölge potansiyeli',entry.reason);add('Koşullar',entry.conditions);add('Saha kontrolü',record.site_check);}
   body.append(floraElement('p','',decodeFloraText(record.scope)));
   if(photo){
     body.append(floraElement('p','flora-photo-credit','Referans görseli; bu ilde veya seçili alanda çekildiği anlamına gelmez. Boyutlandırılmış WebP.'));
@@ -64,10 +66,41 @@ function openFloraDetail(entry, record, city, photo) {
       : 'Tür düzeyi belirtilmediği için yanlış fotoğraf eşleştirilmedi.'));
   }
   const recordRow=floraElement('p');
-  recordRow.append(floraLink(entry.source || record.source, 'Orijinal kayıt' + (entry.license ? ' (' + entry.license + ')' : '')));
+  recordRow.append(floraLink(entry.source || record.source, entry.shade_candidate?'Tür özellikleri (RHS)':'Orijinal kayıt' + (entry.license ? ' (' + entry.license + ')' : '')));
+  if(entry.shade_candidate){
+    recordRow.append(document.createTextNode(' · '),floraLink(entry.range_source,'Yayılış (Kew)'),document.createTextNode(' · '),floraLink(entry.extra_source,'Ek tür kaynağı'));
+  }
   body.append(recordRow);
-  body.append(floraElement('p','flora-photo-credit','Liste dikim tavsiyesi değildir.'));
+  body.append(floraElement('p','flora-photo-credit',entry.shade_candidate?'Bu aday uzman incelemesi olmadan dikim kararı olarak kullanılamaz.':'Liste dikim tavsiyesi değildir.'));
   if (!floraDialog.open) floraDialog.showModal();
+}
+function renderShadeTree(code, city) {
+  const panel=document.getElementById('shadeTreePanel');
+  const container=document.getElementById('shadeTreeCard');
+  container.replaceChildren();
+  const key=shadeTreeCatalog?.provinces?.[code];
+  const profile=key && shadeTreeCatalog.profiles?.[key];
+  panel.hidden=!profile;
+  if(!profile)return;
+  const entry={...profile,shade_candidate:true};
+  const record={scope:shadeTreeCatalog.scope,site_check:shadeTreeCatalog.site_check};
+  const photo=floraPhoto(entry);
+  const row=floraElement('article','flora-card shade-tree-card');
+  const thumb=floraElement('button','flora-thumb');
+  thumb.type='button';thumb.setAttribute('aria-label',entry.name+' ayrıntıları');
+  showFloraImage(thumb,entry,photo);
+  const content=floraElement('div','flora-card-copy');
+  const title=floraElement('button','flora-name',entry.name);
+  title.type='button';
+  const detail=()=>openFloraDetail(entry,record,city,photo);
+  thumb.addEventListener('click',detail);title.addEventListener('click',detail);
+  content.append(title,floraElement('i','flora-scientific',entry.scientific_name),
+    floraElement('span','flora-badge',entry.status),
+    floraElement('p','shade-tree-reason',entry.reason));
+  const more=floraElement('button','shade-tree-detail','Koşulları incele');
+  more.type='button';more.addEventListener('click',detail);
+  content.append(more);
+  row.append(thumb,content);container.append(row);
 }
 function renderFlora(code, name) {
   floraPanel.hidden = !code;
@@ -76,6 +109,7 @@ function renderFlora(code, name) {
   const source = document.getElementById('floraSource');
   list.replaceChildren();
   source.hidden=true;
+  renderShadeTree(code,name);
   if (!code) return;
   document.getElementById('floraTitle').textContent = name + ' – Flora kayıtları';
   const record = floraCatalog?.provinces?.[code];
@@ -124,3 +158,7 @@ fetch('/assets/flora_photos.json').then(r => {
   if (!r.ok) throw new Error('HTTP '+r.status);
   return r.json();
 }).then(data => {floraPhotos=data.photos || {};refreshSelectedFlora();}).catch(()=>{floraPhotos={};});
+fetch('/assets/shade_trees.json').then(r => {
+  if (!r.ok) throw new Error('HTTP '+r.status);
+  return r.json();
+}).then(data => {shadeTreeCatalog=data;refreshSelectedFlora();}).catch(()=>{shadeTreeCatalog=null;});

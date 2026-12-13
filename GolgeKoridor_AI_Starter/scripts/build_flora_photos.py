@@ -206,6 +206,7 @@ def write_manifest(photos, identified, unidentified):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--shade-only", action="store_true", help="try only the new shade-tree candidates; preserve existing flora photos")
     parser.add_argument("--limit", type=int, default=None, help="only try N missing names for a pilot run")
     parser.add_argument("--workers", type=int, default=3, choices=range(1,5))
     args = parser.parse_args()
@@ -224,12 +225,23 @@ def main():
             match = re.fullmatch(r"https://www\.gbif\.org/occurrence/(\d+)", entry.get("source") or "")
             if match:
                 names[normalized_name][1].add(int(match.group(1)))
+    shade_path = FRONT / "shade_trees.json"
+    shade_names = set()
+    if shade_path.exists():
+        shade = json.loads(shade_path.read_text(encoding="utf-8"))
+        for profile in shade["profiles"].values():
+            name = profile["scientific_name"]
+            key = normalized(name)
+            shade_names.add(key)
+            names.setdefault(key, [name, set()])
     PHOTO_DIR.mkdir(exist_ok=True)
     previous = json.loads(MANIFEST.read_text(encoding="utf-8")).get("photos", {}) if MANIFEST.exists() else {}
     photos = {key: value for key, value in previous.items()
               if key in names and re.fullmatch(r"flora_photos/[a-f0-9]{16}\.webp", value.get("path",""))
               and (FRONT / value["path"]).is_file() and value.get("author") and allowed_license(value.get("license_url"))}
     missing = [(name, sorted(keys)) for key, (name, keys) in sorted(names.items()) if key not in photos]
+    if args.shade_only:
+        missing = [(name, keys) for name, keys in missing if normalized(name) in shade_names]
     if args.limit is not None:
         missing = missing[:max(0,args.limit)]
     with ThreadPoolExecutor(max_workers=args.workers) as pool:
@@ -240,6 +252,8 @@ def main():
             write_manifest(photos,len(names),unidentified)
     write_manifest(photos,len(names),unidentified)
     print(f"Coverage: {len(photos)}/{len(names)} identified names; {unidentified} unnamed entries use fallback.")
+    if shade_names:
+        print(f"Shade trees: {len(shade_names.intersection(photos))}/{len(shade_names)} images.")
     if not photos and missing:
         raise SystemExit("No photos collected. Check network access; no fabricated entries were written.")
 
