@@ -7,7 +7,7 @@ const fold = s => s.toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u
 let offlinePilot = false;
 let cityLayer, cityFeatures = new Map(), selectedLayer, pilot, previewLayer, resultLayer, roadLayer, aoiLayer, drawing = false, dragStart = null, requestNumber = 0, activeController = null;
 let drawingMode = 'rectangle', polygonVertices = [], polygonPreview = null;
-const provinceMap = L.map('provinceMap',{zoomControl:false,scrollWheelZoom:false,dragging:false,doubleClickZoom:false,boxZoom:false,attributionControl:false});
+const provinceMap = L.map('provinceMap',{zoomControl:false,scrollWheelZoom:false,dragging:false,doubleClickZoom:false,boxZoom:false,attributionControl:false,zoomSnap:.25});
 const satelliteMap = L.map('satelliteMap',{zoomControl:false,preferCanvas:true}).setView([40,34],6);
 const osmLayer = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:20,attribution:'© OpenStreetMap contributors'}).addTo(satelliteMap);
 const oamLayer = L.tileLayer('https://global.imagery.hotosm.org/{z}/{x}/{y}.png',{maxZoom:21,attribution:'Imagery © OpenAerialMap / OIN (CC BY 4.0)',opacity:1});
@@ -115,11 +115,67 @@ $('cancelPolygon').addEventListener('click',()=>setDrawing(false));
 $('clearArea').addEventListener('click',clearArea);
 $('useView').addEventListener('click',()=>{if(window.googleViewActive)return;clearArea();aoiLayer=L.rectangle(satelliteMap.getBounds(),{color:'#d37b2e',weight:2,fillOpacity:.08}).addTo(satelliteMap);updateArea()});
 
-function chooseCity(code,skipSatellite=false){clearArea();if(selectedLayer)selectedLayer.setStyle({color:'#7aa98b',weight:1,fillColor:'#b6d6bd',fillOpacity:.72});selectedLayer=cityFeatures.get(code)||null;if(!selectedLayer)return;selectedLayer.setStyle({color:'#1e7046',weight:2.5,fillColor:'#5aaf79',fillOpacity:.82});selectedLayer.bringToFront();provinceMap.fitBounds(selectedLayer.getBounds(),{padding:[10,10]});if(!skipSatellite)satelliteMap.fitBounds(selectedLayer.getBounds(),{padding:[28,28],maxZoom:10});$('cityList').value=code;$('mapTitle').textContent=trName(code);$('mapSub').textContent=code==='TR-78'?'Konarı pilotunda ayrıntılı, diğer alanlarda 10 m bölgesel analiz yapılabilir.':'Bu ilde 10 m ESA WorldCover 2021 bölgesel analizi yapılabilir.';setMessage(code==='TR-78'?'Pilot alanına git düğmesini kullanın.':'Haritadan alan seçip bölgesel arazi örtüsünü inceleyebilirsiniz.','idle');window.dispatchEvent(new CustomEvent('provincechange',{detail:{code,name:trName(code)}}))}
-$('resetCity').addEventListener('click',()=>{clearArea();if(selectedLayer){selectedLayer.setStyle({color:'#7aa98b',weight:1,fillColor:'#b6d6bd',fillOpacity:.72});selectedLayer=null}$('cityList').value='';provinceMap.fitBounds(cityLayer.getBounds(),{padding:[6,6]});satelliteMap.setView([40,34],6);$('mapTitle').textContent='Konum seçin';$('mapSub').textContent='İl seçin veya Karabük pilotuna gidin.';window.dispatchEvent(new CustomEvent('provincechange',{detail:{code:''}}))});
+// The layout follows the same city state used by the analysis, without changing its inputs.
+const dashboard = document.querySelector('.dashboard');
+let cityLayoutTimer = null, pendingSatelliteFit = null;
+function fitProvinceForLayout(){
+  if(!cityLayer)return;
+  provinceMap.fitBounds((selectedLayer || cityLayer).getBounds(),{
+    padding:selectedLayer?[10,10]:[6,6],animate:false
+  });
+}
+function resizeDashboardMaps(){
+  if(provinceMap.getContainer().clientWidth)provinceMap.invalidateSize({animate:false,debounceMoveend:true});
+  if(dashboard.classList.contains('has-city') && satelliteMap.getContainer().clientWidth){
+    satelliteMap.invalidateSize({animate:false,debounceMoveend:true});
+  }
+}
+function fitSatelliteForLayout(bounds,options){
+  satelliteMap.fitBounds(bounds,{...options,animate:false});
+  if(cityLayoutTimer!==null)pendingSatelliteFit={bounds,options};
+}
+function setCityLayout(active){
+  if(dashboard.classList.contains('has-city')===active)return;
+  clearTimeout(cityLayoutTimer);
+  pendingSatelliteFit=null;
+  dashboard.classList.toggle('has-city',active);
+  resizeDashboardMaps();
+  const animate=matchMedia('(min-width:1041px)').matches && !matchMedia('(prefers-reduced-motion:reduce)').matches;
+  cityLayoutTimer=setTimeout(()=>{
+    cityLayoutTimer=null;
+    resizeDashboardMaps();
+    fitProvinceForLayout();
+    if(active && window.googleViewActive && typeof googleMapInstance!=='undefined' && googleMapInstance){
+      const center=googleMapInstance.getCenter();
+      google.maps.event.trigger(googleMapInstance,'resize');
+      if(center)googleMapInstance.setCenter(center);
+    }
+    if(active && pendingSatelliteFit){
+      const {bounds,options}=pendingSatelliteFit;
+      satelliteMap.fitBounds(bounds,{...options,animate:false});
+      window.googleViewActive && syncGoogleFromLeaflet();
+    }
+    pendingSatelliteFit=null;
+  },animate?550:0);
+}
+if(typeof ResizeObserver!=='undefined'){
+  const mapResizeObserver=new ResizeObserver(entries=>{
+    resizeDashboardMaps();
+    if(cityLayoutTimer===null && entries.some(entry=>entry.target===provinceMap.getContainer()))fitProvinceForLayout();
+  });
+  mapResizeObserver.observe(provinceMap.getContainer());
+  mapResizeObserver.observe(satelliteMap.getContainer());
+}
+// Do not override a user-selected viewport or area during the opening animation.
+for(const type of ['pointerdown','wheel','keydown']){
+  document.querySelector('.map-frame').addEventListener(type,()=>{pendingSatelliteFit=null},{capture:true,passive:true});
+}
+
+function chooseCity(code,skipSatellite=false){if(!code){$('resetCity').click();return}if(!cityFeatures.has(code))return;pendingSatelliteFit=null;clearArea();if(selectedLayer)selectedLayer.setStyle({color:'#7aa98b',weight:1,fillColor:'#b6d6bd',fillOpacity:.72});selectedLayer=cityFeatures.get(code)||null;if(!selectedLayer)return;selectedLayer.setStyle({color:'#1e7046',weight:2.5,fillColor:'#5aaf79',fillOpacity:.82});selectedLayer.bringToFront();setCityLayout(true);fitProvinceForLayout();if(!skipSatellite)fitSatelliteForLayout(selectedLayer.getBounds(),{padding:[28,28],maxZoom:10});$('cityList').value=code;$('mapTitle').textContent=trName(code);$('mapSub').textContent=code==='TR-78'?'Konarı pilotunda ayrıntılı, diğer alanlarda 10 m bölgesel analiz yapılabilir.':'Bu ilde 10 m ESA WorldCover 2021 bölgesel analizi yapılabilir.';setMessage(code==='TR-78'?'Pilot alanına git düğmesini kullanın.':'Haritadan alan seçip bölgesel arazi örtüsünü inceleyebilirsiniz.','idle');window.dispatchEvent(new CustomEvent('provincechange',{detail:{code,name:trName(code)}}))}
+$('resetCity').addEventListener('click',()=>{pendingSatelliteFit=null;clearArea();if(selectedLayer){selectedLayer.setStyle({color:'#7aa98b',weight:1,fillColor:'#b6d6bd',fillOpacity:.72});selectedLayer=null}$('cityList').value='';$('citySearch').value='';for(const option of $('cityList').options)option.hidden=false;satelliteMap.setView([40,34],6,{animate:false});setCityLayout(false);fitProvinceForLayout();$('mapTitle').textContent='Konum seçin';$('mapSub').textContent='İl seçin veya Karabük pilotuna gidin.';window.dispatchEvent(new CustomEvent('provincechange',{detail:{code:''}}))});
 $('cityList').addEventListener('change',e=>chooseCity(e.target.value));
 $('citySearch').addEventListener('input',e=>{const q=fold(e.target.value.trim());for(const option of $('cityList').options){if(option.value)option.hidden=!!q&&!fold(option.textContent).includes(q)}const first=[...$('cityList').options].find(o=>o.value&&!o.hidden);if(q&&first&&[...$('cityList').options].filter(o=>o.value&&!o.hidden).length===1)chooseCity(first.value)});
-$('goPilot').addEventListener('click',()=>{if(!pilot)return;chooseCity('TR-78',true);satelliteMap.stop();satelliteMap.fitBounds(boundsFrom(pilot.bounds),{padding:[40,40],maxZoom:18,animate:false});satelliteMap.invalidateSize()});
+$('goPilot').addEventListener('click',()=>{if(!pilot)return;chooseCity('TR-78',true);satelliteMap.stop();fitSatelliteForLayout(boundsFrom(pilot.bounds),{padding:[40,40],maxZoom:18});satelliteMap.invalidateSize()});
 
 function renderLandCover(data) {
   const regional=data.mode==='regional_10m';
@@ -222,7 +278,7 @@ $('analyzeBtn').addEventListener('click',startAnalysis);
 $('opacity').addEventListener('input',e=>{const value=Number(e.target.value);$('opacityValue').textContent=value+'%';if(resultLayer)resultLayer.setOpacity(value/100)});
 $('showOverlay').addEventListener('change',e=>{if(!resultLayer)return;if(e.target.checked)resultLayer.addTo(satelliteMap);else satelliteMap.removeLayer(resultLayer)});
 
-async function init(){try{const [provinces,pilotData,health]=await Promise.all([fetch('/api/provinces').then(r=>r.json()),fetch('/api/pilot').then(r=>r.json()),fetch('/api/health').then(r=>r.json())]);if(provinces.features.length!==81)throw new Error('81 il verisi eksik');pilot=pilotData;$('modelBadge').textContent=health.model_ready?(health.cuda_available?'AI hazır · GPU':'AI hazır · CPU'):'Model dosyası eksik';$('modelBadge').classList.add(health.model_ready?'ready':'error');cityLayer=L.geoJSON(provinces,{style:{color:'#7aa98b',weight:1,fillColor:'#b6d6bd',fillOpacity:.72},onEachFeature:(feature,layer)=>{const code=feature.properties.shapeISO;cityFeatures.set(code,layer);layer.bindTooltip(trName(code));layer.on('mouseover',()=>{if(layer!==selectedLayer)layer.setStyle({fillColor:'#7cc794'})});layer.on('mouseout',()=>{if(layer!==selectedLayer)cityLayer.resetStyle(layer)});layer.on('click',()=>chooseCity(code))}}).addTo(provinceMap);provinceMap.fitBounds(cityLayer.getBounds(),{padding:[6,6]});for(let code=1;code<=81;code++){const id='TR-'+String(code).padStart(2,'0');const option=document.createElement('option');option.value=id;option.textContent=trName(id);$('cityList').append(option)}const bounds=boundsFrom(pilot.bounds);previewLayer=L.imageOverlay(pilot.preview_url,bounds,{opacity:1,interactive:false}).addTo(satelliteMap);previewLayer.bringToFront();$('mapSub').textContent='İstediğiniz yerde alan seçin; ayrıntı düzeyi veri kaynağına bağlıdır.';setTimeout(()=>{provinceMap.invalidateSize();satelliteMap.invalidateSize()},150)}catch(error){$('modelBadge').textContent='Veri yüklenemedi';$('modelBadge').classList.add('error');setMessage('Harita verileri yüklenemedi: '+error.message,'error')}}
+async function init(){try{const [provinces,pilotData,health]=await Promise.all([fetch('/api/provinces').then(r=>r.json()),fetch('/api/pilot').then(r=>r.json()),fetch('/api/health').then(r=>r.json())]);if(provinces.features.length!==81)throw new Error('81 il verisi eksik');pilot=pilotData;$('modelBadge').textContent=health.model_ready?(health.cuda_available?'AI hazır · GPU':'AI hazır · CPU'):'Model dosyası eksik';$('modelBadge').classList.add(health.model_ready?'ready':'error');cityLayer=L.geoJSON(provinces,{style:{color:'#7aa98b',weight:1,fillColor:'#b6d6bd',fillOpacity:.72},onEachFeature:(feature,layer)=>{const code=feature.properties.shapeISO;cityFeatures.set(code,layer);layer.bindTooltip(trName(code));layer.on('mouseover',()=>{if(layer!==selectedLayer)layer.setStyle({fillColor:'#7cc794'})});layer.on('mouseout',()=>{if(layer!==selectedLayer)cityLayer.resetStyle(layer)});layer.on('click',()=>chooseCity(code))}}).addTo(provinceMap);provinceMap.fitBounds(cityLayer.getBounds(),{padding:[6,6]});for(let code=1;code<=81;code++){const id='TR-'+String(code).padStart(2,'0');const option=document.createElement('option');option.value=id;option.textContent=trName(id);$('cityList').append(option)}const bounds=boundsFrom(pilot.bounds);previewLayer=L.imageOverlay(pilot.preview_url,bounds,{opacity:1,interactive:false}).addTo(satelliteMap);previewLayer.bringToFront();$('mapSub').textContent='İstediğiniz yerde alan seçin; ayrıntı düzeyi veri kaynağına bağlıdır.';setTimeout(()=>{resizeDashboardMaps();if(cityLayoutTimer===null)fitProvinceForLayout()},150)}catch(error){$('modelBadge').textContent='Veri yüklenemedi';$('modelBadge').classList.add('error');$('cityEmptyMessage').textContent='Harita verileri yüklenemedi: '+error.message;setMessage('Harita verileri yüklenemedi: '+error.message,'error')}}
 for(const [name,color] of Object.entries(colors)){
   if(name==='Background')continue;
   const item=document.createElement('span');

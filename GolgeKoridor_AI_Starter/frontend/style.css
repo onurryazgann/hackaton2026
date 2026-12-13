@@ -123,3 +123,28 @@ button:disabled{opacity:.5}
 .flora-panel .info-heading,.road-panel .info-heading,.planning-panel .info-heading{width:100%}
 @media(max-width:750px){.greening-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:430px){.greening-grid{grid-template-columns:1fr 1fr}.comparison-row{grid-template-columns:1fr;gap:4px}}
+
+/* Dynamic province selection and analysis workspace. */
+.dashboard{align-items:start}
+.dashboard .sidebar,.dashboard .workspace{min-width:0}
+.dashboard:not(.has-city) .workspace{align-self:stretch;display:grid;place-items:center}
+.dashboard:not(.has-city) .workspace > :not(.city-empty-state){display:none}
+.dashboard.has-city .city-empty-state{display:none}
+.dashboard:not(.has-city) #resetCity{display:none}
+.city-empty-state{padding:12px 0;text-align:center;max-width:24rem;overflow-wrap:anywhere}
+.city-empty-state h2{font-size:19px;letter-spacing:-.025em;margin:0 0 10px;color:var(--text)}
+.city-empty-state p{margin:0;font-size:13px;line-height:1.6;color:var(--muted)}
+@media(min-width:1041px){
+  .dashboard{grid-template-columns:minmax(0,4fr) minmax(220px,1fr);transition:grid-template-columns 500ms ease-in-out}
+  .dashboard.has-city{grid-template-columns:minmax(360px,1fr) minmax(0,3fr)}
+  #provinceMap{height:clamp(420px,58vh,640px);transition:height 500ms ease-in-out}
+  .dashboard.has-city #provinceMap{height:308px}
+}
+@media(max-width:1040px){
+  .dashboard:not(.has-city) .sidebar{display:block}
+  .dashboard:not(.has-city) #provinceMap{height:clamp(260px,45vw,450px)}
+  .dashboard:not(.has-city) .workspace{min-height:150px}
+}
+@media(prefers-reduced-motion:reduce){
+  .dashboard,#provinceMap{transition:none!important}
+}
