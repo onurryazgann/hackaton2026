@@ -22,3 +22,7 @@ GBIF API: https://www.gbif.org/developer/occurrence ; veri atfı: https://www.gb
 | Düzce | [Düzce İl Kültür ve Turizm Müdürlüğü, bitki örtüsü](https://duzce.ktb.gov.tr/TR-211369/iklimi-ve-bitki-ortusu.html); il orman ağaç adları. |
 
 İlk dört ildeki kaynak ve kapsam açıklamaları katalog dosyasında ayrıdır; Konya girdisi bölge müdürlüğünün üç ili kapsayan kaynağıdır, il envanteri değildir. Özellikle ad düzeyindeki resmî listelerde bilimsel tür kimliği boş tutuldu.
+
+## CP16: referans görselleri
+
+Gözlem kayıtları değiştirilmez. Görseller ayrı bir manifestte tutulur; görselin lisansı kayıt lisansından ayrıdır. Görseller ve kredi bilgileri yalnızca başarılı indirme sonrasında `frontend/flora_photos.json` dosyasına yazılır. Ayrıntılar ve oluşturma komutu için [CP16 raporu](CP16_REPORT.md).

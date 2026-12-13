@@ -11,7 +11,7 @@ test('province changes show sourced flora and clear unsupported selections', asy
     if (!nodes.has(id)) nodes.set(id, {
       hidden: false, textContent: '', href: '', value: '', selectedOptions: [], children: [],
       replaceChildren() { this.children = []; },
-      append(...items) { this.children.push(...items); }
+      append(...items) { this.children.push(...items); }, style:{}, setAttribute(){}, addEventListener(){}
     });
     return nodes.get(id);
   }
@@ -20,7 +20,8 @@ test('province changes show sourced flora and clear unsupported selections', asy
     document: {getElementById: node, createElement: () => node(`item-${nodes.size}`),
       createTextNode: value => value},
     window: {addEventListener: (name, callback) => { if (name === 'provincechange') provinceChange = callback; }},
-    fetch: async () => ({ok: true, json: async () => catalog})
+    icon: name => ({icon:name}),
+    fetch: async url => ({ok: true, json: async () => url.includes('flora_photos') ? {photos:{}} : catalog})
   };
   vm.createContext(context);
   vm.runInContext(fs.readFileSync(path.join(__dirname, '../frontend/flora.js'), 'utf8'), context);
@@ -50,4 +51,21 @@ test('province changes show sourced flora and clear unsupported selections', asy
   }
   provinceChange({detail: {code: ''}});
   assert.equal(node('floraPanel').hidden, true);
+});
+
+test('flora labels decode escaped characters and photos require a valid local manifest', async () => {
+  const context = {
+    document:{getElementById:()=>({}),createTextNode:x=>x},
+    window:{addEventListener(){}},
+    fetch:async()=>({ok:true,json:async()=>({photos:{}})})
+  };
+  vm.createContext(context);
+  vm.runInContext(fs.readFileSync(path.join(__dirname,'../frontend/flora.js'),'utf8'),context);
+  assert.equal(context.decodeFloraText('Eski&#351;ehir'),'Eskişehir');
+  assert.equal(context.floraPhoto({scientific_name:null}),null);
+  vm.runInContext("floraPhotos = {'lamium orientale': {path:'flora_photos/0123456789abcdef.webp',author:'Test author',license:'CC BY 4.0',license_url:'https://creativecommons.org/licenses/by/4.0/',source:'https://example.org/photo'}}",context);
+  assert.equal(context.floraPhoto({scientific_name:'Lamium orientale'}).author,'Test author');
+  assert.equal(context.floraPhoto({scientific_name:'Caragana grandiflora'}),null);
+  vm.runInContext("floraPhotos['lamium orientale'].path='https://example.org/a.jpg'",context);
+  assert.equal(context.floraPhoto({scientific_name:'Lamium orientale'}),null);
 });
