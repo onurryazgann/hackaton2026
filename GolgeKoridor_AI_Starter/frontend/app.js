@@ -76,7 +76,29 @@ function finishPolygon(){
   updateArea();
 }
 function abortOld(){requestNumber++;if(activeController){activeController.abort();activeController=null}}
-function resetResult(){abortOld();setIconLabel($('analyzeBtn'),'scan-search','Analiz et');$('resultTechnical').textContent='';if($('analysisModeLine'))$('analysisModeLine').hidden=true;resetPlans();window.onGoogleAnalysisReset?.();if(roadLayer){satelliteMap.removeLayer(roadLayer);roadLayer=null;}if(roadList){roadList.replaceChildren();roadStatus.textContent='Yol verisi bekleniyor.';}if(resultLayer){satelliteMap.removeLayer(resultLayer);resultLayer=null}$('resultBody').hidden=true;$('analyzeBtn').disabled=true;window.refreshLayerAvailability?.()}
+function resetResult(){
+  abortOld();
+  setIconLabel($('analyzeBtn'),'scan-search','Analiz et');
+  $('resultBody').hidden=true;
+  $('resultTechnical').textContent='';
+  $('resultSource').textContent='';
+  for(const id of ['treeMetric','roadMetric','coverageMetric','timeMetric'])$(id).textContent='—';
+  const regionalSummary=$('regionalSummary');
+  if(regionalSummary){regionalSummary.textContent='';regionalSummary.hidden=true;}
+  $('greeningPanel').hidden=true;
+  $('greeningSummary').textContent='';
+  $('greeningDetails').textContent='';
+  $('greeningBar').style.width='0%';
+  window.resetAnalysisInfo?.();
+  resetPlans();
+  window.onGoogleAnalysisReset?.();
+  if(roadLayer){satelliteMap.removeLayer(roadLayer);roadLayer=null;}
+  if(roadList){roadList.replaceChildren();roadStatus.textContent='Yol verisi bekleniyor.';}
+  $('roadDetails').textContent='Haritadaki bir yol kesimine tıklayın.';
+  if(resultLayer){satelliteMap.removeLayer(resultLayer);resultLayer=null;}
+  $('analyzeBtn').disabled=true;
+  window.refreshLayerAvailability?.();
+}
 function clearArea(){setDrawing(false);resetResult();if(aoiLayer){satelliteMap.removeLayer(aoiLayer);aoiLayer=null}window.onAreaCleared?.();$('aoiLabel').textContent='Henüz alan seçilmedi';$('aoiDetail').textContent='Haritada bir alan seçin.';setMessage('Analiz için haritada bir alan seçin.','idle')}
 function updateArea(){
   resetResult();

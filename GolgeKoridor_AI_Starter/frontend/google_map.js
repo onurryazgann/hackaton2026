@@ -75,8 +75,12 @@ function drawGoogleLayers() {
 }
 
 window.onGoogleAnalysisReset = () => {
+  const hadAnalysis = Boolean(googleAnalysis);
   googleAnalysis = googleRoadData = googlePlanData = null;
   clearGoogleLayers();
+  if (hadAnalysis && window.googleViewActive) {
+    googleStatus('Google haritası yalnızca altlıktır. Yeni alan seçin veya Analiz et ile seçili alanı inceleyin; Konarı pilotunda SegFormer, diğer bölgelerde ESA WorldCover 2021 kullanılır.');
+  }
 };
 window.onGoogleAnalysisReady = data => {
   googleAnalysis = data;
