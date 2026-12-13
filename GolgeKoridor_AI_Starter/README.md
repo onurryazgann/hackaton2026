@@ -101,6 +101,21 @@ Ağaç örtüsü kod 10, yapılaşmış alan kod 50'dir. Diğer sınıflar çal�
 
 ## 3. Algoritmalar ve matematiksel yöntemler
 
+### Uygulamada aktif hesapların kapsamı
+
+Aşağıdaki formüller yalnızca deneysel notlarda bulunan yöntemler değildir: güncel arayüzden erişilebilen backend fonksiyonlarında uygulanır. Ancak her analiz modunda hepsi çalışmaz.
+
+| Hesap | Çalıştığı mod | Kullanıcıya yansıması | Kod izi |
+| --- | --- | --- | --- |
+| Kentsel ağaçlandırma puanı | Konarı + bölgesel 10 m analiz | Ağaçlandırma ihtiyacı kartı; veri/şehirleşme eşikleri sağlanmazsa puan boş | [greening_priority](golgekoridor/analysis/application/greening.py#L6-L30) → [renderGreening](frontend/app.js#L236-L248) |
+| Yol koridoru önceliği | Yalnız Konarı; yerel OSM verisi ve yeterli geçerli piksel gerekli | Renkli yol katmanı, kesim listesi ve kesim puanı | [analyze_roads](golgekoridor/roads/priority.py#L108-L117) → [roads_ui.js](frontend/roads_ui.js) |
+| Dengeli / azami gölge aday seçimi | Yalnız Konarı; kaydedilmiş sınıf maskesi, yol verisi ve uygun adaylar gerekli | Koşullu yeşil altyapı senaryosu, iki strateji ve haritadaki aday noktaları | [create_plans / _choose](golgekoridor/planning/scenario.py#L96-L149) → [planning_ui.js](frontend/planning_ui.js) |
+| Potansiyel yağmur suyu hacmi | Yalnız Konarı senaryo hesabı | Plan kartında litre cinsinden akış potansiyeli; kullanıcı yağış ve katsayı değerlerini değiştirebilir | [scenario_litres](golgekoridor/planning/scenario.py#L21-L23) → [plan çıktısı](golgekoridor/planning/scenario.py#L133-L139) |
+
+[Analiz butonu](frontend/app.js#L250-L291) seçilen alan pilot sınırları içindeyse `POST /api/analyses`, aksi halde `POST /api/regional-analyses` çağırır. Yalnız pilot yolunda `loadRoads` ve `loadPlans` çalıştırılır. Plan arayüzü `POST /api/analyses/{analysis_id}/plans` isteğiyle hesapları tetikler. Bölgesel modda yol ve plan panelleri [gizlenir](frontend/app.js#L202-L207); bu nedenle 10 m şehir analizine yol, dikim veya su hesabı özelliği atfedilmemelidir.
+
+Bu iz sürme kaynak kodu üzerinden yapılmıştır; yeni bir canlı çalıştırma veya doğruluk testi değildir.
+
 ### 3.1. Coğrafi ön işleme, tiling ve piksel sınıflandırması
 
 AOI, WGS84 (EPSG:4326) koordinatlarıyla alınır. Pilot GeoTIFF'in EPSG:32636 koordinatları haritada kullanılan EPSG:3857 gridine dönüştürülür. Yer çözünürlüğünü yaklaşık korumak için orta enlemde Mercator ölçeği düzeltilir:
@@ -194,7 +209,7 @@ $$
 S_{road}=0.75H+0.25G
 $$
 
-$H$ gölge ihtiyacı proxy'si, $G$ koridor devamlılığı proxy'sidir. 75 ve üzeri yüksek, 50–75 arası (75 hariç) orta, 50 altı düşük önceliktir; yetersiz veride unknown döner.
+$H$ gölge ihtiyacı proxy'si, $G$ koridor devamlılığı proxy'sidir. 75 ve üzeri yüksek, 50–75 arası (75 hariç) orta, 50 altı düşük önceliktir; yetersiz veride unknown döner. Kodda H ve G, ardından yol puanı bir ondalığa yuvarlanır.
 
 Bu yöntem yalnız ağaç oranına bakmak yerine birbirine bağlı uzun açık güzergâhları da dikkate alır. Güneş açısı, bina gölgesi, yaya yoğunluğu veya gerçek kaldırım genişliği ölçülmez. OSM yol ekseni kaldırımın varlığını garanti etmez.
 
@@ -202,7 +217,7 @@ Kod: [roads/priority.py](golgekoridor/roads/priority.py). Ayrıntı: [CP3 bulgul
 
 ### 3.5. Koşullu dikim adayları ve greedy çok kriterli seçim
 
-Yüksek öncelikli yol kesimlerinin %25, %50 ve %75 noktalarında yol doğrultusuna dik olarak her iki yanda 7, 11 ve 15 m uzaklıklar incelenir. İlk uygun uzaklık kabul edilir; en fazla 60 aday üretilir. Aday merkezinin Bareland veya Rangeland sınıfında olması ve varsayımsal taç alanındaki açık sınıf oranının en az %55 olması gerekir. Bu yalnızca görüntüye dayalı aday taramasıdır; otlakların dikime açılmasını öneren saha kararı değildir.
+Puanı hesaplanabilen yol kesimleri yüksek puandan düşüğe sıralanır. Kesimlerin %25, %50 ve %75 noktalarında yol doğrultusuna dik olarak her iki yanda 7, 11 ve 15 m uzaklıklar incelenir. İlk uygun uzaklık kabul edilir; en fazla 60 aday üretilir. Aday merkezinin Bareland veya Rangeland sınıfında olması ve varsayımsal taç alanındaki açık sınıf oranının en az %55 olması gerekir. Bu yalnızca görüntüye dayalı aday taramasıdır; otlakların dikime açılmasını öneren saha kararı değildir.
 
 İki plan aynı müdahale adedi üst sınırı ile greedy (açgözlü) algoritma kullanır. Her iterasyonda henüz seçilmemiş, diğer seçilen noktalara en az 10 m uzaklıktaki adaylardan en büyük marjinal puanı veren seçilir. Bu yöntem kolay açıklanabilir ve hızlıdır; küresel optimum garantisi yoktur.
 
@@ -219,6 +234,8 @@ $$
 | Maksimum gölge | $h$ |
 | Dengeli sürdürülebilirlik | $0.50h+0.35w+0.15g$ |
 | Yağış veya akış katsayısı sıfır ise dengeli plan | $0.50h+0.50g$ |
+
+Su bileşeni, yağış ve akış katsayısı pozitif olduğu sürece yeni sert yüzey alanına bağlıdır; pozitif yağış veya katsayı büyüklüğünün değişmesi tek başına aday sıralamasını değiştirmez, hesaplanan akış hacmini değiştirir. Sıfır değerinde dengeli stratejinin ağırlıkları tablodaki gibi değişir.
 
 Alan tekrarlarını engellemek için geometrik union/difference ve raster Boolean maskeleri kullanılır. Yeterli aday yoksa istenen müdahale adedinden daha az nokta seçilebilir. Tür alternatifleri, pilotun üç kaynaklı türünden sırayla atanır; tür bazlı optimizasyon değildir.
 
