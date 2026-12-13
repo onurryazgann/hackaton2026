@@ -26,6 +26,7 @@ from golgekoridor.analysis.application.worldcover import (
     RegionalDataError, colorize, fetch_worldcover,
 )
 from golgekoridor.analysis.application.geotiff import valid_histogram
+from golgekoridor.analysis.application.greening import greening_priority
 from golgekoridor.analysis.data.segformer import DEFAULT_MODEL, SegFormerAdapter, verify_files
 from golgekoridor.analysis.domain.labels import LABELS, PALETTE
 from golgekoridor.analysis.domain.model_spec import MODEL_ID, REVISION
@@ -33,6 +34,7 @@ from golgekoridor.roads.priority import analyze_roads
 from golgekoridor.planning.scenario import create_plans
 
 ROOT = Path(__file__).resolve().parents[2]
+BACKEND_SHA256_AT_STARTUP = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
 FRONTEND = ROOT / 'frontend'
 CATALOG = json.loads((ROOT/'data'/'karabuk_oam_stac_search.json').read_text(encoding='utf-8-sig'))
 SOURCES = {item['id']: item for item in CATALOG['features']}
@@ -96,9 +98,9 @@ def google_map_config():
 @app.get('/api/runtime')
 def runtime_identity():
     """Identify the running code so the launcher cannot reuse a stale backend."""
-    backend = Path(__file__).resolve()
     return {'root': str(ROOT.resolve()),
-            'backend_sha256': hashlib.sha256(backend.read_bytes()).hexdigest(),
+            'backend_sha256': BACKEND_SHA256_AT_STARTUP,
+            'runtime_generation': 'startup-hash-v2',
             'regional_analyses': True}
 
 
@@ -208,6 +210,11 @@ def analyze(request: AnalysisRequest):
                         'Ağaç sınıfı gerçek gölge değil; hata ve saha doğrulaması gerektirir.']}
     if not road_data:
         result['warnings'].append('Yol analizi kullanılamıyor: '+road_error)
+    built_percent = sum(result['classes'][label]['percent_of_valid'] for label in
+                        ('Developed space', 'Road', 'Building'))
+    result['greening_priority'] = greening_priority(
+        result['classes']['Tree']['percent_of_valid'], built_percent,
+        result['coverage_percent'])
     (directory/'report.json').write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding='utf-8')
     return result
 
@@ -259,6 +266,10 @@ def regional_analyze(bbox: BBox):
                      'Yapılaşmış alan yol, kaldırım veya geçirimsiz yüzey ölçümü değildir.',
                      'Bu çözünürlükte yol önceliği ve dikim noktası hesaplanmaz.'],
     }
+    result['greening_priority'] = greening_priority(
+        result['classes']['Tree']['percent_of_valid'],
+        result['classes']['BuiltUp']['percent_of_valid'],
+        result['coverage_percent'])
     (directory / 'report.json').write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding='utf-8')
     return result
 

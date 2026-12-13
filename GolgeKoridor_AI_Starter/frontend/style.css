@@ -9,3 +9,14 @@
 #googleMap[hidden]{display:none}
 .map-frame.google-active .map-caption{display:none}
 .map-frame.google-active #drawArea,.map-frame.google-active #useView{display:inline-block}
+.flora-panel{margin-top:20px;padding:16px;border-radius:14px;background:#f2f7ef;color:#244a37}
+.flora-panel h2{font-size:1rem;margin:0 0 8px}
+.flora-panel p{font-size:.86rem;line-height:1.45;margin:6px 0}
+.flora-panel #floraList{max-height:220px;overflow:auto;margin:12px 0}
+.flora-panel #floraList p{padding:7px 0;border-bottom:1px solid #dbe8d8}
+.flora-panel a{font-size:.82rem;color:#175d47}
+.greening-panel{margin:18px 0;padding:17px;border-radius:14px;background:#f2f7ef;color:#244a37}
+.greening-panel h3{margin:0 0 8px;font-size:1.02rem}
+.greening-panel p{line-height:1.5}
+.greening-track{height:9px;background:#d6e6d9;border-radius:9px;overflow:hidden}
+.greening-track span{display:block;height:100%;background:#d98b30;border-radius:9px}

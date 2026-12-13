@@ -39,7 +39,7 @@ function Test-CurrentServer([string]$candidate) {
     try {
         $identity = Invoke-RestMethod -Uri ($candidate + 'api/runtime') -TimeoutSec 1
         if (-not [string]::Equals($identity.root.TrimEnd('\'), $expectedRoot, [StringComparison]::OrdinalIgnoreCase)) { return $false }
-        if ($identity.backend_sha256 -ne $backendHash -or $identity.regional_analyses -ne $true) { return $false }
+        if ($identity.runtime_generation -ne 'startup-hash-v2' -or $identity.backend_sha256 -ne $backendHash -or $identity.regional_analyses -ne $true) { return $false }
         $spec = Invoke-RestMethod -Uri ($candidate + 'openapi.json') -TimeoutSec 1
         if (-not $spec.paths.PSObject.Properties['/api/regional-analyses']) { return $false }
         $config = Invoke-RestMethod -Uri ($candidate + 'api/google-map-config') -TimeoutSec 1

@@ -21,6 +21,7 @@
       <div id="provinceMap" role="application" aria-label="Türkiye il seçimi haritası"></div>
       <button id="resetCity" class="text-button" type="button">Türkiye görünümüne dön ↗</button>
       <div class="pilot-card"><span class="pill">AÇIK PİLOT</span><strong>Konarı Köyü · Karabük</strong><p>17 Mayıs 2021 tarihli izinli UAV ortofotosu. Şehir merkezi veya KBÜ alanı değildir.</p><button id="goPilot" class="secondary" type="button">Pilot görüntüsüne git <span>↗</span></button></div>
+      <section id="floraPanel" class="flora-panel" aria-live="polite" hidden><h2 id="floraTitle">Yerel flora kayıtları</h2><p id="floraNote"></p><div id="floraList"></div><a id="floraSource" target="_blank" rel="noopener noreferrer">OGM kaynağı ↗</a></section>
       <p class="source-note">İl sınırları: geoBoundaries / OSM Boundaries, CC BY-SA 2.0. Fotoğraf: OpenAerialMap / Open Imagery Network, CC BY 4.0.</p>
     </aside>
     <section class="workspace">
@@ -41,6 +42,7 @@
           <div class="metrics"><div class="metric"><span>Ağaç sınıfı</span><strong id="treeMetric">—</strong></div><div class="metric"><span>Yol sınıfı</span><strong id="roadMetric">—</strong></div><div class="metric"><span>Geçerli görüntü</span><strong id="coverageMetric">—</strong></div><div class="metric"><span>İşlem süresi</span><strong id="timeMetric">—</strong></div></div>
           <div class="overlay-controls"><label for="opacity">AI katmanı saydamlığı <output id="opacityValue">60%</output></label><input id="opacity" type="range" min="0" max="100" value="60"><label class="toggle"><input id="showOverlay" type="checkbox" checked> Maskeyi haritada göster</label></div>
           <div id="legend" class="legend"></div>
+            <section class="greening-panel" id="greeningPanel" hidden><h3>Ağaçlandırma ihtiyacı · kentsel tarama</h3><p id="greeningSummary"></p><div class="greening-track"><span id="greeningBar"></span></div><p id="greeningDetails"></p><p class="source-note">%30 mahalle taç örtüsü yaklaşımı: Konijnendijk (2023), 3-30-300 kuralının yalnızca 30 bileşeni. Buradaki oran sınıflama göstergesidir; 70/30 puan ağırlıkları proje varsayımıdır. Kesin gölge, ısı, dikim yeri veya saha uygunluğu ölçülmez. <a href="https://doi.org/10.1007/s11676-022-01523-z" target="_blank" rel="noopener noreferrer">Çalışma ↗</a></p></section>
           <div class="road-panel" id="roadPanel">
             <div class="road-head"><h3>Yaya koridoru önceliği</h3><label class="toggle"><input id="showRoads" type="checkbox" checked> Yolları göster</label></div>
             <p id="roadStatus">Yol verisi bekleniyor.</p>
@@ -71,6 +73,7 @@
   </main>
   <script src="/assets/vendor/leaflet/leaflet.js"></script>
   <script src="/assets/app.js" defer></script>
+  <script src="/assets/flora.js" defer></script>
   <script src="/assets/roads_ui.js" defer></script>
   <script src="/assets/planning_ui.js" defer></script>
   <script src="/assets/offline_ui.js" defer></script>

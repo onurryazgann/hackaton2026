@@ -44,8 +44,8 @@ $('drawArea').addEventListener('click',()=>setDrawing(!drawing));
 $('clearArea').addEventListener('click',clearArea);
 $('useView').addEventListener('click',()=>{if(window.googleViewActive)return;clearArea();aoiLayer=L.rectangle(satelliteMap.getBounds(),{color:'#d37b2e',weight:2,fillOpacity:.08}).addTo(satelliteMap);updateArea()});
 
-function chooseCity(code,skipSatellite=false){clearArea();if(selectedLayer)selectedLayer.setStyle({color:'#7aa98b',weight:1,fillColor:'#b6d6bd',fillOpacity:.72});selectedLayer=cityFeatures.get(code)||null;if(!selectedLayer)return;selectedLayer.setStyle({color:'#1e7046',weight:2.5,fillColor:'#5aaf79',fillOpacity:.82});selectedLayer.bringToFront();provinceMap.fitBounds(selectedLayer.getBounds(),{padding:[10,10]});if(!skipSatellite)satelliteMap.fitBounds(selectedLayer.getBounds(),{padding:[28,28],maxZoom:10});$('cityList').value=code;$('mapTitle').textContent=trName(code);$('mapSub').textContent=code==='TR-78'?'Konarı pilotunda ayrıntılı, diğer alanlarda 10 m bölgesel analiz yapılabilir.':'Bu ilde 10 m ESA WorldCover 2021 bölgesel analizi yapılabilir.';setMessage(code==='TR-78'?'Pilot alanına git düğmesini kullanın.':'Haritadan alan seçip bölgesel arazi örtüsünü inceleyebilirsiniz.','idle')}
-$('resetCity').addEventListener('click',()=>{clearArea();if(selectedLayer){selectedLayer.setStyle({color:'#7aa98b',weight:1,fillColor:'#b6d6bd',fillOpacity:.72});selectedLayer=null}$('cityList').value='';provinceMap.fitBounds(cityLayer.getBounds(),{padding:[6,6]});satelliteMap.setView([40,34],6);$('mapTitle').textContent='Konum seçin';$('mapSub').textContent='İl seçin veya Karabük pilotuna gidin.'});
+function chooseCity(code,skipSatellite=false){clearArea();if(selectedLayer)selectedLayer.setStyle({color:'#7aa98b',weight:1,fillColor:'#b6d6bd',fillOpacity:.72});selectedLayer=cityFeatures.get(code)||null;if(!selectedLayer)return;selectedLayer.setStyle({color:'#1e7046',weight:2.5,fillColor:'#5aaf79',fillOpacity:.82});selectedLayer.bringToFront();provinceMap.fitBounds(selectedLayer.getBounds(),{padding:[10,10]});if(!skipSatellite)satelliteMap.fitBounds(selectedLayer.getBounds(),{padding:[28,28],maxZoom:10});$('cityList').value=code;$('mapTitle').textContent=trName(code);$('mapSub').textContent=code==='TR-78'?'Konarı pilotunda ayrıntılı, diğer alanlarda 10 m bölgesel analiz yapılabilir.':'Bu ilde 10 m ESA WorldCover 2021 bölgesel analizi yapılabilir.';setMessage(code==='TR-78'?'Pilot alanına git düğmesini kullanın.':'Haritadan alan seçip bölgesel arazi örtüsünü inceleyebilirsiniz.','idle');window.dispatchEvent(new CustomEvent('provincechange',{detail:{code,name:trName(code)}}))}
+$('resetCity').addEventListener('click',()=>{clearArea();if(selectedLayer){selectedLayer.setStyle({color:'#7aa98b',weight:1,fillColor:'#b6d6bd',fillOpacity:.72});selectedLayer=null}$('cityList').value='';provinceMap.fitBounds(cityLayer.getBounds(),{padding:[6,6]});satelliteMap.setView([40,34],6);$('mapTitle').textContent='Konum seçin';$('mapSub').textContent='İl seçin veya Karabük pilotuna gidin.';window.dispatchEvent(new CustomEvent('provincechange',{detail:{code:''}}))});
 $('cityList').addEventListener('change',e=>chooseCity(e.target.value));
 $('citySearch').addEventListener('input',e=>{const q=fold(e.target.value.trim());for(const option of $('cityList').options){if(option.value)option.hidden=!!q&&!fold(option.textContent).includes(q)}const first=[...$('cityList').options].find(o=>o.value&&!o.hidden);if(q&&first&&[...$('cityList').options].filter(o=>o.value&&!o.hidden).length===1)chooseCity(first.value)});
 $('goPilot').addEventListener('click',()=>{if(!pilot)return;chooseCity('TR-78',true);satelliteMap.stop();satelliteMap.fitBounds(boundsFrom(pilot.bounds),{padding:[40,40],maxZoom:18,animate:false});satelliteMap.invalidateSize()});
@@ -84,6 +84,19 @@ function renderLandCover(data) {
     $('legend').append(item);
   }
 }
+function renderGreening(data) {
+  const panel=$('greeningPanel'), p=data.greening_priority;
+  panel.hidden=false;
+  if(!p){
+    $('greeningSummary').textContent='Öncelik hesabı bu sunucuda bulunmuyor.';
+    $('greeningBar').style.width='0%';
+    $('greeningDetails').textContent='Eski backend çalışıyor. Güncel sürümü run.bat ile açıp yeni açılan portta analizi tekrarlayın.';
+    return;
+  }
+  $('greeningSummary').textContent=p.score===null?'Öncelik puanı uygulanmadı':`Öncelik: ${p.level} · ${p.score.toFixed(1)}/100`;
+  $('greeningBar').style.width=`${p.score??0}%`;
+  $('greeningDetails').textContent=`Ağaç: %${p.tree_percent.toFixed(1)} · Yapılaşma göstergesi: %${p.built_percent.toFixed(1)} · Referans: %${p.target_percent.toFixed(0)} · Fark: ${p.gap_percentage_points.toFixed(1)} yüzde puan · Göreli açık: %${p.relative_deficit_percent.toFixed(1)}. ${p.reason}`;
+}
 async function startAnalysis(){
   const b=currentBox();
   if(!b || (offlinePilot && !withinPilot(b)))return;
@@ -108,6 +121,7 @@ async function startAnalysis(){
     }).addTo(satelliteMap);
     satelliteMap.fitBounds(boundsFrom(data.bounds),{padding:[25,25],maxZoom:20});
     renderLandCover(data);
+    renderGreening(data);
     $('treeMetric').textContent=data.classes.Tree.percent_of_valid.toFixed(1)+'%';
     $('roadMetric').textContent=(detailed?data.classes.Road:data.classes.BuiltUp).percent_of_valid.toFixed(1)+'%';
     $('coverageMetric').textContent=data.coverage_percent.toFixed(1)+'%';

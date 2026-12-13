@@ -1,0 +1,2665 @@
+{
+  "provinces": {
+    "TR-06": {
+      "scope": "Ankara ilinde doğal yayılışı OGM tarafından belirtilen örnek. İl geneli flora envanteri değildir.",
+      "source": "https://www.ogm.gov.tr/tr/yararli-bilgiler/haftanin-agaci/tuylu-mese",
+      "entries": [
+        {
+          "name": "Tüylü meşe",
+          "group": "Ağaç",
+          "scientific_name": "Quercus pubescens",
+          "status": "Ankara doğal yayılış listesinde geçer"
+        }
+      ]
+    },
+    "TR-35": {
+      "scope": "İzmir Balçova Ekoturizm Alanı bitki örtüsü. İl geneline veya seçili analiz alanına genellenmez.",
+      "source": "https://benimormanim.ogm.gov.tr/ekoturizm-rotalari/balcova-ekoturizm-alani-905",
+      "entries": [
+        {
+          "name": "Kızılçam",
+          "group": "Ağaç",
+          "scientific_name": null,
+          "status": "Balçova alanında hâkim ağaç adı"
+        },
+        {
+          "name": "Sandal",
+          "group": "Maki",
+          "scientific_name": null,
+          "status": "Balçova alanında raporlanmış"
+        },
+        {
+          "name": "Akçakesme",
+          "group": "Maki",
+          "scientific_name": null,
+          "status": "Balçova alanında raporlanmış"
+        },
+        {
+          "name": "Sakız",
+          "group": "Maki",
+          "scientific_name": null,
+          "status": "Balçova alanında raporlanmış"
+        },
+        {
+          "name": "Defne",
+          "group": "Maki",
+          "scientific_name": null,
+          "status": "Balçova alanında raporlanmış"
+        }
+      ]
+    },
+    "TR-42": {
+      "scope": "Konya Orman Bölge Müdürlüğü verisi Konya, Karaman ve Aksaray'ı kapsar; yalnızca Konya ili listesi değildir.",
+      "source": "https://www.ogm.gov.tr/konyaobm/kurulusumuz/genel-bilgiler",
+      "entries": [
+        {
+          "name": "Karaçam",
+          "group": "Ağaç",
+          "scientific_name": null,
+          "status": "OGM bölge ormanlarında geçer"
+        },
+        {
+          "name": "Meşe",
+          "group": "Ağaç",
+          "scientific_name": null,
+          "status": "OGM bölge ormanlarında geçer"
+        },
+        {
+          "name": "Ardıç",
+          "group": "Ağaç/çalı",
+          "scientific_name": null,
+          "status": "OGM bölge ormanlarında geçer"
+        },
+        {
+          "name": "Sedir",
+          "group": "Ağaç",
+          "scientific_name": null,
+          "status": "OGM bölge ormanlarında geçer"
+        }
+      ]
+    },
+    "TR-78": {
+      "scope": "OGM Karabük flora bölümünde il düzeyinde geçen adlar. Kentte dikim uygunluğu ölçülmedi.",
+      "source": "https://www.ogm.gov.tr/sertifikasyon/Zonguldak/KARAB%C3%9CK-FAUNA.pdf#page=26",
+      "entries": [
+        {
+          "name": "Karaçam",
+          "group": "Ağaç",
+          "scientific_name": null,
+          "status": "İlde orman ana ağaç adı olarak raporlanmış"
+        },
+        {
+          "name": "Kayın",
+          "group": "Ağaç",
+          "scientific_name": null,
+          "status": "İlde orman ana ağaç adı olarak raporlanmış"
+        },
+        {
+          "name": "Meşe",
+          "group": "Ağaç",
+          "scientific_name": null,
+          "status": "İlde orman ana ağaç adı olarak raporlanmış"
+        },
+        {
+          "name": "Gürgen",
+          "group": "Ağaç",
+          "scientific_name": null,
+          "status": "İlde tali ağaç adı olarak raporlanmış"
+        },
+        {
+          "name": "Kuşburnu",
+          "group": "Çalı",
+          "scientific_name": null,
+          "status": "İlde rastlandığı raporlanmış"
+        },
+        {
+          "name": "Çayır üçgülü",
+          "group": "Otsu bitki",
+          "scientific_name": null,
+          "status": "İlde görüldüğü raporlanmış"
+        }
+      ]
+    },
+    "TR-01": {
+      "scope": "Adana il adıyla GBIF'de yayımlanan, konumlu ve açık lisanslı üç örnek kayıt. Tam flora envanteri, doğal/yerli tür veya dikim önerisi değildir. Kayıtların coğrafi ve taksonomik doğruluğu bağımsız olarak doğrulanmadı.",
+      "source": "https://www.gbif.org/occurrence/search",
+      "entries": [
+        {
+          "name": "Scolymus hispanicus",
+          "group": "Bitki",
+          "scientific_name": "Scolymus hispanicus",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/5890167849",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        },
+        {
+          "name": "Blitum virgatum",
+          "group": "Bitki",
+          "scientific_name": "Blitum virgatum",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/4924183785",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        },
+        {
+          "name": "Medicago lupulina",
+          "group": "Bitki",
+          "scientific_name": "Medicago lupulina",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/6470076987",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        }
+      ]
+    },
+    "TR-02": {
+      "scope": "Ad&#305;yaman il adıyla GBIF'de yayımlanan, konumlu ve açık lisanslı üç örnek kayıt. Tam flora envanteri, doğal/yerli tür veya dikim önerisi değildir. Kayıtların coğrafi ve taksonomik doğruluğu bağımsız olarak doğrulanmadı.",
+      "source": "https://www.gbif.org/occurrence/search",
+      "entries": [
+        {
+          "name": "Quercus brantii",
+          "group": "Bitki",
+          "scientific_name": "Quercus brantii",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/4867989831",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        },
+        {
+          "name": "Olea europaea",
+          "group": "Bitki",
+          "scientific_name": "Olea europaea",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/5006904332",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        },
+        {
+          "name": "Ailanthus altissima",
+          "group": "Bitki",
+          "scientific_name": "Ailanthus altissima",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/5133395234",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        }
+      ]
+    },
+    "TR-03": {
+      "scope": "Afyonkarahisar il adıyla GBIF'de yayımlanan, konumlu ve açık lisanslı üç örnek kayıt. Tam flora envanteri, doğal/yerli tür veya dikim önerisi değildir. Kayıtların coğrafi ve taksonomik doğruluğu bağımsız olarak doğrulanmadı.",
+      "source": "https://www.gbif.org/occurrence/search",
+      "entries": [
+        {
+          "name": "Saponaria pumilio",
+          "group": "Bitki",
+          "scientific_name": "Saponaria pumilio",
+          "status": "GBIF koleksiyon örneği; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/667647339",
+          "license": "CC BY 4.0",
+          "dataset": "GBIF occurrence"
+        },
+        {
+          "name": "Cicer arietinum",
+          "group": "Bitki",
+          "scientific_name": "Cicer arietinum",
+          "status": "GBIF varlık kaydı (kanıt türü belirsiz); doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/1304888200",
+          "license": "CC BY 4.0",
+          "dataset": "GBIF occurrence"
+        },
+        {
+          "name": "Lathyrus inconspicuus",
+          "group": "Bitki",
+          "scientific_name": "Lathyrus inconspicuus",
+          "status": "GBIF varlık kaydı (kanıt türü belirsiz); doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/1304897500",
+          "license": "CC BY 4.0",
+          "dataset": "GBIF occurrence"
+        }
+      ]
+    },
+    "TR-04": {
+      "scope": "A&#287;r&#305; il adıyla GBIF'de yayımlanan, konumlu ve açık lisanslı üç örnek kayıt. Tam flora envanteri, doğal/yerli tür veya dikim önerisi değildir. Kayıtların coğrafi ve taksonomik doğruluğu bağımsız olarak doğrulanmadı.",
+      "source": "https://www.gbif.org/occurrence/search",
+      "entries": [
+        {
+          "name": "Silene latifolia",
+          "group": "Bitki",
+          "scientific_name": "Silene latifolia",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/4936171076",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        },
+        {
+          "name": "Lepidium vesicarium",
+          "group": "Bitki",
+          "scientific_name": "Lepidium vesicarium",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/4936362448",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        },
+        {
+          "name": "Cichorium intybus",
+          "group": "Bitki",
+          "scientific_name": "Cichorium intybus",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/4994547740",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        }
+      ]
+    },
+    "TR-05": {
+      "scope": "Amasya il adıyla GBIF'de yayımlanan, konumlu ve açık lisanslı üç örnek kayıt. Tam flora envanteri, doğal/yerli tür veya dikim önerisi değildir. Kayıtların coğrafi ve taksonomik doğruluğu bağımsız olarak doğrulanmadı.",
+      "source": "https://www.gbif.org/occurrence/search",
+      "entries": [
+        {
+          "name": "Sideritis montana",
+          "group": "Bitki",
+          "scientific_name": "Sideritis montana",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/6413511806",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        },
+        {
+          "name": "Euphorbia helioscopia",
+          "group": "Bitki",
+          "scientific_name": "Euphorbia helioscopia",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/4035015312",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        },
+        {
+          "name": "Peganum harmala",
+          "group": "Bitki",
+          "scientific_name": "Peganum harmala",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/5187643474",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        }
+      ]
+    },
+    "TR-07": {
+      "scope": "Antalya il adıyla GBIF'de yayımlanan, konumlu ve açık lisanslı üç örnek kayıt. Tam flora envanteri, doğal/yerli tür veya dikim önerisi değildir. Kayıtların coğrafi ve taksonomik doğruluğu bağımsız olarak doğrulanmadı.",
+      "source": "https://www.gbif.org/occurrence/search",
+      "entries": [
+        {
+          "name": "Plantago lanceolata",
+          "group": "Bitki",
+          "scientific_name": "Plantago lanceolata",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/6184726562",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        },
+        {
+          "name": "Veronica cymbalaria",
+          "group": "Bitki",
+          "scientific_name": "Veronica cymbalaria",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/6184762784",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        },
+        {
+          "name": "Papaver rhoeas",
+          "group": "Bitki",
+          "scientific_name": "Papaver rhoeas",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/6185176706",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        }
+      ]
+    },
+    "TR-08": {
+      "scope": "Artvin il adıyla GBIF'de yayımlanan, konumlu ve açık lisanslı üç örnek kayıt. Tam flora envanteri, doğal/yerli tür veya dikim önerisi değildir. Kayıtların coğrafi ve taksonomik doğruluğu bağımsız olarak doğrulanmadı.",
+      "source": "https://www.gbif.org/occurrence/search",
+      "entries": [
+        {
+          "name": "Allium schoenoprasum",
+          "group": "Bitki",
+          "scientific_name": "Allium schoenoprasum",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/4936234803",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        },
+        {
+          "name": "Silene vulgaris",
+          "group": "Bitki",
+          "scientific_name": "Silene vulgaris",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/4935917884",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        },
+        {
+          "name": "Origanum rotundifolium",
+          "group": "Bitki",
+          "scientific_name": "Origanum rotundifolium",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/4937003439",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        }
+      ]
+    },
+    "TR-09": {
+      "scope": "Ayd&#305;n il adıyla GBIF'de yayımlanan, konumlu ve açık lisanslı üç örnek kayıt. Tam flora envanteri, doğal/yerli tür veya dikim önerisi değildir. Kayıtların coğrafi ve taksonomik doğruluğu bağımsız olarak doğrulanmadı.",
+      "source": "https://www.gbif.org/occurrence/search",
+      "entries": [
+        {
+          "name": "Nicotiana glauca",
+          "group": "Bitki",
+          "scientific_name": "Nicotiana glauca",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/6178400573",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        },
+        {
+          "name": "Euphorbia helioscopia",
+          "group": "Bitki",
+          "scientific_name": "Euphorbia helioscopia",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/6178450984",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        },
+        {
+          "name": "Anagyris foetida",
+          "group": "Bitki",
+          "scientific_name": "Anagyris foetida",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/6178379995",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        }
+      ]
+    },
+    "TR-10": {
+      "scope": "Bal&#305;kesir il adıyla GBIF'de yayımlanan, konumlu ve açık lisanslı üç örnek kayıt. Tam flora envanteri, doğal/yerli tür veya dikim önerisi değildir. Kayıtların coğrafi ve taksonomik doğruluğu bağımsız olarak doğrulanmadı.",
+      "source": "https://www.gbif.org/occurrence/search",
+      "entries": [
+        {
+          "name": "Robinia pseudoacacia",
+          "group": "Bitki",
+          "scientific_name": "Robinia pseudoacacia",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/5168446317",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        },
+        {
+          "name": "Sarcopoterium spinosum",
+          "group": "Bitki",
+          "scientific_name": "Sarcopoterium spinosum",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/5167927786",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        },
+        {
+          "name": "Oxalis articulata",
+          "group": "Bitki",
+          "scientific_name": "Oxalis articulata",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/6273273748",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        }
+      ]
+    },
+    "TR-11": {
+      "scope": "Bilecik il adıyla GBIF'de yayımlanan, konumlu ve açık lisanslı üç örnek kayıt. Tam flora envanteri, doğal/yerli tür veya dikim önerisi değildir. Kayıtların coğrafi ve taksonomik doğruluğu bağımsız olarak doğrulanmadı.",
+      "source": "https://www.gbif.org/occurrence/search",
+      "entries": [
+        {
+          "name": "Helleborus orientalis",
+          "group": "Bitki",
+          "scientific_name": "Helleborus orientalis",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/4976191145",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        },
+        {
+          "name": "Geranium asphodeloides",
+          "group": "Bitki",
+          "scientific_name": "Geranium asphodeloides",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/4976227787",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        },
+        {
+          "name": "Parentucellia latifolia",
+          "group": "Bitki",
+          "scientific_name": "Parentucellia latifolia",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/4976231357",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        }
+      ]
+    },
+    "TR-12": {
+      "scope": "Bing�l il adıyla GBIF'de yayımlanan, konumlu ve açık lisanslı üç örnek kayıt. Tam flora envanteri, doğal/yerli tür veya dikim önerisi değildir. Kayıtların coğrafi ve taksonomik doğruluğu bağımsız olarak doğrulanmadı.",
+      "source": "https://www.gbif.org/occurrence/search",
+      "entries": [
+        {
+          "name": "Medicago minima",
+          "group": "Bitki",
+          "scientific_name": "Medicago minima",
+          "status": "GBIF varlık kaydı (kanıt türü belirsiz); doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/1300731265",
+          "license": "CC BY 4.0",
+          "dataset": "GBIF occurrence"
+        },
+        {
+          "name": "Medicago rigidula",
+          "group": "Bitki",
+          "scientific_name": "Medicago rigidula",
+          "status": "GBIF varlık kaydı (kanıt türü belirsiz); doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/1300731330",
+          "license": "CC BY 4.0",
+          "dataset": "GBIF occurrence"
+        },
+        {
+          "name": "Medicago polymorpha",
+          "group": "Bitki",
+          "scientific_name": "Medicago polymorpha",
+          "status": "GBIF varlık kaydı (kanıt türü belirsiz); doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/1300731376",
+          "license": "CC BY 4.0",
+          "dataset": "GBIF occurrence"
+        }
+      ]
+    },
+    "TR-13": {
+      "scope": "Bitlis il adıyla GBIF'de yayımlanan, konumlu ve açık lisanslı üç örnek kayıt. Tam flora envanteri, doğal/yerli tür veya dikim önerisi değildir. Kayıtların coğrafi ve taksonomik doğruluğu bağımsız olarak doğrulanmadı.",
+      "source": "https://www.gbif.org/occurrence/search",
+      "entries": [
+        {
+          "name": "Stachys annua",
+          "group": "Bitki",
+          "scientific_name": "Stachys annua",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/4945793809",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        },
+        {
+          "name": "Quercus infectoria",
+          "group": "Bitki",
+          "scientific_name": "Quercus infectoria",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/4946567010",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        },
+        {
+          "name": "Alkanna orientalis",
+          "group": "Bitki",
+          "scientific_name": "Alkanna orientalis",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/4945612892",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        }
+      ]
+    },
+    "TR-14": {
+      "scope": "Bolu il adıyla GBIF'de yayımlanan, konumlu ve açık lisanslı üç örnek kayıt. Tam flora envanteri, doğal/yerli tür veya dikim önerisi değildir. Kayıtların coğrafi ve taksonomik doğruluğu bağımsız olarak doğrulanmadı.",
+      "source": "https://www.gbif.org/occurrence/search",
+      "entries": [
+        {
+          "name": "Ornithogalum fimbriatum",
+          "group": "Bitki",
+          "scientific_name": "Ornithogalum fimbriatum",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/6186066065",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        },
+        {
+          "name": "Eragrostis pilosa",
+          "group": "Bitki",
+          "scientific_name": "Eragrostis pilosa",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/6885160352",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        },
+        {
+          "name": "Carpinus betulus",
+          "group": "Bitki",
+          "scientific_name": "Carpinus betulus",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/6885064571",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        }
+      ]
+    },
+    "TR-15": {
+      "scope": "Burdur il adıyla GBIF'de yayımlanan, konumlu ve açık lisanslı üç örnek kayıt. Tam flora envanteri, doğal/yerli tür veya dikim önerisi değildir. Kayıtların coğrafi ve taksonomik doğruluğu bağımsız olarak doğrulanmadı.",
+      "source": "https://www.gbif.org/occurrence/search",
+      "entries": [
+        {
+          "name": "Euphorbia austroanatolica",
+          "group": "Bitki",
+          "scientific_name": "Euphorbia austroanatolica",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/6452141530",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        },
+        {
+          "name": "Cephalanthera rubra",
+          "group": "Bitki",
+          "scientific_name": "Cephalanthera rubra",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/5938167272",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        },
+        {
+          "name": "Pinguicula crystallina",
+          "group": "Bitki",
+          "scientific_name": "Pinguicula crystallina",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/6441377142",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        }
+      ]
+    },
+    "TR-16": {
+      "scope": "Bursa il adıyla GBIF'de yayımlanan, konumlu ve açık lisanslı üç örnek kayıt. Tam flora envanteri, doğal/yerli tür veya dikim önerisi değildir. Kayıtların coğrafi ve taksonomik doğruluğu bağımsız olarak doğrulanmadı.",
+      "source": "https://www.gbif.org/occurrence/search",
+      "entries": [
+        {
+          "name": "Geranium lucidum",
+          "group": "Bitki",
+          "scientific_name": "Geranium lucidum",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/6235057462",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        },
+        {
+          "name": "Humulus lupulus",
+          "group": "Bitki",
+          "scientific_name": "Humulus lupulus",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/6184987599",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        },
+        {
+          "name": "Vicia sativa",
+          "group": "Bitki",
+          "scientific_name": "Vicia sativa",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/4846808791",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        }
+      ]
+    },
+    "TR-17": {
+      "scope": "�anakkale il adıyla GBIF'de yayımlanan, konumlu ve açık lisanslı üç örnek kayıt. Tam flora envanteri, doğal/yerli tür veya dikim önerisi değildir. Kayıtların coğrafi ve taksonomik doğruluğu bağımsız olarak doğrulanmadı.",
+      "source": "https://www.gbif.org/occurrence/search",
+      "entries": [
+        {
+          "name": "Bupleurum flavum",
+          "group": "Bitki",
+          "scientific_name": "Bupleurum flavum",
+          "status": "GBIF koleksiyon örneği; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/6924610927",
+          "license": "CC BY 4.0",
+          "dataset": "Vascular Plants"
+        },
+        {
+          "name": "Avena sativa",
+          "group": "Bitki",
+          "scientific_name": "Avena sativa",
+          "status": "GBIF varlık kaydı (kanıt türü belirsiz); doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/1300586496",
+          "license": "CC BY 4.0",
+          "dataset": "GBIF occurrence"
+        },
+        {
+          "name": "Avena sterilis",
+          "group": "Bitki",
+          "scientific_name": "Avena sterilis",
+          "status": "GBIF varlık kaydı (kanıt türü belirsiz); doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/1300586601",
+          "license": "CC BY 4.0",
+          "dataset": "GBIF occurrence"
+        }
+      ]
+    },
+    "TR-18": {
+      "scope": "�ank&#305;r&#305; il adıyla GBIF'de yayımlanan, konumlu ve açık lisanslı üç örnek kayıt. Tam flora envanteri, doğal/yerli tür veya dikim önerisi değildir. Kayıtların coğrafi ve taksonomik doğruluğu bağımsız olarak doğrulanmadı.",
+      "source": "https://www.gbif.org/occurrence/search",
+      "entries": [
+        {
+          "name": "Avena sativa",
+          "group": "Bitki",
+          "scientific_name": "Avena sativa",
+          "status": "GBIF varlık kaydı (kanıt türü belirsiz); doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/1300581091",
+          "license": "CC BY 4.0",
+          "dataset": "GBIF occurrence"
+        },
+        {
+          "name": "Avena sterilis",
+          "group": "Bitki",
+          "scientific_name": "Avena sterilis",
+          "status": "GBIF varlık kaydı (kanıt türü belirsiz); doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/1300582142",
+          "license": "CC BY 4.0",
+          "dataset": "GBIF occurrence"
+        },
+        {
+          "name": "Vicia abbreviata",
+          "group": "Bitki",
+          "scientific_name": "Vicia abbreviata",
+          "status": "GBIF varlık kaydı (kanıt türü belirsiz); doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/1300775990",
+          "license": "CC BY 4.0",
+          "dataset": "GBIF occurrence"
+        }
+      ]
+    },
+    "TR-19": {
+      "scope": "�orum il adıyla GBIF'de yayımlanan, konumlu ve açık lisanslı üç örnek kayıt. Tam flora envanteri, doğal/yerli tür veya dikim önerisi değildir. Kayıtların coğrafi ve taksonomik doğruluğu bağımsız olarak doğrulanmadı.",
+      "source": "https://www.gbif.org/occurrence/search",
+      "entries": [
+        {
+          "name": "Avena sativa",
+          "group": "Bitki",
+          "scientific_name": "Avena sativa",
+          "status": "GBIF varlık kaydı (kanıt türü belirsiz); doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/1300584906",
+          "license": "CC BY 4.0",
+          "dataset": "GBIF occurrence"
+        },
+        {
+          "name": "Avena sterilis",
+          "group": "Bitki",
+          "scientific_name": "Avena sterilis",
+          "status": "GBIF varlık kaydı (kanıt türü belirsiz); doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/1300585047",
+          "license": "CC BY 4.0",
+          "dataset": "GBIF occurrence"
+        },
+        {
+          "name": "Vicia anatolica",
+          "group": "Bitki",
+          "scientific_name": "Vicia anatolica",
+          "status": "GBIF varlık kaydı (kanıt türü belirsiz); doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/1300775976",
+          "license": "CC BY 4.0",
+          "dataset": "GBIF occurrence"
+        }
+      ]
+    },
+    "TR-20": {
+      "scope": "Denizli il adıyla GBIF'de yayımlanan, konumlu ve açık lisanslı üç örnek kayıt. Tam flora envanteri, doğal/yerli tür veya dikim önerisi değildir. Kayıtların coğrafi ve taksonomik doğruluğu bağımsız olarak doğrulanmadı.",
+      "source": "https://www.gbif.org/occurrence/search",
+      "entries": [
+        {
+          "name": "Bellardia trixago",
+          "group": "Bitki",
+          "scientific_name": "Bellardia trixago",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/4952241568",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        },
+        {
+          "name": "Peganum harmala",
+          "group": "Bitki",
+          "scientific_name": "Peganum harmala",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/4952319287",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        },
+        {
+          "name": "Paliurus spina-christi",
+          "group": "Bitki",
+          "scientific_name": "Paliurus spina-christi",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/4952391160",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        }
+      ]
+    },
+    "TR-21": {
+      "scope": "Diyarbak&#305;r il adıyla GBIF'de yayımlanan, konumlu ve açık lisanslı üç örnek kayıt. Tam flora envanteri, doğal/yerli tür veya dikim önerisi değildir. Kayıtların coğrafi ve taksonomik doğruluğu bağımsız olarak doğrulanmadı.",
+      "source": "https://www.gbif.org/occurrence/search",
+      "entries": [
+        {
+          "name": "Anemone coronaria",
+          "group": "Bitki",
+          "scientific_name": "Anemone coronaria",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/6185280337",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        },
+        {
+          "name": "Euphorbia helioscopia",
+          "group": "Bitki",
+          "scientific_name": "Euphorbia helioscopia",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/6178422475",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        },
+        {
+          "name": "Lemna minor",
+          "group": "Bitki",
+          "scientific_name": "Lemna minor",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/6178501049",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        }
+      ]
+    },
+    "TR-22": {
+      "scope": "Edirne il adıyla GBIF'de yayımlanan, konumlu ve açık lisanslı üç örnek kayıt. Tam flora envanteri, doğal/yerli tür veya dikim önerisi değildir. Kayıtların coğrafi ve taksonomik doğruluğu bağımsız olarak doğrulanmadı.",
+      "source": "https://www.gbif.org/occurrence/search",
+      "entries": [
+        {
+          "name": "Silybum marianum",
+          "group": "Bitki",
+          "scientific_name": "Silybum marianum",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/4847025270",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        },
+        {
+          "name": "Hordeum murinum",
+          "group": "Bitki",
+          "scientific_name": "Hordeum murinum",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/5133384547",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        },
+        {
+          "name": "Eryngium campestre",
+          "group": "Bitki",
+          "scientific_name": "Eryngium campestre",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/3698100573",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        }
+      ]
+    },
+    "TR-23": {
+      "scope": "Elaz&#305;&#287; il adıyla GBIF'de yayımlanan, konumlu ve açık lisanslı üç örnek kayıt. Tam flora envanteri, doğal/yerli tür veya dikim önerisi değildir. Kayıtların coğrafi ve taksonomik doğruluğu bağımsız olarak doğrulanmadı.",
+      "source": "https://www.gbif.org/occurrence/search",
+      "entries": [
+        {
+          "name": "Astrodaucus orientalis",
+          "group": "Bitki",
+          "scientific_name": "Astrodaucus orientalis",
+          "status": "GBIF koleksiyon örneği; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/6346478622",
+          "license": "CC BY 4.0",
+          "dataset": "GBIF occurrence"
+        },
+        {
+          "name": "Medicago minima",
+          "group": "Bitki",
+          "scientific_name": "Medicago minima",
+          "status": "GBIF varlık kaydı (kanıt türü belirsiz); doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/1300731712",
+          "license": "CC BY 4.0",
+          "dataset": "GBIF occurrence"
+        },
+        {
+          "name": "Medicago radiata",
+          "group": "Bitki",
+          "scientific_name": "Medicago radiata",
+          "status": "GBIF varlık kaydı (kanıt türü belirsiz); doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/1300731291",
+          "license": "CC BY 4.0",
+          "dataset": "GBIF occurrence"
+        }
+      ]
+    },
+    "TR-24": {
+      "scope": "Erzincan il adıyla GBIF'de yayımlanan, konumlu ve açık lisanslı üç örnek kayıt. Tam flora envanteri, doğal/yerli tür veya dikim önerisi değildir. Kayıtların coğrafi ve taksonomik doğruluğu bağımsız olarak doğrulanmadı.",
+      "source": "https://www.gbif.org/occurrence/search",
+      "entries": [
+        {
+          "name": "Ricinus communis",
+          "group": "Bitki",
+          "scientific_name": "Ricinus communis",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/5830968702",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        },
+        {
+          "name": "Medicago sativa",
+          "group": "Bitki",
+          "scientific_name": "Medicago sativa",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/6130108288",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        },
+        {
+          "name": "Veronica beccabunga",
+          "group": "Bitki",
+          "scientific_name": "Veronica beccabunga",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/6130583346",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        }
+      ]
+    },
+    "TR-25": {
+      "scope": "Erzurum il adıyla GBIF'de yayımlanan, konumlu ve açık lisanslı üç örnek kayıt. Tam flora envanteri, doğal/yerli tür veya dikim önerisi değildir. Kayıtların coğrafi ve taksonomik doğruluğu bağımsız olarak doğrulanmadı.",
+      "source": "https://www.gbif.org/occurrence/search",
+      "entries": [
+        {
+          "name": "Astragalus oreades",
+          "group": "Bitki",
+          "scientific_name": "Astragalus oreades",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/4945486324",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        },
+        {
+          "name": "Vaccinium uliginosum",
+          "group": "Bitki",
+          "scientific_name": "Vaccinium uliginosum",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/5761045976",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        },
+        {
+          "name": "Coronilla varia",
+          "group": "Bitki",
+          "scientific_name": "Coronilla varia",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/6441124970",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        }
+      ]
+    },
+    "TR-26": {
+      "scope": "Eski&#351;ehir il adıyla GBIF'de yayımlanan, konumlu ve açık lisanslı üç örnek kayıt. Tam flora envanteri, doğal/yerli tür veya dikim önerisi değildir. Kayıtların coğrafi ve taksonomik doğruluğu bağımsız olarak doğrulanmadı.",
+      "source": "https://www.gbif.org/occurrence/search",
+      "entries": [
+        {
+          "name": "Lamium orientale",
+          "group": "Bitki",
+          "scientific_name": "Lamium orientale",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/4976376217",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        },
+        {
+          "name": "Caragana grandiflora",
+          "group": "Bitki",
+          "scientific_name": "Caragana grandiflora",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/6334385794",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        },
+        {
+          "name": "Convolvulus arvensis",
+          "group": "Bitki",
+          "scientific_name": "Convolvulus arvensis",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/5007232134",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        }
+      ]
+    },
+    "TR-27": {
+      "scope": "Gaziantep il adıyla GBIF'de yayımlanan, konumlu ve açık lisanslı üç örnek kayıt. Tam flora envanteri, doğal/yerli tür veya dikim önerisi değildir. Kayıtların coğrafi ve taksonomik doğruluğu bağımsız olarak doğrulanmadı.",
+      "source": "https://www.gbif.org/occurrence/search",
+      "entries": [
+        {
+          "name": "Ailanthus altissima",
+          "group": "Bitki",
+          "scientific_name": "Ailanthus altissima",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/6918650545",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        },
+        {
+          "name": "Rhus coriaria",
+          "group": "Bitki",
+          "scientific_name": "Rhus coriaria",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/6943334573",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        },
+        {
+          "name": "Trifolium repens",
+          "group": "Bitki",
+          "scientific_name": "Trifolium repens",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/5153104878",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        }
+      ]
+    },
+    "TR-28": {
+      "scope": "Giresun il adıyla GBIF'de yayımlanan, konumlu ve açık lisanslı üç örnek kayıt. Tam flora envanteri, doğal/yerli tür veya dikim önerisi değildir. Kayıtların coğrafi ve taksonomik doğruluğu bağımsız olarak doğrulanmadı.",
+      "source": "https://www.gbif.org/occurrence/search",
+      "entries": [
+        {
+          "name": "Trifolium resupinatum",
+          "group": "Bitki",
+          "scientific_name": "Trifolium resupinatum",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/4137739014",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        },
+        {
+          "name": "Cichorium intybus",
+          "group": "Bitki",
+          "scientific_name": "Cichorium intybus",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/4413630612",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        },
+        {
+          "name": "Cymbalaria muralis",
+          "group": "Bitki",
+          "scientific_name": "Cymbalaria muralis",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/4512043866",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        }
+      ]
+    },
+    "TR-29": {
+      "scope": "G�m�&#351;hane il adıyla GBIF'de yayımlanan, konumlu ve açık lisanslı üç örnek kayıt. Tam flora envanteri, doğal/yerli tür veya dikim önerisi değildir. Kayıtların coğrafi ve taksonomik doğruluğu bağımsız olarak doğrulanmadı.",
+      "source": "https://www.gbif.org/occurrence/search",
+      "entries": [
+        {
+          "name": "Avena sterilis",
+          "group": "Bitki",
+          "scientific_name": "Avena sterilis",
+          "status": "GBIF varlık kaydı (kanıt türü belirsiz); doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/1300571155",
+          "license": "CC BY 4.0",
+          "dataset": "GBIF occurrence"
+        },
+        {
+          "name": "Avena fatua",
+          "group": "Bitki",
+          "scientific_name": "Avena fatua",
+          "status": "GBIF varlık kaydı (kanıt türü belirsiz); doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/1300762653",
+          "license": "CC BY 4.0",
+          "dataset": "GBIF occurrence"
+        },
+        {
+          "name": "Daucus carota",
+          "group": "Bitki",
+          "scientific_name": "Daucus carota",
+          "status": "GBIF varlık kaydı (kanıt türü belirsiz); doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/1304889844",
+          "license": "CC BY 4.0",
+          "dataset": "GBIF occurrence"
+        }
+      ]
+    },
+    "TR-30": {
+      "scope": "Hakkari il adıyla GBIF'de yayımlanan, konumlu ve açık lisanslı üç örnek kayıt. Tam flora envanteri, doğal/yerli tür veya dikim önerisi değildir. Kayıtların coğrafi ve taksonomik doğruluğu bağımsız olarak doğrulanmadı.",
+      "source": "https://www.gbif.org/occurrence/search",
+      "entries": [
+        {
+          "name": "Michauxia laevigata",
+          "group": "Bitki",
+          "scientific_name": "Michauxia laevigata",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/6919044666",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        },
+        {
+          "name": "Vicia noeana",
+          "group": "Bitki",
+          "scientific_name": "Vicia noeana",
+          "status": "GBIF varlık kaydı (kanıt türü belirsiz); doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/1300776237",
+          "license": "CC BY 4.0",
+          "dataset": "GBIF occurrence"
+        },
+        {
+          "name": "Cicer oxyodon",
+          "group": "Bitki",
+          "scientific_name": "Cicer oxyodon",
+          "status": "GBIF varlık kaydı (kanıt türü belirsiz); doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/1302791333",
+          "license": "CC BY 4.0",
+          "dataset": "GBIF occurrence"
+        }
+      ]
+    },
+    "TR-31": {
+      "scope": "Hatay il adıyla GBIF'de yayımlanan, konumlu ve açık lisanslı üç örnek kayıt. Tam flora envanteri, doğal/yerli tür veya dikim önerisi değildir. Kayıtların coğrafi ve taksonomik doğruluğu bağımsız olarak doğrulanmadı.",
+      "source": "https://www.gbif.org/occurrence/search",
+      "entries": [
+        {
+          "name": "Drimia aphylla",
+          "group": "Bitki",
+          "scientific_name": "Drimia aphylla",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/4946190458",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        },
+        {
+          "name": "Lysimachia loeflingii",
+          "group": "Bitki",
+          "scientific_name": "Lysimachia loeflingii",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/4500676497",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        },
+        {
+          "name": "Ricinus communis",
+          "group": "Bitki",
+          "scientific_name": "Ricinus communis",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/4945868366",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        }
+      ]
+    },
+    "TR-32": {
+      "scope": "Isparta il adıyla GBIF'de yayımlanan, konumlu ve açık lisanslı üç örnek kayıt. Tam flora envanteri, doğal/yerli tür veya dikim önerisi değildir. Kayıtların coğrafi ve taksonomik doğruluğu bağımsız olarak doğrulanmadı.",
+      "source": "https://www.gbif.org/occurrence/search",
+      "entries": [
+        {
+          "name": "Ptilostemon afer",
+          "group": "Bitki",
+          "scientific_name": "Ptilostemon afer",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/5293295769",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        },
+        {
+          "name": "Phlomis leucophracta",
+          "group": "Bitki",
+          "scientific_name": "Phlomis leucophracta",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/6170902903",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        },
+        {
+          "name": "Antirrhinum majus",
+          "group": "Bitki",
+          "scientific_name": "Antirrhinum majus",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/4528166022",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        }
+      ]
+    },
+    "TR-33": {
+      "scope": "Mersin il adıyla GBIF'de yayımlanan, konumlu ve açık lisanslı üç örnek kayıt. Tam flora envanteri, doğal/yerli tür veya dikim önerisi değildir. Kayıtların coğrafi ve taksonomik doğruluğu bağımsız olarak doğrulanmadı.",
+      "source": "https://www.gbif.org/occurrence/search",
+      "entries": [
+        {
+          "name": "Phyla nodiflora",
+          "group": "Bitki",
+          "scientific_name": "Phyla nodiflora",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/3923298371",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        },
+        {
+          "name": "Posidonia oceanica",
+          "group": "Bitki",
+          "scientific_name": "Posidonia oceanica",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/5282088498",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        },
+        {
+          "name": "Paliurus spina-christi",
+          "group": "Bitki",
+          "scientific_name": "Paliurus spina-christi",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/4923657942",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        }
+      ]
+    },
+    "TR-34": {
+      "scope": "&#304;stanbul il adıyla GBIF'de yayımlanan, konumlu ve açık lisanslı üç örnek kayıt. Tam flora envanteri, doğal/yerli tür veya dikim önerisi değildir. Kayıtların coğrafi ve taksonomik doğruluğu bağımsız olarak doğrulanmadı.",
+      "source": "https://www.gbif.org/occurrence/search",
+      "entries": [
+        {
+          "name": "Bellis perennis",
+          "group": "Bitki",
+          "scientific_name": "Bellis perennis",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/6188001879",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        },
+        {
+          "name": "Veronica polita",
+          "group": "Bitki",
+          "scientific_name": "Veronica polita",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/6159531396",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        },
+        {
+          "name": "Echium plantagineum",
+          "group": "Bitki",
+          "scientific_name": "Echium plantagineum",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/6184896994",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        }
+      ]
+    },
+    "TR-36": {
+      "scope": "Kars il adıyla GBIF'de yayımlanan, konumlu ve açık lisanslı üç örnek kayıt. Tam flora envanteri, doğal/yerli tür veya dikim önerisi değildir. Kayıtların coğrafi ve taksonomik doğruluğu bağımsız olarak doğrulanmadı.",
+      "source": "https://www.gbif.org/occurrence/search",
+      "entries": [
+        {
+          "name": "Scutellaria orientalis",
+          "group": "Bitki",
+          "scientific_name": "Scutellaria orientalis",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/4936801618",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        },
+        {
+          "name": "Elaeagnus angustifolia",
+          "group": "Bitki",
+          "scientific_name": "Elaeagnus angustifolia",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/4952818506",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        },
+        {
+          "name": "Blitum virgatum",
+          "group": "Bitki",
+          "scientific_name": "Blitum virgatum",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/4936362159",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        }
+      ]
+    },
+    "TR-37": {
+      "scope": "Kastamonu il adıyla GBIF'de yayımlanan, konumlu ve açık lisanslı üç örnek kayıt. Tam flora envanteri, doğal/yerli tür veya dikim önerisi değildir. Kayıtların coğrafi ve taksonomik doğruluğu bağımsız olarak doğrulanmadı.",
+      "source": "https://www.gbif.org/occurrence/search",
+      "entries": [
+        {
+          "name": "Staphylea pinnata",
+          "group": "Bitki",
+          "scientific_name": "Staphylea pinnata",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/5153485652",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        },
+        {
+          "name": "Ficaria verna",
+          "group": "Bitki",
+          "scientific_name": "Ficaria verna",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/5206355318",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        },
+        {
+          "name": "Lamium purpureum",
+          "group": "Bitki",
+          "scientific_name": "Lamium purpureum",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/5844352598",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        }
+      ]
+    },
+    "TR-38": {
+      "scope": "Kayseri il adıyla GBIF'de yayımlanan, konumlu ve açık lisanslı üç örnek kayıt. Tam flora envanteri, doğal/yerli tür veya dikim önerisi değildir. Kayıtların coğrafi ve taksonomik doğruluğu bağımsız olarak doğrulanmadı.",
+      "source": "https://www.gbif.org/occurrence/search",
+      "entries": [
+        {
+          "name": "Xeranthemum annuum",
+          "group": "Bitki",
+          "scientific_name": "Xeranthemum annuum",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/6870126872",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        },
+        {
+          "name": "Helichrysum arenarium",
+          "group": "Bitki",
+          "scientific_name": "Helichrysum arenarium",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/6871504331",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        },
+        {
+          "name": "Clematis orientalis",
+          "group": "Bitki",
+          "scientific_name": "Clematis orientalis",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/4923853441",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        }
+      ]
+    },
+    "TR-39": {
+      "scope": "K&#305;rklareli il adıyla GBIF'de yayımlanan, konumlu ve açık lisanslı üç örnek kayıt. Tam flora envanteri, doğal/yerli tür veya dikim önerisi değildir. Kayıtların coğrafi ve taksonomik doğruluğu bağımsız olarak doğrulanmadı.",
+      "source": "https://www.gbif.org/occurrence/search",
+      "entries": [
+        {
+          "name": "Lathraea squamaria",
+          "group": "Bitki",
+          "scientific_name": "Lathraea squamaria",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/6170819724",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        },
+        {
+          "name": "Rhododendron ponticum",
+          "group": "Bitki",
+          "scientific_name": "Rhododendron ponticum",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/6171026506",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        },
+        {
+          "name": "Scilla bifolia",
+          "group": "Bitki",
+          "scientific_name": "Scilla bifolia",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/6171254826",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        }
+      ]
+    },
+    "TR-40": {
+      "scope": "K&#305;r&#351;ehir il adıyla GBIF'de yayımlanan, konumlu ve açık lisanslı üç örnek kayıt. Tam flora envanteri, doğal/yerli tür veya dikim önerisi değildir. Kayıtların coğrafi ve taksonomik doğruluğu bağımsız olarak doğrulanmadı.",
+      "source": "https://www.gbif.org/occurrence/search",
+      "entries": [
+        {
+          "name": "Avena sativa",
+          "group": "Bitki",
+          "scientific_name": "Avena sativa",
+          "status": "GBIF varlık kaydı (kanıt türü belirsiz); doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/1300577903",
+          "license": "CC BY 4.0",
+          "dataset": "GBIF occurrence"
+        },
+        {
+          "name": "Avena fatua",
+          "group": "Bitki",
+          "scientific_name": "Avena fatua",
+          "status": "GBIF varlık kaydı (kanıt türü belirsiz); doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/1300581140",
+          "license": "CC BY 4.0",
+          "dataset": "GBIF occurrence"
+        },
+        {
+          "name": "Avena sterilis",
+          "group": "Bitki",
+          "scientific_name": "Avena sterilis",
+          "status": "GBIF varlık kaydı (kanıt türü belirsiz); doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/1300582243",
+          "license": "CC BY 4.0",
+          "dataset": "GBIF occurrence"
+        }
+      ]
+    },
+    "TR-41": {
+      "scope": "Kocaeli il adıyla GBIF'de yayımlanan, konumlu ve açık lisanslı üç örnek kayıt. Tam flora envanteri, doğal/yerli tür veya dikim önerisi değildir. Kayıtların coğrafi ve taksonomik doğruluğu bağımsız olarak doğrulanmadı.",
+      "source": "https://www.gbif.org/occurrence/search",
+      "entries": [
+        {
+          "name": "Acer negundo",
+          "group": "Bitki",
+          "scientific_name": "Acer negundo",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/4102673141",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        },
+        {
+          "name": "Echium plantagineum",
+          "group": "Bitki",
+          "scientific_name": "Echium plantagineum",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/4103169181",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        },
+        {
+          "name": "Ruscus aculeatus",
+          "group": "Bitki",
+          "scientific_name": "Ruscus aculeatus",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/3385053413",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        }
+      ]
+    },
+    "TR-43": {
+      "scope": "K�tahya il adıyla GBIF'de yayımlanan, konumlu ve açık lisanslı üç örnek kayıt. Tam flora envanteri, doğal/yerli tür veya dikim önerisi değildir. Kayıtların coğrafi ve taksonomik doğruluğu bağımsız olarak doğrulanmadı.",
+      "source": "https://www.gbif.org/occurrence/search",
+      "entries": [
+        {
+          "name": "Medicago polymorpha",
+          "group": "Bitki",
+          "scientific_name": "Medicago polymorpha",
+          "status": "GBIF varlık kaydı (kanıt türü belirsiz); doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/1300521619",
+          "license": "CC BY 4.0",
+          "dataset": "GBIF occurrence"
+        },
+        {
+          "name": "Avena sativa",
+          "group": "Bitki",
+          "scientific_name": "Avena sativa",
+          "status": "GBIF varlık kaydı (kanıt türü belirsiz); doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/1300571016",
+          "license": "CC BY 4.0",
+          "dataset": "GBIF occurrence"
+        },
+        {
+          "name": "Vicia faba",
+          "group": "Bitki",
+          "scientific_name": "Vicia faba",
+          "status": "GBIF varlık kaydı (kanıt türü belirsiz); doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/1304893680",
+          "license": "CC BY 4.0",
+          "dataset": "GBIF occurrence"
+        }
+      ]
+    },
+    "TR-44": {
+      "scope": "Malatya il adıyla GBIF'de yayımlanan, konumlu ve açık lisanslı üç örnek kayıt. Tam flora envanteri, doğal/yerli tür veya dikim önerisi değildir. Kayıtların coğrafi ve taksonomik doğruluğu bağımsız olarak doğrulanmadı.",
+      "source": "https://www.gbif.org/occurrence/search",
+      "entries": [
+        {
+          "name": "Ailanthus altissima",
+          "group": "Bitki",
+          "scientific_name": "Ailanthus altissima",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/6919665744",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        },
+        {
+          "name": "Robinia pseudoacacia",
+          "group": "Bitki",
+          "scientific_name": "Robinia pseudoacacia",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/6918760593",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        },
+        {
+          "name": "Lamium garganicum",
+          "group": "Bitki",
+          "scientific_name": "Lamium garganicum",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/4054934266",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        }
+      ]
+    },
+    "TR-45": {
+      "scope": "Manisa il adıyla GBIF'de yayımlanan, konumlu ve açık lisanslı üç örnek kayıt. Tam flora envanteri, doğal/yerli tür veya dikim önerisi değildir. Kayıtların coğrafi ve taksonomik doğruluğu bağımsız olarak doğrulanmadı.",
+      "source": "https://www.gbif.org/occurrence/search",
+      "entries": [
+        {
+          "name": "Crocus fleischeri",
+          "group": "Bitki",
+          "scientific_name": "Crocus fleischeri",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/6129910192",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        },
+        {
+          "name": "Phagnalon graecum",
+          "group": "Bitki",
+          "scientific_name": "Phagnalon graecum",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/6129944677",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        },
+        {
+          "name": "Erodium cicutarium",
+          "group": "Bitki",
+          "scientific_name": "Erodium cicutarium",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/6130699297",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        }
+      ]
+    },
+    "TR-46": {
+      "scope": "Kahramanmara&#351; il adıyla GBIF'de yayımlanan, konumlu ve açık lisanslı üç örnek kayıt. Tam flora envanteri, doğal/yerli tür veya dikim önerisi değildir. Kayıtların coğrafi ve taksonomik doğruluğu bağımsız olarak doğrulanmadı.",
+      "source": "https://www.gbif.org/occurrence/search",
+      "entries": [
+        {
+          "name": "Peltaria angustifolia",
+          "group": "Bitki",
+          "scientific_name": "Peltaria angustifolia",
+          "status": "GBIF koleksiyon örneği; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/6346595589",
+          "license": "CC BY 4.0",
+          "dataset": "GBIF occurrence"
+        },
+        {
+          "name": "Astragalus leporinus",
+          "group": "Bitki",
+          "scientific_name": "Astragalus leporinus",
+          "status": "GBIF koleksiyon örneği; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/6346569537",
+          "license": "CC BY 4.0",
+          "dataset": "GBIF occurrence"
+        },
+        {
+          "name": "Astragalus vaginans",
+          "group": "Bitki",
+          "scientific_name": "Astragalus vaginans",
+          "status": "GBIF koleksiyon örneği; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/6346524247",
+          "license": "CC BY 4.0",
+          "dataset": "GBIF occurrence"
+        }
+      ]
+    },
+    "TR-47": {
+      "scope": "Mardin il adıyla GBIF'de yayımlanan, konumlu ve açık lisanslı üç örnek kayıt. Tam flora envanteri, doğal/yerli tür veya dikim önerisi değildir. Kayıtların coğrafi ve taksonomik doğruluğu bağımsız olarak doğrulanmadı.",
+      "source": "https://www.gbif.org/occurrence/search",
+      "entries": [
+        {
+          "name": "Xeranthemum annuum",
+          "group": "Bitki",
+          "scientific_name": "Xeranthemum annuum",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/5230174150",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        },
+        {
+          "name": "Vitex agnus-castus",
+          "group": "Bitki",
+          "scientific_name": "Vitex agnus-castus",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/5230291147",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        },
+        {
+          "name": "Centaurea iberica",
+          "group": "Bitki",
+          "scientific_name": "Centaurea iberica",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/6869773804",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        }
+      ]
+    },
+    "TR-48": {
+      "scope": "Mu&#287;la il adıyla GBIF'de yayımlanan, konumlu ve açık lisanslı üç örnek kayıt. Tam flora envanteri, doğal/yerli tür veya dikim önerisi değildir. Kayıtların coğrafi ve taksonomik doğruluğu bağımsız olarak doğrulanmadı.",
+      "source": "https://www.gbif.org/occurrence/search",
+      "entries": [
+        {
+          "name": "Oxalis pes-caprae",
+          "group": "Bitki",
+          "scientific_name": "Oxalis pes-caprae",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/6273472713",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        },
+        {
+          "name": "Lavandula stoechas",
+          "group": "Bitki",
+          "scientific_name": "Lavandula stoechas",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/6195351866",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        },
+        {
+          "name": "Muscari comosum",
+          "group": "Bitki",
+          "scientific_name": "Muscari comosum",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/6195478577",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        }
+      ]
+    },
+    "TR-49": {
+      "scope": "Mu&#351; il adıyla GBIF'de yayımlanan, konumlu ve açık lisanslı üç örnek kayıt. Tam flora envanteri, doğal/yerli tür veya dikim önerisi değildir. Kayıtların coğrafi ve taksonomik doğruluğu bağımsız olarak doğrulanmadı.",
+      "source": "https://www.gbif.org/occurrence/search",
+      "entries": [
+        {
+          "name": "Asperugo procumbens",
+          "group": "Bitki",
+          "scientific_name": "Asperugo procumbens",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/4976665678",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        },
+        {
+          "name": "Veronica persica",
+          "group": "Bitki",
+          "scientific_name": "Veronica persica",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/4925837793",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        },
+        {
+          "name": "Medicago rigidula",
+          "group": "Bitki",
+          "scientific_name": "Medicago rigidula",
+          "status": "GBIF varlık kaydı (kanıt türü belirsiz); doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/1300730164",
+          "license": "CC BY 4.0",
+          "dataset": "GBIF occurrence"
+        }
+      ]
+    },
+    "TR-50": {
+      "scope": "Nev&#351;ehir il adıyla GBIF'de yayımlanan, konumlu ve açık lisanslı üç örnek kayıt. Tam flora envanteri, doğal/yerli tür veya dikim önerisi değildir. Kayıtların coğrafi ve taksonomik doğruluğu bağımsız olarak doğrulanmadı.",
+      "source": "https://www.gbif.org/occurrence/search",
+      "entries": [
+        {
+          "name": "Acanthus hirsutus",
+          "group": "Bitki",
+          "scientific_name": "Acanthus hirsutus",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/4973788458",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        },
+        {
+          "name": "Trigonella coerulescens",
+          "group": "Bitki",
+          "scientific_name": "Trigonella coerulescens",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/4973791524",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        },
+        {
+          "name": "Viscum album",
+          "group": "Bitki",
+          "scientific_name": "Viscum album",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/4973791525",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        }
+      ]
+    },
+    "TR-51": {
+      "scope": "Ni&#287;de il adıyla GBIF'de yayımlanan, konumlu ve açık lisanslı üç örnek kayıt. Tam flora envanteri, doğal/yerli tür veya dikim önerisi değildir. Kayıtların coğrafi ve taksonomik doğruluğu bağımsız olarak doğrulanmadı.",
+      "source": "https://www.gbif.org/occurrence/search",
+      "entries": [
+        {
+          "name": "Arum rupicola",
+          "group": "Bitki",
+          "scientific_name": "Arum rupicola",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/4973813844",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        },
+        {
+          "name": "Trigonella kotschyi",
+          "group": "Bitki",
+          "scientific_name": "Trigonella kotschyi",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/4973860331",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        },
+        {
+          "name": "Scutellaria salviifolia",
+          "group": "Bitki",
+          "scientific_name": "Scutellaria salviifolia",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/4973878962",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        }
+      ]
+    },
+    "TR-52": {
+      "scope": "Ordu il adıyla GBIF'de yayımlanan, konumlu ve açık lisanslı üç örnek kayıt. Tam flora envanteri, doğal/yerli tür veya dikim önerisi değildir. Kayıtların coğrafi ve taksonomik doğruluğu bağımsız olarak doğrulanmadı.",
+      "source": "https://www.gbif.org/occurrence/search",
+      "entries": [
+        {
+          "name": "Crithmum maritimum",
+          "group": "Bitki",
+          "scientific_name": "Crithmum maritimum",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/4925943332",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        },
+        {
+          "name": "Galega officinalis",
+          "group": "Bitki",
+          "scientific_name": "Galega officinalis",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/4127152835",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        },
+        {
+          "name": "Trifolium repens",
+          "group": "Bitki",
+          "scientific_name": "Trifolium repens",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/4137672831",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        }
+      ]
+    },
+    "TR-53": {
+      "scope": "Rize il adıyla GBIF'de yayımlanan, konumlu ve açık lisanslı üç örnek kayıt. Tam flora envanteri, doğal/yerli tür veya dikim önerisi değildir. Kayıtların coğrafi ve taksonomik doğruluğu bağımsız olarak doğrulanmadı.",
+      "source": "https://www.gbif.org/occurrence/search",
+      "entries": [
+        {
+          "name": "Stachys sylvatica",
+          "group": "Bitki",
+          "scientific_name": "Stachys sylvatica",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/5903748452",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        },
+        {
+          "name": "Oreopteris limbosperma",
+          "group": "Bitki",
+          "scientific_name": "Oreopteris limbosperma",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/5903991700",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        },
+        {
+          "name": "Geranium psilostemon",
+          "group": "Bitki",
+          "scientific_name": "Geranium psilostemon",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/5909081471",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        }
+      ]
+    },
+    "TR-54": {
+      "scope": "Sakarya il adıyla GBIF'de yayımlanan, konumlu ve açık lisanslı üç örnek kayıt. Tam flora envanteri, doğal/yerli tür veya dikim önerisi değildir. Kayıtların coğrafi ve taksonomik doğruluğu bağımsız olarak doğrulanmadı.",
+      "source": "https://www.gbif.org/occurrence/search",
+      "entries": [
+        {
+          "name": "Trifolium repens",
+          "group": "Bitki",
+          "scientific_name": "Trifolium repens",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/4973965838",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        },
+        {
+          "name": "Euphorbia helioscopia",
+          "group": "Bitki",
+          "scientific_name": "Euphorbia helioscopia",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/6195462359",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        },
+        {
+          "name": "Phillyrea latifolia",
+          "group": "Bitki",
+          "scientific_name": "Phillyrea latifolia",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/5087997023",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        }
+      ]
+    },
+    "TR-55": {
+      "scope": "Samsun il adıyla GBIF'de yayımlanan, konumlu ve açık lisanslı üç örnek kayıt. Tam flora envanteri, doğal/yerli tür veya dikim önerisi değildir. Kayıtların coğrafi ve taksonomik doğruluğu bağımsız olarak doğrulanmadı.",
+      "source": "https://www.gbif.org/occurrence/search",
+      "entries": [
+        {
+          "name": "Malva sylvestris",
+          "group": "Bitki",
+          "scientific_name": "Malva sylvestris",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/6171298948",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        },
+        {
+          "name": "Galanthus plicatus",
+          "group": "Bitki",
+          "scientific_name": "Galanthus plicatus",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/6170998623",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        },
+        {
+          "name": "Muscari armeniacum",
+          "group": "Bitki",
+          "scientific_name": "Muscari armeniacum",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/6185890671",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        }
+      ]
+    },
+    "TR-56": {
+      "scope": "Siirt il adıyla GBIF'de yayımlanan, konumlu ve açık lisanslı üç örnek kayıt. Tam flora envanteri, doğal/yerli tür veya dikim önerisi değildir. Kayıtların coğrafi ve taksonomik doğruluğu bağımsız olarak doğrulanmadı.",
+      "source": "https://www.gbif.org/occurrence/search",
+      "entries": [
+        {
+          "name": "Prosopis farcta",
+          "group": "Bitki",
+          "scientific_name": "Prosopis farcta",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/4954501028",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        },
+        {
+          "name": "Quercus infectoria",
+          "group": "Bitki",
+          "scientific_name": "Quercus infectoria",
+          "status": "GBIF koleksiyon örneği; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/731803298",
+          "license": "CC BY 4.0",
+          "dataset": "GBIF occurrence"
+        },
+        {
+          "name": "Oryza sativa",
+          "group": "Bitki",
+          "scientific_name": "Oryza sativa",
+          "status": "GBIF koleksiyon örneği; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/439037788",
+          "license": "CC BY 4.0",
+          "dataset": "GBIF occurrence"
+        }
+      ]
+    },
+    "TR-57": {
+      "scope": "Sinop il adıyla GBIF'de yayımlanan, konumlu ve açık lisanslı üç örnek kayıt. Tam flora envanteri, doğal/yerli tür veya dikim önerisi değildir. Kayıtların coğrafi ve taksonomik doğruluğu bağımsız olarak doğrulanmadı.",
+      "source": "https://www.gbif.org/occurrence/search",
+      "entries": [
+        {
+          "name": "Cichorium intybus",
+          "group": "Bitki",
+          "scientific_name": "Cichorium intybus",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/6518374926",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        },
+        {
+          "name": "Opuntia anahuacensis",
+          "group": "Bitki",
+          "scientific_name": "Opuntia anahuacensis",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/5827392135",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        },
+        {
+          "name": "Oxalis articulata",
+          "group": "Bitki",
+          "scientific_name": "Oxalis articulata",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/5908624027",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        }
+      ]
+    },
+    "TR-58": {
+      "scope": "Sivas il adıyla GBIF'de yayımlanan, konumlu ve açık lisanslı üç örnek kayıt. Tam flora envanteri, doğal/yerli tür veya dikim önerisi değildir. Kayıtların coğrafi ve taksonomik doğruluğu bağımsız olarak doğrulanmadı.",
+      "source": "https://www.gbif.org/occurrence/search",
+      "entries": [
+        {
+          "name": "Scutellaria orientalis",
+          "group": "Bitki",
+          "scientific_name": "Scutellaria orientalis",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/3455418293",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        },
+        {
+          "name": "Anemone blanda",
+          "group": "Bitki",
+          "scientific_name": "Anemone blanda",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/3456791416",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        },
+        {
+          "name": "Muscari sabihapinariae",
+          "group": "Bitki",
+          "scientific_name": "Muscari sabihapinariae",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/6943188388",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        }
+      ]
+    },
+    "TR-59": {
+      "scope": "Tekirda&#287; il adıyla GBIF'de yayımlanan, konumlu ve açık lisanslı üç örnek kayıt. Tam flora envanteri, doğal/yerli tür veya dikim önerisi değildir. Kayıtların coğrafi ve taksonomik doğruluğu bağımsız olarak doğrulanmadı.",
+      "source": "https://www.gbif.org/occurrence/search",
+      "entries": [
+        {
+          "name": "Oxalis corniculata",
+          "group": "Bitki",
+          "scientific_name": "Oxalis corniculata",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/4516850343",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        },
+        {
+          "name": "Avena sativa",
+          "group": "Bitki",
+          "scientific_name": "Avena sativa",
+          "status": "GBIF varlık kaydı (kanıt türü belirsiz); doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/1300570993",
+          "license": "CC BY 4.0",
+          "dataset": "GBIF occurrence"
+        },
+        {
+          "name": "Avena barbata",
+          "group": "Bitki",
+          "scientific_name": "Avena barbata",
+          "status": "GBIF varlık kaydı (kanıt türü belirsiz); doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/1300581038",
+          "license": "CC BY 4.0",
+          "dataset": "GBIF occurrence"
+        }
+      ]
+    },
+    "TR-60": {
+      "scope": "Tokat il adıyla GBIF'de yayımlanan, konumlu ve açık lisanslı üç örnek kayıt. Tam flora envanteri, doğal/yerli tür veya dikim önerisi değildir. Kayıtların coğrafi ve taksonomik doğruluğu bağımsız olarak doğrulanmadı.",
+      "source": "https://www.gbif.org/occurrence/search",
+      "entries": [
+        {
+          "name": "Fagus orientalis",
+          "group": "Bitki",
+          "scientific_name": "Fagus orientalis",
+          "status": "GBIF koleksiyon örneği; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/730891822",
+          "license": "CC BY 4.0",
+          "dataset": "GBIF occurrence"
+        },
+        {
+          "name": "Quercus robur",
+          "group": "Bitki",
+          "scientific_name": "Quercus robur",
+          "status": "GBIF koleksiyon örneği; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/731834820",
+          "license": "CC BY 4.0",
+          "dataset": "GBIF occurrence"
+        },
+        {
+          "name": "Odontites vernus",
+          "group": "Bitki",
+          "scientific_name": "Odontites vernus",
+          "status": "GBIF koleksiyon örneği; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/474877975",
+          "license": "CC BY 4.0",
+          "dataset": "GBIF occurrence"
+        }
+      ]
+    },
+    "TR-61": {
+      "scope": "Trabzon il adıyla GBIF'de yayımlanan, konumlu ve açık lisanslı üç örnek kayıt. Tam flora envanteri, doğal/yerli tür veya dikim önerisi değildir. Kayıtların coğrafi ve taksonomik doğruluğu bağımsız olarak doğrulanmadı.",
+      "source": "https://www.gbif.org/occurrence/search",
+      "entries": [
+        {
+          "name": "Prunella vulgaris",
+          "group": "Bitki",
+          "scientific_name": "Prunella vulgaris",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/5827646938",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        },
+        {
+          "name": "Trifolium repens",
+          "group": "Bitki",
+          "scientific_name": "Trifolium repens",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/5897345077",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        },
+        {
+          "name": "Bellis perennis",
+          "group": "Bitki",
+          "scientific_name": "Bellis perennis",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/5168003473",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        }
+      ]
+    },
+    "TR-62": {
+      "scope": "Tunceli il adıyla GBIF'de yayımlanan, konumlu ve açık lisanslı üç örnek kayıt. Tam flora envanteri, doğal/yerli tür veya dikim önerisi değildir. Kayıtların coğrafi ve taksonomik doğruluğu bağımsız olarak doğrulanmadı.",
+      "source": "https://www.gbif.org/occurrence/search",
+      "entries": [
+        {
+          "name": "Potamogeton gramineus",
+          "group": "Bitki",
+          "scientific_name": "Potamogeton gramineus",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/6130693098",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        },
+        {
+          "name": "Chaerophyllum macrospermum",
+          "group": "Bitki",
+          "scientific_name": "Chaerophyllum macrospermum",
+          "status": "GBIF koleksiyon örneği; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/6346492207",
+          "license": "CC BY 4.0",
+          "dataset": "GBIF occurrence"
+        },
+        {
+          "name": "Thymus kotschyanus",
+          "group": "Bitki",
+          "scientific_name": "Thymus kotschyanus",
+          "status": "GBIF koleksiyon örneği; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/6346569998",
+          "license": "CC BY 4.0",
+          "dataset": "GBIF occurrence"
+        }
+      ]
+    },
+    "TR-63": {
+      "scope": "&#350;anl&#305;urfa il adıyla GBIF'de yayımlanan, konumlu ve açık lisanslı üç örnek kayıt. Tam flora envanteri, doğal/yerli tür veya dikim önerisi değildir. Kayıtların coğrafi ve taksonomik doğruluğu bağımsız olarak doğrulanmadı.",
+      "source": "https://www.gbif.org/occurrence/search",
+      "entries": [
+        {
+          "name": "Centaurea solstitialis",
+          "group": "Bitki",
+          "scientific_name": "Centaurea solstitialis",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/5217475346",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        },
+        {
+          "name": "Sternbergia clusiana",
+          "group": "Bitki",
+          "scientific_name": "Sternbergia clusiana",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/2859943373",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        },
+        {
+          "name": "Pistacia terebinthus",
+          "group": "Bitki",
+          "scientific_name": "Pistacia terebinthus",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/3044551501",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        }
+      ]
+    },
+    "TR-64": {
+      "scope": "U&#351;ak il adıyla GBIF'de yayımlanan, konumlu ve açık lisanslı üç örnek kayıt. Tam flora envanteri, doğal/yerli tür veya dikim önerisi değildir. Kayıtların coğrafi ve taksonomik doğruluğu bağımsız olarak doğrulanmadı.",
+      "source": "https://www.gbif.org/occurrence/search",
+      "entries": [
+        {
+          "name": "Alcea rosea",
+          "group": "Bitki",
+          "scientific_name": "Alcea rosea",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/3881570169",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        },
+        {
+          "name": "Peganum harmala",
+          "group": "Bitki",
+          "scientific_name": "Peganum harmala",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/3881600169",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        },
+        {
+          "name": "Euphorbia rigida",
+          "group": "Bitki",
+          "scientific_name": "Euphorbia rigida",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/4407327432",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        }
+      ]
+    },
+    "TR-65": {
+      "scope": "Van il adıyla GBIF'de yayımlanan, konumlu ve açık lisanslı üç örnek kayıt. Tam flora envanteri, doğal/yerli tür veya dikim önerisi değildir. Kayıtların coğrafi ve taksonomik doğruluğu bağımsız olarak doğrulanmadı.",
+      "source": "https://www.gbif.org/occurrence/search",
+      "entries": [
+        {
+          "name": "Ulmus minor",
+          "group": "Bitki",
+          "scientific_name": "Ulmus minor",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/4952575590",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        },
+        {
+          "name": "Smyrnium cordifolium",
+          "group": "Bitki",
+          "scientific_name": "Smyrnium cordifolium",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/4973870049",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        },
+        {
+          "name": "Peganum harmala",
+          "group": "Bitki",
+          "scientific_name": "Peganum harmala",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/4973891470",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        }
+      ]
+    },
+    "TR-66": {
+      "scope": "Yozgat il adıyla GBIF'de yayımlanan, konumlu ve açık lisanslı üç örnek kayıt. Tam flora envanteri, doğal/yerli tür veya dikim önerisi değildir. Kayıtların coğrafi ve taksonomik doğruluğu bağımsız olarak doğrulanmadı.",
+      "source": "https://www.gbif.org/occurrence/search",
+      "entries": [
+        {
+          "name": "Salvia virgata",
+          "group": "Bitki",
+          "scientific_name": "Salvia virgata",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/5932550532",
+          "license": "CC0 1.0",
+          "dataset": "iNaturalist research-grade observations"
+        },
+        {
+          "name": "Astragalus lineatus",
+          "group": "Bitki",
+          "scientific_name": "Astragalus lineatus",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/5177150439",
+          "license": "CC0 1.0",
+          "dataset": "iNaturalist research-grade observations"
+        },
+        {
+          "name": "Coronilla varia",
+          "group": "Bitki",
+          "scientific_name": "Coronilla varia",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/4980277461",
+          "license": "CC0 1.0",
+          "dataset": "iNaturalist research-grade observations"
+        }
+      ]
+    },
+    "TR-67": {
+      "scope": "Zonguldak il adıyla GBIF'de yayımlanan, konumlu ve açık lisanslı üç örnek kayıt. Tam flora envanteri, doğal/yerli tür veya dikim önerisi değildir. Kayıtların coğrafi ve taksonomik doğruluğu bağımsız olarak doğrulanmadı.",
+      "source": "https://www.gbif.org/occurrence/search",
+      "entries": [
+        {
+          "name": "Veronica persica",
+          "group": "Bitki",
+          "scientific_name": "Veronica persica",
+          "status": "GBIF koleksiyon örneği; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/30979931",
+          "license": "CC BY 4.0",
+          "dataset": "GBIF occurrence"
+        },
+        {
+          "name": "Clinopodium acinos",
+          "group": "Bitki",
+          "scientific_name": "Clinopodium acinos",
+          "status": "GBIF koleksiyon örneği; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/318101390",
+          "license": "CC BY 4.0",
+          "dataset": "GBIF occurrence"
+        },
+        {
+          "name": "Veronica multifida",
+          "group": "Bitki",
+          "scientific_name": "Veronica multifida",
+          "status": "GBIF koleksiyon örneği; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/30979943",
+          "license": "CC BY 4.0",
+          "dataset": "GBIF occurrence"
+        }
+      ]
+    },
+    "TR-68": {
+      "scope": "Aksaray il adıyla GBIF'de yayımlanan, konumlu ve açık lisanslı üç örnek kayıt. Tam flora envanteri, doğal/yerli tür veya dikim önerisi değildir. Kayıtların coğrafi ve taksonomik doğruluğu bağımsız olarak doğrulanmadı.",
+      "source": "https://www.gbif.org/occurrence/search",
+      "entries": [
+        {
+          "name": "Xanthium spinosum",
+          "group": "Bitki",
+          "scientific_name": "Xanthium spinosum",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/6869262176",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        },
+        {
+          "name": "Noaea mucronata",
+          "group": "Bitki",
+          "scientific_name": "Noaea mucronata",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/6919536408",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        },
+        {
+          "name": "Ailanthus altissima",
+          "group": "Bitki",
+          "scientific_name": "Ailanthus altissima",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/6195312792",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        }
+      ]
+    },
+    "TR-69": {
+      "scope": "Bayburt il adıyla GBIF'de yayımlanan, konumlu ve açık lisanslı üç örnek kayıt. Tam flora envanteri, doğal/yerli tür veya dikim önerisi değildir. Kayıtların coğrafi ve taksonomik doğruluğu bağımsız olarak doğrulanmadı.",
+      "source": "https://www.gbif.org/occurrence/search",
+      "entries": [
+        {
+          "name": "Lamium garganicum",
+          "group": "Bitki",
+          "scientific_name": "Lamium garganicum",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/4908070692",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        },
+        {
+          "name": "Salvia aethiopis",
+          "group": "Bitki",
+          "scientific_name": "Salvia aethiopis",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/6519388939",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        },
+        {
+          "name": "Globularia trichosantha",
+          "group": "Bitki",
+          "scientific_name": "Globularia trichosantha",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/5281822351",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        }
+      ]
+    },
+    "TR-70": {
+      "scope": "Karaman il adıyla GBIF'de yayımlanan, konumlu ve açık lisanslı üç örnek kayıt. Tam flora envanteri, doğal/yerli tür veya dikim önerisi değildir. Kayıtların coğrafi ve taksonomik doğruluğu bağımsız olarak doğrulanmadı.",
+      "source": "https://www.gbif.org/occurrence/search",
+      "entries": [
+        {
+          "name": "Scutellaria orientalis",
+          "group": "Bitki",
+          "scientific_name": "Scutellaria orientalis",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/3455434163",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        },
+        {
+          "name": "Crocus pallasii",
+          "group": "Bitki",
+          "scientific_name": "Crocus pallasii",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/6934703860",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        },
+        {
+          "name": "Peganum harmala",
+          "group": "Bitki",
+          "scientific_name": "Peganum harmala",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/2283127105",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        }
+      ]
+    },
+    "TR-71": {
+      "scope": "Kırıkkale Valiliğinin il bitki örtüsü anlatımındaki adlar; tür düzeyinde teşhis veya dikim uygunluğu değildir.",
+      "source": "https://www.kirikkale.gov.tr/jeolojik-yapi-iklim",
+      "entries": [
+        {
+          "name": "Bodur meşe",
+          "group": "Bitki",
+          "scientific_name": null,
+          "status": "İl kaynağında geçer; tür düzeyi belirtilmedi"
+        },
+        {
+          "name": "Ardıç",
+          "group": "Bitki",
+          "scientific_name": null,
+          "status": "İl kaynağında geçer; tür düzeyi belirtilmedi"
+        },
+        {
+          "name": "Yavşan otu",
+          "group": "Bitki",
+          "scientific_name": null,
+          "status": "İl kaynağında geçer; tür düzeyi belirtilmedi"
+        },
+        {
+          "name": "Üzerlik otu",
+          "group": "Bitki",
+          "scientific_name": null,
+          "status": "İl kaynağında geçer; tür düzeyi belirtilmedi"
+        },
+        {
+          "name": "Kuşburnu",
+          "group": "Bitki",
+          "scientific_name": null,
+          "status": "İl kaynağında geçer; tür düzeyi belirtilmedi"
+        }
+      ]
+    },
+    "TR-72": {
+      "scope": "Batman il adıyla GBIF'de yayımlanan, konumlu ve açık lisanslı üç örnek kayıt. Tam flora envanteri, doğal/yerli tür veya dikim önerisi değildir. Kayıtların coğrafi ve taksonomik doğruluğu bağımsız olarak doğrulanmadı.",
+      "source": "https://www.gbif.org/occurrence/search",
+      "entries": [
+        {
+          "name": "Xeranthemum annuum",
+          "group": "Bitki",
+          "scientific_name": "Xeranthemum annuum",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/5229999121",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        },
+        {
+          "name": "Centaurea solstitialis",
+          "group": "Bitki",
+          "scientific_name": "Centaurea solstitialis",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/5938034472",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        },
+        {
+          "name": "Cicer echinospermum",
+          "group": "Bitki",
+          "scientific_name": "Cicer echinospermum",
+          "status": "GBIF varlık kaydı (kanıt türü belirsiz); doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/1302790545",
+          "license": "CC BY 4.0",
+          "dataset": "GBIF occurrence"
+        }
+      ]
+    },
+    "TR-73": {
+      "scope": "&#350;&#305;rnak il adıyla GBIF'de yayımlanan, konumlu ve açık lisanslı üç örnek kayıt. Tam flora envanteri, doğal/yerli tür veya dikim önerisi değildir. Kayıtların coğrafi ve taksonomik doğruluğu bağımsız olarak doğrulanmadı.",
+      "source": "https://www.gbif.org/occurrence/search",
+      "entries": [
+        {
+          "name": "Ficus carica",
+          "group": "Bitki",
+          "scientific_name": "Ficus carica",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/5007420948",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        },
+        {
+          "name": "Teucrium sirnakense",
+          "group": "Bitki",
+          "scientific_name": "Teucrium sirnakense",
+          "status": "GBIF koleksiyon örneği; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/1135106063",
+          "license": "CC0 1.0",
+          "dataset": "Edinburgh (E) Herbarium Specimens"
+        },
+        {
+          "name": "Avena sterilis",
+          "group": "Bitki",
+          "scientific_name": "Avena sterilis",
+          "status": "GBIF varlık kaydı (kanıt türü belirsiz); doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/1300760480",
+          "license": "CC BY 4.0",
+          "dataset": "GBIF occurrence"
+        }
+      ]
+    },
+    "TR-74": {
+      "scope": "Bartın İl Kültür ve Turizm Müdürlüğünün il bitki örtüsü anlatımındaki adlar; kıyıdaki plantasyonlar dışarıda bırakıldı.",
+      "source": "https://bartin.ktb.gov.tr/TR-68967/bitki-ortusu.html",
+      "entries": [
+        {
+          "name": "Meşe",
+          "group": "Bitki",
+          "scientific_name": null,
+          "status": "İl kaynağında geçer; tür düzeyi belirtilmedi"
+        },
+        {
+          "name": "Kayın",
+          "group": "Bitki",
+          "scientific_name": null,
+          "status": "İl kaynağında geçer; tür düzeyi belirtilmedi"
+        },
+        {
+          "name": "Gürgen",
+          "group": "Bitki",
+          "scientific_name": null,
+          "status": "İl kaynağında geçer; tür düzeyi belirtilmedi"
+        },
+        {
+          "name": "Kestane",
+          "group": "Bitki",
+          "scientific_name": null,
+          "status": "İl kaynağında geçer; tür düzeyi belirtilmedi"
+        },
+        {
+          "name": "Köknar",
+          "group": "Bitki",
+          "scientific_name": null,
+          "status": "İl kaynağında geçer; tür düzeyi belirtilmedi"
+        }
+      ]
+    },
+    "TR-75": {
+      "scope": "Ardahan il adıyla GBIF'de yayımlanan, konumlu ve açık lisanslı üç örnek kayıt. Tam flora envanteri, doğal/yerli tür veya dikim önerisi değildir. Kayıtların coğrafi ve taksonomik doğruluğu bağımsız olarak doğrulanmadı.",
+      "source": "https://www.gbif.org/occurrence/search",
+      "entries": [
+        {
+          "name": "Rhynchocorys orientalis",
+          "group": "Bitki",
+          "scientific_name": "Rhynchocorys orientalis",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/5282265388",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        },
+        {
+          "name": "Coronilla varia",
+          "group": "Bitki",
+          "scientific_name": "Coronilla varia",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/5230779249",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        },
+        {
+          "name": "Cerinthe minor",
+          "group": "Bitki",
+          "scientific_name": "Cerinthe minor",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/5908942793",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        }
+      ]
+    },
+    "TR-76": {
+      "scope": "Iğdır 2024 il çevre raporunun flora anlatımındaki adlar; ilde görülme, yerel köken veya dikim uygunluğunu tek başına göstermez.",
+      "source": "https://webdosya.csb.gov.tr/db/ced/icerikler/igdir_-cdr2024-20250915143124.pdf#page=60",
+      "entries": [
+        {
+          "name": "Ardıç",
+          "group": "Bitki",
+          "scientific_name": null,
+          "status": "İl kaynağında geçer; tür düzeyi belirtilmedi"
+        },
+        {
+          "name": "Gürgen",
+          "group": "Bitki",
+          "scientific_name": null,
+          "status": "İl kaynağında geçer; tür düzeyi belirtilmedi"
+        },
+        {
+          "name": "Huş",
+          "group": "Bitki",
+          "scientific_name": null,
+          "status": "İl kaynağında geçer; tür düzeyi belirtilmedi"
+        },
+        {
+          "name": "Yabani fiğ",
+          "group": "Bitki",
+          "scientific_name": null,
+          "status": "İl kaynağında geçer; tür düzeyi belirtilmedi"
+        },
+        {
+          "name": "Yabani yonca",
+          "group": "Bitki",
+          "scientific_name": null,
+          "status": "İl kaynağında geçer; tür düzeyi belirtilmedi"
+        }
+      ]
+    },
+    "TR-77": {
+      "scope": "Yalova il adıyla GBIF'de yayımlanan, konumlu ve açık lisanslı üç örnek kayıt. Tam flora envanteri, doğal/yerli tür veya dikim önerisi değildir. Kayıtların coğrafi ve taksonomik doğruluğu bağımsız olarak doğrulanmadı.",
+      "source": "https://www.gbif.org/occurrence/search",
+      "entries": [
+        {
+          "name": "Trifolium stellatum",
+          "group": "Bitki",
+          "scientific_name": "Trifolium stellatum",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/5168456807",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        },
+        {
+          "name": "Quercus coccifera",
+          "group": "Bitki",
+          "scientific_name": "Quercus coccifera",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/6185534659",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        },
+        {
+          "name": "Cistus creticus",
+          "group": "Bitki",
+          "scientific_name": "Cistus creticus",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/6398941586",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        }
+      ]
+    },
+    "TR-79": {
+      "scope": "Kilis il adıyla GBIF'de yayımlanan, konumlu ve açık lisanslı üç örnek kayıt. Tam flora envanteri, doğal/yerli tür veya dikim önerisi değildir. Kayıtların coğrafi ve taksonomik doğruluğu bağımsız olarak doğrulanmadı.",
+      "source": "https://www.gbif.org/occurrence/search",
+      "entries": [
+        {
+          "name": "Ficus carica",
+          "group": "Bitki",
+          "scientific_name": "Ficus carica",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/4946306843",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        }
+      ]
+    },
+    "TR-80": {
+      "scope": "Osmaniye il adıyla GBIF'de yayımlanan, konumlu ve açık lisanslı üç örnek kayıt. Tam flora envanteri, doğal/yerli tür veya dikim önerisi değildir. Kayıtların coğrafi ve taksonomik doğruluğu bağımsız olarak doğrulanmadı.",
+      "source": "https://www.gbif.org/occurrence/search",
+      "entries": [
+        {
+          "name": "Heliotropium hirsutissimum",
+          "group": "Bitki",
+          "scientific_name": "Heliotropium hirsutissimum",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/5828533722",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        },
+        {
+          "name": "Gossypium hirsutum",
+          "group": "Bitki",
+          "scientific_name": "Gossypium hirsutum",
+          "status": "GBIF insan gözlemi; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/4009831332",
+          "license": "CC BY 4.0",
+          "dataset": "iNaturalist research-grade observations"
+        },
+        {
+          "name": "Cynoglottis barrelieri",
+          "group": "Bitki",
+          "scientific_name": "Cynoglottis barrelieri",
+          "status": "GBIF koleksiyon örneği; doğal yayılış doğrulanmadı",
+          "source": "https://www.gbif.org/occurrence/474762413",
+          "license": "CC BY 4.0",
+          "dataset": "GBIF occurrence"
+        }
+      ]
+    },
+    "TR-81": {
+      "scope": "Düzce İl Kültür ve Turizm Müdürlüğünün il doğal bitki örtüsü anlatımındaki ağaç adları; tür düzeyi belirtilmiyor.",
+      "source": "https://duzce.ktb.gov.tr/TR-211369/iklimi-ve-bitki-ortusu.html",
+      "entries": [
+        {
+          "name": "Gürgen",
+          "group": "Bitki",
+          "scientific_name": null,
+          "status": "İl kaynağında geçer; tür düzeyi belirtilmedi"
+        },
+        {
+          "name": "Kayın",
+          "group": "Bitki",
+          "scientific_name": null,
+          "status": "İl kaynağında geçer; tür düzeyi belirtilmedi"
+        },
+        {
+          "name": "Kestane",
+          "group": "Bitki",
+          "scientific_name": null,
+          "status": "İl kaynağında geçer; tür düzeyi belirtilmedi"
+        },
+        {
+          "name": "Meşe",
+          "group": "Bitki",
+          "scientific_name": null,
+          "status": "İl kaynağında geçer; tür düzeyi belirtilmedi"
+        },
+        {
+          "name": "Karaçam",
+          "group": "Bitki",
+          "scientific_name": null,
+          "status": "İl kaynağında geçer; tür düzeyi belirtilmedi"
+        },
+        {
+          "name": "Sarıçam",
+          "group": "Bitki",
+          "scientific_name": null,
+          "status": "İl kaynağında geçer; tür düzeyi belirtilmedi"
+        }
+      ]
+    }
+  }
+}

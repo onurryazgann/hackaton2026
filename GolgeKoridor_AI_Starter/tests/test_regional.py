@@ -6,6 +6,12 @@ from golgekoridor.analysis.application.worldcover import RegionalDataError, colo
 from golgekoridor.api import main
 
 
+def test_runtime_identity_is_fixed_at_process_start():
+    identity = main.runtime_identity()
+    assert identity['runtime_generation'] == 'startup-hash-v2'
+    assert identity['backend_sha256'] == main.BACKEND_SHA256_AT_STARTUP
+
+
 def test_regional_response_separates_coarse_classification_from_pilot(tmp_path, monkeypatch):
     values = np.array([[10, 50, 0], [10, 40, 50]], dtype=np.uint8)
     transform = from_bounds(3630000, 5040000, 3630030, 5040020, 3, 2)
@@ -23,6 +29,9 @@ def test_regional_response_separates_coarse_classification_from_pilot(tmp_path, 
     assert data['classes']['BuiltUp']['pixels'] == 2
     assert 'Road' not in data['classes']
     assert data['rgb_url'] is None and data['roads_url'] is None
+    assert data['greening_priority']['tree_percent'] == 40.0
+    assert data['greening_priority']['built_percent'] == 40.0
+    assert data['greening_priority']['score'] == 0.0
     assert 'SegFormer çalıştırılmadı' in data['warnings'][0]
     assert (tmp_path / data['id'] / 'mask.png').is_file()
 

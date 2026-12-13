@@ -1,0 +1,2263 @@
+[
+  {
+    "code": "TR-01",
+    "province": "Adana",
+    "rows": [
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 5890167849,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Scolymus hispanicus",
+        "unc": 3,
+        "wild": "wild"
+      },
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 4924183785,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Blitum virgatum",
+        "unc": 8,
+        "wild": "wild"
+      },
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 6470076987,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Medicago lupulina",
+        "unc": 9,
+        "wild": "wild"
+      }
+    ]
+  },
+  {
+    "code": "TR-02",
+    "province": "Ad&#305;yaman",
+    "rows": [
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 4867989831,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Quercus brantii",
+        "unc": 3,
+        "wild": "wild"
+      },
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 5006904332,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Olea europaea",
+        "unc": 3,
+        "wild": "wild"
+      },
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 5133395234,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Ailanthus altissima",
+        "unc": 133,
+        "wild": "wild"
+      }
+    ]
+  },
+  {
+    "code": "TR-03",
+    "province": "Afyonkarahisar",
+    "rows": [
+      {
+        "basis": "PRESERVED_SPECIMEN",
+        "key": 667647339,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Saponaria pumilio"
+      },
+      {
+        "basis": "OCCURRENCE",
+        "key": 1304888200,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Cicer arietinum"
+      },
+      {
+        "basis": "OCCURRENCE",
+        "key": 1304897500,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Lathyrus inconspicuus"
+      }
+    ]
+  },
+  {
+    "code": "TR-04",
+    "province": "A&#287;r&#305;",
+    "rows": [
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 4936171076,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Silene latifolia",
+        "unc": 4,
+        "wild": "wild"
+      },
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 4936362448,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Lepidium vesicarium",
+        "unc": 4,
+        "wild": "wild"
+      },
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 4994547740,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Cichorium intybus",
+        "unc": 4,
+        "wild": "wild"
+      }
+    ]
+  },
+  {
+    "code": "TR-05",
+    "province": "Amasya",
+    "rows": [
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 6413511806,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Sideritis montana",
+        "unc": 20,
+        "wild": "wild"
+      },
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 4035015312,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Euphorbia helioscopia",
+        "unc": 244,
+        "wild": "wild"
+      },
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 5187643474,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Peganum harmala",
+        "wild": "wild"
+      }
+    ]
+  },
+  {
+    "code": "TR-07",
+    "province": "Antalya",
+    "rows": [
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 6184726562,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Plantago lanceolata",
+        "unc": 3,
+        "wild": "wild"
+      },
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 6184762784,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Veronica cymbalaria",
+        "unc": 4,
+        "wild": "wild"
+      },
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 6185176706,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Papaver rhoeas",
+        "unc": 4,
+        "wild": "wild"
+      }
+    ]
+  },
+  {
+    "code": "TR-08",
+    "province": "Artvin",
+    "rows": [
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 4936234803,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Allium schoenoprasum",
+        "unc": 4,
+        "wild": "wild"
+      },
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 4935917884,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Silene vulgaris",
+        "unc": 5,
+        "wild": "wild"
+      },
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 4937003439,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Origanum rotundifolium",
+        "unc": 5,
+        "wild": "wild"
+      }
+    ]
+  },
+  {
+    "code": "TR-09",
+    "province": "Ayd&#305;n",
+    "rows": [
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 6178400573,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Nicotiana glauca",
+        "unc": 2,
+        "wild": "wild"
+      },
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 6178450984,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Euphorbia helioscopia",
+        "unc": 2,
+        "wild": "wild"
+      },
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 6178379995,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Anagyris foetida",
+        "unc": 3,
+        "wild": "wild"
+      }
+    ]
+  },
+  {
+    "code": "TR-10",
+    "province": "Bal&#305;kesir",
+    "rows": [
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 5168446317,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Robinia pseudoacacia",
+        "unc": 2,
+        "wild": "wild"
+      },
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 5167927786,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Sarcopoterium spinosum",
+        "unc": 3,
+        "wild": "wild"
+      },
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 6273273748,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Oxalis articulata",
+        "unc": 7,
+        "wild": "wild"
+      }
+    ]
+  },
+  {
+    "code": "TR-11",
+    "province": "Bilecik",
+    "rows": [
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 4976191145,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Helleborus orientalis",
+        "unc": 2,
+        "wild": "wild"
+      },
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 4976227787,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Geranium asphodeloides",
+        "unc": 2,
+        "wild": "wild"
+      },
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 4976231357,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Parentucellia latifolia",
+        "unc": 2,
+        "wild": "wild"
+      }
+    ]
+  },
+  {
+    "code": "TR-12",
+    "province": "Bing�l",
+    "rows": [
+      {
+        "basis": "OCCURRENCE",
+        "key": 1300731265,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Medicago minima"
+      },
+      {
+        "basis": "OCCURRENCE",
+        "key": 1300731330,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Medicago rigidula"
+      },
+      {
+        "basis": "OCCURRENCE",
+        "key": 1300731376,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Medicago polymorpha"
+      }
+    ]
+  },
+  {
+    "code": "TR-13",
+    "province": "Bitlis",
+    "rows": [
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 4945793809,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Stachys annua",
+        "unc": 3,
+        "wild": "wild"
+      },
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 4946567010,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Quercus infectoria",
+        "unc": 3,
+        "wild": "wild"
+      },
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 4945612892,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Alkanna orientalis",
+        "unc": 6,
+        "wild": "wild"
+      }
+    ]
+  },
+  {
+    "code": "TR-14",
+    "province": "Bolu",
+    "rows": [
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 6186066065,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Ornithogalum fimbriatum",
+        "unc": 2,
+        "wild": "wild"
+      },
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 6885160352,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Eragrostis pilosa",
+        "unc": 8,
+        "wild": "wild"
+      },
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 6885064571,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Carpinus betulus",
+        "unc": 15,
+        "wild": "wild"
+      }
+    ]
+  },
+  {
+    "code": "TR-15",
+    "province": "Burdur",
+    "rows": [
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 6452141530,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Euphorbia austroanatolica",
+        "unc": 20,
+        "wild": "wild"
+      },
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 5938167272,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Cephalanthera rubra",
+        "unc": 30,
+        "wild": "wild"
+      },
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 6441377142,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Pinguicula crystallina",
+        "unc": 40,
+        "wild": "wild"
+      }
+    ]
+  },
+  {
+    "code": "TR-16",
+    "province": "Bursa",
+    "rows": [
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 6235057462,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Geranium lucidum",
+        "unc": 4,
+        "wild": "wild"
+      },
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 6184987599,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Humulus lupulus",
+        "unc": 4,
+        "wild": "wild"
+      },
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 4846808791,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Vicia sativa",
+        "unc": 4,
+        "wild": "wild"
+      }
+    ]
+  },
+  {
+    "code": "TR-17",
+    "province": "�anakkale",
+    "rows": [
+      {
+        "basis": "PRESERVED_SPECIMEN",
+        "dataset": "Vascular Plants",
+        "key": 6924610927,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Bupleurum flavum"
+      },
+      {
+        "basis": "OCCURRENCE",
+        "key": 1300586496,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Avena sativa"
+      },
+      {
+        "basis": "OCCURRENCE",
+        "key": 1300586601,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Avena sterilis"
+      }
+    ]
+  },
+  {
+    "code": "TR-18",
+    "province": "�ank&#305;r&#305;",
+    "rows": [
+      {
+        "basis": "OCCURRENCE",
+        "key": 1300581091,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Avena sativa"
+      },
+      {
+        "basis": "OCCURRENCE",
+        "key": 1300582142,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Avena sterilis"
+      },
+      {
+        "basis": "OCCURRENCE",
+        "key": 1300775990,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Vicia abbreviata"
+      }
+    ]
+  },
+  {
+    "code": "TR-19",
+    "province": "�orum",
+    "rows": [
+      {
+        "basis": "OCCURRENCE",
+        "key": 1300584906,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Avena sativa"
+      },
+      {
+        "basis": "OCCURRENCE",
+        "key": 1300585047,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Avena sterilis"
+      },
+      {
+        "basis": "OCCURRENCE",
+        "key": 1300775976,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Vicia anatolica"
+      }
+    ]
+  },
+  {
+    "code": "TR-20",
+    "province": "Denizli",
+    "rows": [
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 4952241568,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Bellardia trixago",
+        "unc": 2,
+        "wild": "wild"
+      },
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 4952319287,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Peganum harmala",
+        "unc": 2,
+        "wild": "wild"
+      },
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 4952391160,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Paliurus spina-christi",
+        "unc": 2,
+        "wild": "wild"
+      }
+    ]
+  },
+  {
+    "code": "TR-21",
+    "province": "Diyarbak&#305;r",
+    "rows": [
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 6185280337,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Anemone coronaria",
+        "unc": 4,
+        "wild": "wild"
+      },
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 6178422475,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Euphorbia helioscopia",
+        "unc": 21,
+        "wild": "wild"
+      },
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 6178501049,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Lemna minor",
+        "unc": 22,
+        "wild": "wild"
+      }
+    ]
+  },
+  {
+    "code": "TR-22",
+    "province": "Edirne",
+    "rows": [
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 4847025270,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Silybum marianum",
+        "unc": 4,
+        "wild": "wild"
+      },
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 5133384547,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Hordeum murinum",
+        "unc": 4,
+        "wild": "wild"
+      },
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 3698100573,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Eryngium campestre",
+        "unc": 4,
+        "wild": "wild"
+      }
+    ]
+  },
+  {
+    "code": "TR-23",
+    "province": "Elaz&#305;&#287;",
+    "rows": [
+      {
+        "basis": "PRESERVED_SPECIMEN",
+        "key": 6346478622,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Astrodaucus orientalis"
+      },
+      {
+        "basis": "OCCURRENCE",
+        "key": 1300731712,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Medicago minima"
+      },
+      {
+        "basis": "OCCURRENCE",
+        "key": 1300731291,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Medicago radiata"
+      }
+    ]
+  },
+  {
+    "code": "TR-24",
+    "province": "Erzincan",
+    "rows": [
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 5830968702,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Ricinus communis",
+        "wild": "wild"
+      },
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 6130108288,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Medicago sativa",
+        "wild": "wild"
+      },
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 6130583346,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Veronica beccabunga",
+        "wild": "wild"
+      }
+    ]
+  },
+  {
+    "code": "TR-25",
+    "province": "Erzurum",
+    "rows": [
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 4945486324,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Astragalus oreades",
+        "unc": 6,
+        "wild": "wild"
+      },
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 5761045976,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Vaccinium uliginosum",
+        "unc": 6,
+        "wild": "wild"
+      },
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 6441124970,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Coronilla varia",
+        "unc": 359,
+        "wild": "wild"
+      }
+    ]
+  },
+  {
+    "code": "TR-26",
+    "province": "Eski&#351;ehir",
+    "rows": [
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 4976376217,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Lamium orientale",
+        "unc": 2,
+        "wild": "wild"
+      },
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 6334385794,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Caragana grandiflora",
+        "unc": 2,
+        "wild": "wild"
+      },
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 5007232134,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Convolvulus arvensis",
+        "unc": 4,
+        "wild": "wild"
+      }
+    ]
+  },
+  {
+    "code": "TR-27",
+    "province": "Gaziantep",
+    "rows": [
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 6918650545,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Ailanthus altissima",
+        "unc": 26,
+        "wild": "wild"
+      },
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 6943334573,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Rhus coriaria",
+        "unc": 49,
+        "wild": "wild"
+      },
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 5153104878,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Trifolium repens",
+        "unc": 50,
+        "wild": "wild"
+      }
+    ]
+  },
+  {
+    "code": "TR-28",
+    "province": "Giresun",
+    "rows": [
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 4137739014,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Trifolium resupinatum",
+        "unc": 133,
+        "wild": "wild"
+      },
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 4413630612,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Cichorium intybus",
+        "unc": 133,
+        "wild": "wild"
+      },
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 4512043866,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Cymbalaria muralis",
+        "unc": 133,
+        "wild": "wild"
+      }
+    ]
+  },
+  {
+    "code": "TR-29",
+    "province": "G�m�&#351;hane",
+    "rows": [
+      {
+        "basis": "OCCURRENCE",
+        "key": 1300571155,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Avena sterilis"
+      },
+      {
+        "basis": "OCCURRENCE",
+        "key": 1300762653,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Avena fatua"
+      },
+      {
+        "basis": "OCCURRENCE",
+        "key": 1304889844,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Daucus carota"
+      }
+    ]
+  },
+  {
+    "code": "TR-30",
+    "province": "Hakkari",
+    "rows": [
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 6919044666,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Michauxia laevigata",
+        "wild": "wild"
+      },
+      {
+        "basis": "OCCURRENCE",
+        "key": 1300776237,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Vicia noeana"
+      },
+      {
+        "basis": "OCCURRENCE",
+        "key": 1302791333,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Cicer oxyodon"
+      }
+    ]
+  },
+  {
+    "code": "TR-31",
+    "province": "Hatay",
+    "rows": [
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 4946190458,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Drimia aphylla",
+        "unc": 219,
+        "wild": "wild"
+      },
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 4500676497,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Lysimachia loeflingii",
+        "unc": 373,
+        "wild": "wild"
+      },
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 4945868366,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Ricinus communis",
+        "unc": 539,
+        "wild": "wild"
+      }
+    ]
+  },
+  {
+    "code": "TR-32",
+    "province": "Isparta",
+    "rows": [
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 5293295769,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Ptilostemon afer",
+        "unc": 7,
+        "wild": "wild"
+      },
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 6170902903,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Phlomis leucophracta",
+        "unc": 12,
+        "wild": "wild"
+      },
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 4528166022,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Antirrhinum majus",
+        "unc": 13,
+        "wild": "wild"
+      }
+    ]
+  },
+  {
+    "code": "TR-33",
+    "province": "Mersin",
+    "rows": [
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 3923298371,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Phyla nodiflora",
+        "unc": 31,
+        "wild": "wild"
+      },
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 5282088498,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Posidonia oceanica",
+        "unc": 60,
+        "wild": "wild"
+      },
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 4923657942,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Paliurus spina-christi",
+        "unc": 61,
+        "wild": "wild"
+      }
+    ]
+  },
+  {
+    "code": "TR-34",
+    "province": "&#304;stanbul",
+    "rows": [
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 6188001879,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Bellis perennis",
+        "unc": 3,
+        "wild": "wild"
+      },
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 6159531396,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Veronica polita",
+        "unc": 4,
+        "wild": "wild"
+      },
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 6184896994,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Echium plantagineum",
+        "unc": 4,
+        "wild": "wild"
+      }
+    ]
+  },
+  {
+    "code": "TR-36",
+    "province": "Kars",
+    "rows": [
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 4936801618,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Scutellaria orientalis",
+        "unc": 4,
+        "wild": "wild"
+      },
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 4952818506,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Elaeagnus angustifolia",
+        "unc": 4,
+        "wild": "wild"
+      },
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 4936362159,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Blitum virgatum",
+        "unc": 7,
+        "wild": "wild"
+      }
+    ]
+  },
+  {
+    "code": "TR-37",
+    "province": "Kastamonu",
+    "rows": [
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 5153485652,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Staphylea pinnata",
+        "unc": 6,
+        "wild": "wild"
+      },
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 5206355318,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Ficaria verna",
+        "unc": 90,
+        "wild": "wild"
+      },
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 5844352598,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Lamium purpureum",
+        "unc": 90,
+        "wild": "wild"
+      }
+    ]
+  },
+  {
+    "code": "TR-38",
+    "province": "Kayseri",
+    "rows": [
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 6870126872,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Xeranthemum annuum",
+        "unc": 2,
+        "wild": "wild"
+      },
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 6871504331,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Helichrysum arenarium",
+        "unc": 3,
+        "wild": "wild"
+      },
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 4923853441,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Clematis orientalis",
+        "unc": 4,
+        "wild": "wild"
+      }
+    ]
+  },
+  {
+    "code": "TR-39",
+    "province": "K&#305;rklareli",
+    "rows": [
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 6170819724,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Lathraea squamaria",
+        "unc": 4,
+        "wild": "wild"
+      },
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 6171026506,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Rhododendron ponticum",
+        "unc": 4,
+        "wild": "wild"
+      },
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 6171254826,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Scilla bifolia",
+        "unc": 4,
+        "wild": "wild"
+      }
+    ]
+  },
+  {
+    "code": "TR-40",
+    "province": "K&#305;r&#351;ehir",
+    "rows": [
+      {
+        "basis": "OCCURRENCE",
+        "key": 1300577903,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Avena sativa"
+      },
+      {
+        "basis": "OCCURRENCE",
+        "key": 1300581140,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Avena fatua"
+      },
+      {
+        "basis": "OCCURRENCE",
+        "key": 1300582243,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Avena sterilis"
+      }
+    ]
+  },
+  {
+    "code": "TR-41",
+    "province": "Kocaeli",
+    "rows": [
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 4102673141,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Acer negundo",
+        "unc": 2,
+        "wild": "wild"
+      },
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 4103169181,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Echium plantagineum",
+        "unc": 2,
+        "wild": "wild"
+      },
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 3385053413,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Ruscus aculeatus",
+        "unc": 4,
+        "wild": "wild"
+      }
+    ]
+  },
+  {
+    "code": "TR-43",
+    "province": "K�tahya",
+    "rows": [
+      {
+        "basis": "OCCURRENCE",
+        "key": 1300521619,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Medicago polymorpha"
+      },
+      {
+        "basis": "OCCURRENCE",
+        "key": 1300571016,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Avena sativa"
+      },
+      {
+        "basis": "OCCURRENCE",
+        "key": 1304893680,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Vicia faba"
+      }
+    ]
+  },
+  {
+    "code": "TR-44",
+    "province": "Malatya",
+    "rows": [
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 6919665744,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Ailanthus altissima",
+        "unc": 39,
+        "wild": "wild"
+      },
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 6918760593,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Robinia pseudoacacia",
+        "unc": 89,
+        "wild": "wild"
+      },
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 4054934266,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Lamium garganicum",
+        "unc": 3906,
+        "wild": "wild"
+      }
+    ]
+  },
+  {
+    "code": "TR-45",
+    "province": "Manisa",
+    "rows": [
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 6129910192,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Crocus fleischeri",
+        "unc": 2,
+        "wild": "wild"
+      },
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 6129944677,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Phagnalon graecum",
+        "unc": 2,
+        "wild": "wild"
+      },
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 6130699297,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Erodium cicutarium",
+        "unc": 2,
+        "wild": "wild"
+      }
+    ]
+  },
+  {
+    "code": "TR-46",
+    "province": "Kahramanmara&#351;",
+    "rows": [
+      {
+        "basis": "PRESERVED_SPECIMEN",
+        "key": 6346595589,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Peltaria angustifolia",
+        "unc": 1000
+      },
+      {
+        "basis": "PRESERVED_SPECIMEN",
+        "key": 6346569537,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Astragalus leporinus",
+        "unc": 2500
+      },
+      {
+        "basis": "PRESERVED_SPECIMEN",
+        "key": 6346524247,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Astragalus vaginans",
+        "unc": 5000
+      }
+    ]
+  },
+  {
+    "code": "TR-47",
+    "province": "Mardin",
+    "rows": [
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 5230174150,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Xeranthemum annuum",
+        "unc": 51,
+        "wild": "wild"
+      },
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 5230291147,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Vitex agnus-castus",
+        "unc": 88,
+        "wild": "wild"
+      },
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 6869773804,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Centaurea iberica",
+        "unc": 361,
+        "wild": "wild"
+      }
+    ]
+  },
+  {
+    "code": "TR-48",
+    "province": "Mu&#287;la",
+    "rows": [
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 6273472713,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Oxalis pes-caprae",
+        "unc": 1,
+        "wild": "wild"
+      },
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 6195351866,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Lavandula stoechas",
+        "unc": 2,
+        "wild": "wild"
+      },
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 6195478577,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Muscari comosum",
+        "unc": 2,
+        "wild": "wild"
+      }
+    ]
+  },
+  {
+    "code": "TR-49",
+    "province": "Mu&#351;",
+    "rows": [
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 4976665678,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Asperugo procumbens",
+        "unc": 139,
+        "wild": "wild"
+      },
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 4925837793,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Veronica persica",
+        "unc": 373,
+        "wild": "wild"
+      },
+      {
+        "basis": "OCCURRENCE",
+        "key": 1300730164,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Medicago rigidula"
+      }
+    ]
+  },
+  {
+    "code": "TR-50",
+    "province": "Nev&#351;ehir",
+    "rows": [
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 4973788458,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Acanthus hirsutus",
+        "unc": 2,
+        "wild": "wild"
+      },
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 4973791524,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Trigonella coerulescens",
+        "unc": 2,
+        "wild": "wild"
+      },
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 4973791525,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Viscum album",
+        "unc": 2,
+        "wild": "wild"
+      }
+    ]
+  },
+  {
+    "code": "TR-51",
+    "province": "Ni&#287;de",
+    "rows": [
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 4973813844,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Arum rupicola",
+        "unc": 2,
+        "wild": "wild"
+      },
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 4973860331,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Trigonella kotschyi",
+        "unc": 2,
+        "wild": "wild"
+      },
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 4973878962,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Scutellaria salviifolia",
+        "unc": 2,
+        "wild": "wild"
+      }
+    ]
+  },
+  {
+    "code": "TR-52",
+    "province": "Ordu",
+    "rows": [
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 4925943332,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Crithmum maritimum",
+        "unc": 3,
+        "wild": "wild"
+      },
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 4127152835,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Galega officinalis",
+        "unc": 446,
+        "wild": "wild"
+      },
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 4137672831,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Trifolium repens",
+        "unc": 446,
+        "wild": "wild"
+      }
+    ]
+  },
+  {
+    "code": "TR-53",
+    "province": "Rize",
+    "rows": [
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 5903748452,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Stachys sylvatica",
+        "unc": 20,
+        "wild": "wild"
+      },
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 5903991700,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Oreopteris limbosperma",
+        "unc": 20,
+        "wild": "wild"
+      },
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 5909081471,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Geranium psilostemon",
+        "unc": 20,
+        "wild": "wild"
+      }
+    ]
+  },
+  {
+    "code": "TR-54",
+    "province": "Sakarya",
+    "rows": [
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 4973965838,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Trifolium repens",
+        "unc": 8,
+        "wild": "wild"
+      },
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 6195462359,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Euphorbia helioscopia",
+        "wild": "wild"
+      },
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 5087997023,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Phillyrea latifolia",
+        "wild": "wild"
+      }
+    ]
+  },
+  {
+    "code": "TR-55",
+    "province": "Samsun",
+    "rows": [
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 6171298948,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Malva sylvestris",
+        "unc": 1,
+        "wild": "wild"
+      },
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 6170998623,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Galanthus plicatus",
+        "unc": 1,
+        "wild": "wild"
+      },
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 6185890671,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Muscari armeniacum",
+        "unc": 1,
+        "wild": "wild"
+      }
+    ]
+  },
+  {
+    "code": "TR-56",
+    "province": "Siirt",
+    "rows": [
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 4954501028,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Prosopis farcta",
+        "unc": 3,
+        "wild": "wild"
+      },
+      {
+        "basis": "PRESERVED_SPECIMEN",
+        "key": 731803298,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Quercus infectoria"
+      },
+      {
+        "basis": "PRESERVED_SPECIMEN",
+        "key": 439037788,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Oryza sativa"
+      }
+    ]
+  },
+  {
+    "code": "TR-57",
+    "province": "Sinop",
+    "rows": [
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 6518374926,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Cichorium intybus",
+        "unc": 2,
+        "wild": "wild"
+      },
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 5827392135,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Opuntia anahuacensis",
+        "unc": 4,
+        "wild": "wild"
+      },
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 5908624027,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Oxalis articulata",
+        "unc": 14,
+        "wild": "wild"
+      }
+    ]
+  },
+  {
+    "code": "TR-58",
+    "province": "Sivas",
+    "rows": [
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 3455418293,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Scutellaria orientalis",
+        "unc": 122,
+        "wild": "wild"
+      },
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 3456791416,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Anemone blanda",
+        "unc": 122,
+        "wild": "wild"
+      },
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 6943188388,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Muscari sabihapinariae",
+        "unc": 122,
+        "wild": "wild"
+      }
+    ]
+  },
+  {
+    "code": "TR-59",
+    "province": "Tekirda&#287;",
+    "rows": [
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 4516850343,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Oxalis corniculata",
+        "unc": 256,
+        "wild": "wild"
+      },
+      {
+        "basis": "OCCURRENCE",
+        "key": 1300570993,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Avena sativa"
+      },
+      {
+        "basis": "OCCURRENCE",
+        "key": 1300581038,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Avena barbata"
+      }
+    ]
+  },
+  {
+    "code": "TR-60",
+    "province": "Tokat",
+    "rows": [
+      {
+        "basis": "PRESERVED_SPECIMEN",
+        "key": 730891822,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Fagus orientalis"
+      },
+      {
+        "basis": "PRESERVED_SPECIMEN",
+        "key": 731834820,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Quercus robur"
+      },
+      {
+        "basis": "PRESERVED_SPECIMEN",
+        "key": 474877975,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Odontites vernus"
+      }
+    ]
+  },
+  {
+    "code": "TR-61",
+    "province": "Trabzon",
+    "rows": [
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 5827646938,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Prunella vulgaris",
+        "unc": 4,
+        "wild": "wild"
+      },
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 5897345077,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Trifolium repens",
+        "unc": 4,
+        "wild": "wild"
+      },
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 5168003473,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Bellis perennis",
+        "unc": 6,
+        "wild": "wild"
+      }
+    ]
+  },
+  {
+    "code": "TR-62",
+    "province": "Tunceli",
+    "rows": [
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 6130693098,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Potamogeton gramineus",
+        "wild": "wild"
+      },
+      {
+        "basis": "PRESERVED_SPECIMEN",
+        "key": 6346492207,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Chaerophyllum macrospermum"
+      },
+      {
+        "basis": "PRESERVED_SPECIMEN",
+        "key": 6346569998,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Thymus kotschyanus"
+      }
+    ]
+  },
+  {
+    "code": "TR-63",
+    "province": "&#350;anl&#305;urfa",
+    "rows": [
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 5217475346,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Centaurea solstitialis",
+        "unc": 83,
+        "wild": "wild"
+      },
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 2859943373,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Sternbergia clusiana",
+        "unc": 300,
+        "wild": "wild"
+      },
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 3044551501,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Pistacia terebinthus",
+        "unc": 300,
+        "wild": "wild"
+      }
+    ]
+  },
+  {
+    "code": "TR-64",
+    "province": "U&#351;ak",
+    "rows": [
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 3881570169,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Alcea rosea",
+        "unc": 102,
+        "wild": "wild"
+      },
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 3881600169,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Peganum harmala",
+        "unc": 614,
+        "wild": "wild"
+      },
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 4407327432,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Euphorbia rigida",
+        "unc": 614,
+        "wild": "wild"
+      }
+    ]
+  },
+  {
+    "code": "TR-65",
+    "province": "Van",
+    "rows": [
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 4952575590,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Ulmus minor",
+        "unc": 3,
+        "wild": "wild"
+      },
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 4973870049,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Smyrnium cordifolium",
+        "unc": 8,
+        "wild": "wild"
+      },
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 4973891470,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Peganum harmala",
+        "unc": 37,
+        "wild": "wild"
+      }
+    ]
+  },
+  {
+    "code": "TR-66",
+    "province": "Yozgat",
+    "rows": [
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 5932550532,
+        "license": "http://creativecommons.org/publicdomain/zero/1.0/legalcode",
+        "name": "Salvia virgata",
+        "unc": 119,
+        "wild": "wild"
+      },
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 5177150439,
+        "license": "http://creativecommons.org/publicdomain/zero/1.0/legalcode",
+        "name": "Astragalus lineatus",
+        "unc": 232,
+        "wild": "wild"
+      },
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 4980277461,
+        "license": "http://creativecommons.org/publicdomain/zero/1.0/legalcode",
+        "name": "Coronilla varia",
+        "unc": 460,
+        "wild": "wild"
+      }
+    ]
+  },
+  {
+    "code": "TR-67",
+    "province": "Zonguldak",
+    "rows": [
+      {
+        "basis": "PRESERVED_SPECIMEN",
+        "key": 30979931,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Veronica persica",
+        "unc": 5000
+      },
+      {
+        "basis": "PRESERVED_SPECIMEN",
+        "key": 318101390,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Clinopodium acinos",
+        "unc": 5000
+      },
+      {
+        "basis": "PRESERVED_SPECIMEN",
+        "key": 30979943,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Veronica multifida"
+      }
+    ]
+  },
+  {
+    "code": "TR-68",
+    "province": "Aksaray",
+    "rows": [
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 6869262176,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Xanthium spinosum",
+        "unc": 3,
+        "wild": "wild"
+      },
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 6919536408,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Noaea mucronata",
+        "unc": 3,
+        "wild": "wild"
+      },
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 6195312792,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Ailanthus altissima",
+        "unc": 4,
+        "wild": "wild"
+      }
+    ]
+  },
+  {
+    "code": "TR-69",
+    "province": "Bayburt",
+    "rows": [
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 4908070692,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Lamium garganicum",
+        "unc": 225,
+        "wild": "wild"
+      },
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 6519388939,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Salvia aethiopis",
+        "unc": 225,
+        "wild": "wild"
+      },
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 5281822351,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Globularia trichosantha",
+        "unc": 450,
+        "wild": "wild"
+      }
+    ]
+  },
+  {
+    "code": "TR-70",
+    "province": "Karaman",
+    "rows": [
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 3455434163,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Scutellaria orientalis",
+        "unc": 122,
+        "wild": "wild"
+      },
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 6934703860,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Crocus pallasii",
+        "unc": 667,
+        "wild": "wild"
+      },
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 2283127105,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Peganum harmala",
+        "wild": "wild"
+      }
+    ]
+  },
+  {
+    "code": "TR-71",
+    "province": "K&#305;r&#305;kkale",
+    "rows": []
+  },
+  {
+    "code": "TR-72",
+    "province": "Batman",
+    "rows": [
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 5229999121,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Xeranthemum annuum",
+        "unc": 47,
+        "wild": "wild"
+      },
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 5938034472,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Centaurea solstitialis",
+        "unc": 69,
+        "wild": "wild"
+      },
+      {
+        "basis": "OCCURRENCE",
+        "key": 1302790545,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Cicer echinospermum"
+      }
+    ]
+  },
+  {
+    "code": "TR-73",
+    "province": "&#350;&#305;rnak",
+    "rows": [
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 5007420948,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Ficus carica",
+        "wild": "wild"
+      },
+      {
+        "basis": "PRESERVED_SPECIMEN",
+        "dataset": "Edinburgh (E) Herbarium Specimens",
+        "key": 1135106063,
+        "license": "http://creativecommons.org/publicdomain/zero/1.0/legalcode",
+        "name": "Teucrium sirnakense"
+      },
+      {
+        "basis": "OCCURRENCE",
+        "key": 1300760480,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Avena sterilis"
+      }
+    ]
+  },
+  {
+    "code": "TR-74",
+    "province": "Bart&#305;n",
+    "rows": []
+  },
+  {
+    "code": "TR-75",
+    "province": "Ardahan",
+    "rows": [
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 5282265388,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Rhynchocorys orientalis",
+        "unc": 44,
+        "wild": "wild"
+      },
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 5230779249,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Coronilla varia",
+        "unc": 64,
+        "wild": "wild"
+      },
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 5908942793,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Cerinthe minor",
+        "unc": 69,
+        "wild": "wild"
+      }
+    ]
+  },
+  {
+    "code": "TR-76",
+    "province": "I&#287;d&#305;r",
+    "rows": []
+  },
+  {
+    "code": "TR-77",
+    "province": "Yalova",
+    "rows": [
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 5168456807,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Trifolium stellatum",
+        "unc": 2,
+        "wild": "wild"
+      },
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 6185534659,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Quercus coccifera",
+        "unc": 3,
+        "wild": "wild"
+      },
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 6398941586,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Cistus creticus",
+        "unc": 3,
+        "wild": "wild"
+      }
+    ]
+  },
+  {
+    "code": "TR-79",
+    "province": "Kilis",
+    "rows": [
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 4946306843,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Ficus carica",
+        "unc": 179,
+        "wild": "wild"
+      }
+    ]
+  },
+  {
+    "code": "TR-80",
+    "province": "Osmaniye",
+    "rows": [
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 5828533722,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Heliotropium hirsutissimum",
+        "unc": 541,
+        "wild": "wild"
+      },
+      {
+        "basis": "HUMAN_OBSERVATION",
+        "dataset": "iNaturalist research-grade observations",
+        "key": 4009831332,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Gossypium hirsutum",
+        "unc": 1726,
+        "wild": "wild"
+      },
+      {
+        "basis": "PRESERVED_SPECIMEN",
+        "key": 474762413,
+        "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+        "name": "Cynoglottis barrelieri"
+      }
+    ]
+  },
+  {
+    "code": "TR-81",
+    "province": "D�zce",
+    "rows": []
+  }
+]

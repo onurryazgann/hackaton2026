@@ -27,6 +27,12 @@ Bu prototip **gerçek gölge/sıcaklık, tutulmuş yağmur suyu, yerel IoU, ger�
 
 Public GitHub repo ve hackathon sitesi yüklemesi yapılmadı. Takım üyelerinin adları bu pakette bilinmiyor; README'ye kaptan tarafından doğrulanarak eklenmeli. `.gitignore` model, venv, pilot GeoTIFF ve geçici çıktıları dışlar; özel teslim ZIP'i bunları yerel demo için içerir. GitHub'a paylaşmadan önce dağıtım hakları/atıflar ve gizli dosyalar tekrar kontrol edilmelidir.
 
+## CP6–CP11: Flora ve kentsel ağaçlandırma taraması
+
+İl seçimiyle kaynak kapsamı belirtilmiş flora kartı açılır. **81 ilin tamamında** kaynak bağlantılı örnek kayıt vardır: ilk dört ilin OGM kaynakları, 73 ilin açık lisanslı GBIF kayıtları ve dört ilin resmî il anlatımı. GBIF gözlemi bir türün yerli olduğunu veya dikime uygunluğunu kanıtlamaz; bazı kayıtlar yalnızca koleksiyon/varlık kaydıdır. Her satırın türü, lisansı ve bağlantısı görünür. [Kaynak ve kapsam](docs/FLORA_CATALOG.md). Analiz sonrasında %30 başlangıç referansına göre açıklanabilir kentsel tarama puanı gösterilir; yeni model, dikim yeri veya tür uygunluğu tahmini değildir. [Yöntem ve kısa demo](docs/CP11_NEW_FEATURE_DEMO.md).
+
+`run.bat` boş bir port seçebilir. Sunumda başlatıcının açtığı adresi kullanın; eski sekmeyi yenilemek çalışan Python kodunu güncellemez.
+
 ## Windows / Python 3.12
 **Google yol/uydu görünümünde** herhangi bir kara alanı seçebilirsiniz. Konarı pilotunda yerel SegFormer ile 0,3 m ortofoto analizi yapılır; diğer bölgelerde yayımlanmış ESA WorldCover 2021 sınıflaması 10 m ölçekte getirilir. Her iki sonuç da aynı haritada gösterilir. Google pikselleri analiz edilmez. Anahtar alma, günlük sınır ve çalıştırma: [Google harita kılavuzu](docs/GOOGLE_MAPS.md). Bu görünüm AI kapsamını pilot dışına genişletmez.
 

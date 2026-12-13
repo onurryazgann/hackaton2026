@@ -59,3 +59,42 @@
 - PowerShell sözdizimi ve git diff --check geçti. Yeni Google uydu akışının canlı doğrulaması bekliyor; Explorer üzerinden run.bat çalıştırma girişimi yeni port/log oluşturmadı.
 - Canlı takip: run.bat ikinci denemede 8768 portunu açtı. Yeni sunucuda Google uydu gerçek görüntüsü yüklendi. Karabük merkezde 32.62379-32.62852 D / 41.20426-41.20749 K alanı uydu üzerinde çizildi, AI ile analiz et tamamlandı: ESA WorldCover 2021 40x36 hücre, %100 geçerli, ağaç %11.0, yapılaşmış %88.9, 1.8 sn. Maskenin uydu altlığı üzerinde görünmesi ekranla doğrulandı. Google yol -> Google uydu geçişinde sonuç katmanı korundu. Son tarayıcı sekmesi 127.0.0.1:8768/ üzerinde uydu ve sonuç katmanını gösteriyor.
 - Anahtar aktarımı yalnızca eski yerel demo süreci açıkken mümkündür. Tüm süreçler kapatıldığında GOOGLE_MAPS_API_KEY yeniden tanımlanmalıdır; kalıcı anahtar deposu oluşturulmadı.
+
+## 13 Aralık 2026 - CP6–CP11 flora ve kentsel tarama prototipi
+
+- CP6 (tamamlandı): Mevcut il seçimi, pilot ve bölgesel analiz yanıtları incelendi; entegrasyon ve sınıf farkları `docs/CP6_INTEGRATION.md` dosyasında. Başlangıçta 21 Python ve 1 Google JS testi geçiyordu.
+- CP7 (kısmi): OGM'nin Karabük flora bölümünde geçen altı yaygın bitki adı ayrı bir JSON kataloğuna kaynak URL'siyle eklendi. Bunlar bilimsel tür düzeyinde doğrulanmış il dağılımı veya dikim tavsiyesi değildir. Diğer 80 il için doğrulanmış veri toplanmadı; boş durum gösterilir. `data/species.json` içindeki mevcut koşullu planlama adayları değiştirilmedi.
+- CP8 (kod tamamlandı, canlı doğrulama bekliyor): İl seçimi olayına bağlı flora kartı ve kaynak bağlantısı eklendi. Başka il seçimi ve Türkiye görünümüne dönüş kartı günceller.
+- CP9 (tamamlandı): Pilot SegFormer ve bölgesel WorldCover sonuçlarına aynı açıklamalı 0–100 prototip puan hesabı eklendi. Kapsam %75 altındaysa veya yapılaşma göstergesi %20 altındaysa puan uygulanmaz; ağaç oranı referans %30'a ulaşmışsa açık puanı sıfırdır. Aksi halde puan = %70 göreli ağaç açığı + %30 yapılaşmış alan oranı. Bu ağırlıklar proje varsayımıdır. Referans Konijnendijk (2023) 3-30-300 yaklaşımındaki mahalle %30 taç örtüsüdür; mevcut piksel sınıflaması gerçek mahalle taç örtüsü ölçümüyle aynı değildir.
+- CP10 (kod tamamlandı, canlı doğrulama bekliyor): Sonuç kartında veri oranları, referans, yüzde puan farkı, göreli açık, gerekçe ve yöntem sınırı gösterilir. Isı, kesin gölge, dikim konumu, tür uygunluğu ve ağaç sayısı iddia edilmez.
+- CP11: `pytest -q`: 27 geçti, 1 Starlette deprecation uyarısı. Google JS entegrasyon testi 1 geçti; `node --check` (app.js/flora.js), `compileall` ve `git diff --check` geçti. API entegrasyon testinde yeni yanıt alanı da doğrulandı.
+- Canlı arayüz henüz doğrulanamadı: Kabuğun başlattığı 8769 süreci loga göre açıldı fakat Chrome 127.0.0.1:8769 için `ERR_CONNECTION_REFUSED`/`ERR_CONNECTION_TIMED_OUT` gösterdi. Kabuk loopback istekleri de zaman aşımına uğradı. Eski 8765–8768 portları bağlanırken WinError 10048 verdi; mevcut başka uygulamalar veya sunucular durdurulmadı. Bu nedenle yeni flora kartı ve puanın tarayıcıda göründüğü ileri sürülmüyor. Önceki 8768 Google uydu canlı analizi yukarıdaki kayıtta doğrulanmıştır, ancak yeni değişiklikler için tekrar edilmelidir.
+- Sıradaki iş: Windows masaüstü oturumunda `run.bat` ile güncel backend'i açmak, `/api/runtime` ve `/openapi.json` rotalarını kontrol etmek; Karabük ve başka ilde flora boş durumunu, Google uydu üzerinde gerçek bölgesel analizin yeni puan kartını ve Konarı pilotunu tarayıcıda doğrulamak. 81 il kataloğu ancak il bazında güvenilir kaynaklarla genişletilmeli.
+
+## 13 Aralık 2026 - CP7 kaynak kapsamı ve CP8 arayüz testi
+
+- Flora kataloğu dört pilot seçimi için kaynak kapsamı ayrı tutularak genişletildi: Ankara'da OGM doğal yayılış kaydındaki tüylü meşe; İzmir'de OGM Balçova alanındaki kızılçam ve dört maki adı; Konya'da Konya, Karaman ve Aksaray'ı kapsayan OGM bölge orman adları; Karabük'te il flora raporundan altı ad. Kayıtlar seçilen AOI'ye özgü değildir ve dikim tavsiyesi değildir. Diğer 77 ilde veri bekleniyor mesajı gösterilir.
+- İl değişiminde panelin kaynak bağlantısı, kapsam notu ve adları yenilenir; kayıtsız ilde bağlantı gizlenir, Türkiye görünümünde panel kapanır. `tests/flora_ui.test.cjs` bu geçişleri denetler.
+- Terminalden `launch_demo.ps1 -NoBrowser` 8769 için başarılı başlangıç logu yazdı ancak sonraki işlem ve tarayıcı bağlantısında port `ERR_CONNECTION_REFUSED` verdi. Yeni arayüzün canlı görsel doğrulaması bu oturumda tamamlanmadı; 8765-8768 portlarında başka süreçler korunuyor.
+
+## 13 Aralık 2026 - 8768 canlı kontrol ve sürüm uyumsuzluğu
+
+- Chrome 127.0.0.1:8768 üstünde yeni `flora.js` ve katalog sunuldu. Karabük seçimi altı ad, kapsam notu ve OGM bağlantısını canlı gösterdi.
+- Konarı içindeki 41.23153,32.77700–41.23314,32.77904 AOI'si gerçek CUDA modelinde 64.8 saniyede tamamlandı; 569×599 piksel, %36.27 ağaç, sekiz OSM kesimi ve iki plan görüldü. Ancak aynı isteğin `report.json` çıktısında `greening_priority` alanı yok. Böylece 8768'in frontend'i güncel dosyalardan sunarken bellekte eski backend kodunu çalıştırdığı kanıtlandı; öncelik kartının gizlenmesinin nedeni budur.
+- Frontend artık eski backend yanıtında sessizce kartı gizlemek yerine yeniden başlatma uyarısı gösterir. Güncel backend ile canlı puan doğrulaması için `run.bat` açılıp onun açtığı yeni porta gidilmesi gerekir. Mevcut 8768 süreci durdurulmadı.
+
+## 13 Aralık 2026 - CP11 doğrulaması ve yeni özellik sunumu
+
+- Durum: **Verified** (dört il için kaynak kapsamlı flora kartı, pilot/bölgesel öncelik akışı ve sunum örnekleri). 81 il kataloğu **Pending**; eksik illere uydurma kayıt eklenmedi.
+- 8768'deki eski backend, `/api/runtime` hash'ini her istekte dosyadan yeniden okuyarak kendisini yanlışlıkla güncel gösteriyordu. Hash sunucu açılışında sabitlendi ve `runtime_generation=startup-hash-v2` kontrolü başlatıcıya eklendi. `run.bat` artık eski 8768'i atlayıp güncel 8769'a geçiyor. Kullanıcının 8768 adresi ile bulgu tekrarlandı.
+- Chrome 8769 gerçek alan seçiminde Karabük merkez 41.20669,32.61008–41.21315,32.62146: 96×72 WorldCover piksel, %53,6 ağaç, %40,9 yapılaşmış, %100 kapsam, 2,2 sn; hedefe ulaşmış 0/100 kartı görüntülendi. Google uyduya geçince kart ve maske korundu. Karabük ve İzmir flora kartları ile İzmir OGM bağlantısı açılarak doğrulandı.
+- Aynı gün 8769 canlı API'sinde 41.20426,32.62379–41.20749,32.62852 merkez alanı: %11,11 ağaç, %88,89 BuiltUp, %100 kapsam, 70,8/100 “Çok yüksek”, 1,855 sn. Konarı kırsal pilotunda 168×149 CUDA SegFormer: %19,48 ağaç, %11,39 yapılaşma, bir OSM kesimi, 15,35 sn; kentsel eşik altında puan uygulanmadı. Pozitif ve korunmalı sonuçlar API'de, sıfır puan kartı Chrome arayüzünde doğrulandı.
+- `pytest -q`: 29 geçti, 1 Starlette deprecation uyarısı. Flora ve Google JS testleri: ikisi geçti. `node --check frontend/app.js`, `git diff --check` geçti. Bilimsel referans, gerçek örnekli kısa demo, lisans/kapsam ve sınırlamalar `docs/CP11_NEW_FEATURE_DEMO.md` içinde; README bağlantısı eklendi. Değişen dosyalar: API runtime, başlatıcı, iki test, README, bu kayıt ve CP11 demo belgesi.
+- Kalan işler: 77 il için kaynaklı flora veri toplama; bilimsel tür kimliği/yerel yayılış ve saha uygunluğu ayrı bir veri çalışmasıdır. Puanın 70/30 ağırlıkları ile %20/%75 eşikleri kalibre edilmedi; kesin dikim kararı verilmez. Mevcut harita/yol/su işlevleri korunmuştur. Sonraki checkpoint bu paket dışında, kullanıcı tarafından belirlenecek.
+
+
+## 13 Aralık 2026 - 81 il kaynaklı flora kartı
+
+- Önceki dört OGM kaydı korunarak 73 il için 217 tekil açık lisanslı GBIF occurrence kaydı eklendi. Kırıkkale, Bartın, Iğdır ve Düzce için resmî il bitki örtüsü kaynaklarından 21 ad kullanıldı. 81 ilde toplam 254 örnek satır vardır; Kilis'te tek GBIF kaydı bulunur.
+- İl kaydı, doğal/yerli tür dağılımı veya dikim tavsiyesi değildir. Her GBIF satırı bağlantı, lisans ve kayıt türüyle açılır. Seçim ölçütleri ve sınırlamalar `docs/FLORA_CATALOG.md` içinde.
+- Katalog oluşturma: `python scripts/build_flora_catalog.py`. 81 il kartı ve kaynak bağlantılarını denetleyen Node testi güncellendi.
