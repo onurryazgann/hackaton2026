@@ -5,15 +5,12 @@ const googleNote = $('googleMapNote');
 const googleButtons = {satellite: $('googleSatellite'), roadmap: $('googleRoad')};
 const openMapButton = $('openMap');
 const mapFrame = googleContainer.closest('.map-frame');
-const centerButton = document.createElement('button');
-centerButton.type = 'button';
-centerButton.textContent = 'Karabük merkez';
-centerButton.title = 'Karabük şehir merkezine yaklaş';
-googleButtons.satellite.before(centerButton);
+const centerButton = $('quickCenter');
 let googleMapInstance = null;
 let googleScriptPromise = null;
 let updatingFromGoogle = false;
 let googleArea = null;
+let googlePolygonPreview = null;
 let googleDragStart = null;
 let googleAnalysis = null;
 let googleRoadData = null;
@@ -117,6 +114,15 @@ function syncAreaToGoogle() {
   googleArea = null;
   const bounds = aoiLayer?.getBounds();
   if (!googleMapInstance || !bounds) return;
+  const geometry = currentGeometry();
+  if (geometry) {
+    googleArea = new google.maps.Polygon({
+      map:googleMapInstance, clickable:false, strokeColor:'#d37b2e',
+      strokeWeight:2, fillColor:'#d37b2e', fillOpacity:.12,
+      paths:geometry.coordinates[0].slice(0,-1).map(([lng,lat])=>({lat,lng}))
+    });
+    return;
+  }
   googleArea = new google.maps.Rectangle({
     map: googleMapInstance, clickable: false, strokeColor: '#d37b2e',
     strokeWeight: 2, fillColor: '#d37b2e', fillOpacity: 0.12,
@@ -124,6 +130,17 @@ function syncAreaToGoogle() {
       east: bounds.getEast(), west: bounds.getWest()}
   });
 }
+window.syncAreaToGoogle = syncAreaToGoogle;
+window.onPolygonPreview = points => {
+  googlePolygonPreview?.setMap(null);
+  googlePolygonPreview = null;
+  if(window.googleViewActive && googleMapInstance && points.length) {
+    googlePolygonPreview = new google.maps.Polyline({
+      map:googleMapInstance, clickable:false, strokeColor:'#d37b2e',
+      strokeWeight:2, icons:[], path:points.map(p=>({lat:p.lat,lng:p.lng}))
+    });
+  }
+};
 
 window.onAreaCleared = () => {
   googleDragStart = null;
@@ -141,8 +158,13 @@ window.onDrawingChanged = on => {
 };
 
 function installGoogleAreaDrawing(map) {
+  map.addListener('click', event => {
+    if(!drawing || drawingMode!=='polygon' || !event.latLng)return;
+    polygonVertices.push(L.latLng(event.latLng.lat(),event.latLng.lng()));
+    drawPolygonPreview();
+  });
   map.addListener('mousedown', event => {
-    if (!drawing || !event.latLng) return;
+    if (!drawing || drawingMode!=='rectangle' || !event.latLng) return;
     googleDragStart = event.latLng;
     if (googleArea) googleArea.setMap(null);
     googleArea = new google.maps.Rectangle({map, clickable: false,
@@ -152,11 +174,11 @@ function installGoogleAreaDrawing(map) {
         east: event.latLng.lng(), west: event.latLng.lng()}});
   });
   map.addListener('mousemove', event => {
-    if (!drawing || !googleDragStart || !event.latLng || !googleArea) return;
+    if (!drawing || drawingMode!=='rectangle' || !googleDragStart || !event.latLng || !googleArea) return;
     googleArea.setBounds(new google.maps.LatLngBounds(googleDragStart, event.latLng));
   });
   map.addListener('mouseup', event => {
-    if (!drawing || !googleDragStart || !event.latLng) return;
+    if (!drawing || drawingMode!=='rectangle' || !googleDragStart || !event.latLng) return;
     const start = googleDragStart;
     const bounds = new google.maps.LatLngBounds(start, event.latLng);
     if (Math.abs(bounds.getNorthEast().lat() - bounds.getSouthWest().lat()) < 1e-7 ||
@@ -242,7 +264,7 @@ function showOpenMap() {
   clearGoogleLayers();
   googleContainer.hidden = true;
   mapFrame.classList.remove('google-active');
-  openMapButton.hidden = true;
+  openMapButton.setAttribute('aria-pressed', 'true');
   for (const button of Object.values(googleButtons)) {
     button.classList.remove('active');
     button.setAttribute('aria-pressed', 'false');
@@ -252,6 +274,7 @@ function showOpenMap() {
     if (satelliteMap.getZoom() >= 14 && !satelliteMap.hasLayer(oamLayer)) oamLayer.addTo(satelliteMap);
   }
   satelliteMap.invalidateSize();
+  window.updateBasemapButtons?.();
   googleStatus('Açık harita etkin. Alan çizip 10 m bölgesel veri veya Konarı içinde ayrıntılı analiz başlatabilirsiniz.');
 }
 window.showOpenMap = showOpenMap;
@@ -274,7 +297,7 @@ async function showGoogleMap(type) {
     if (!googleMapInstance) {
       googleMapInstance = new google.maps.Map(googleContainer, {
         center, zoom, mapTypeId: type, mapTypeControl: false,
-        streetViewControl: false, fullscreenControl: false
+        streetViewControl: false, fullscreenControl: false, zoomControl: false, rotateControl: false, cameraControl: false
       });
       googleMapInstance.addListener('idle', syncLeafletFromGoogle);
       installGoogleAreaDrawing(googleMapInstance);
@@ -289,7 +312,7 @@ async function showGoogleMap(type) {
     if (satelliteMap.hasLayer(osmLayer)) satelliteMap.removeLayer(osmLayer);
     if (satelliteMap.hasLayer(oamLayer)) satelliteMap.removeLayer(oamLayer);
     mapFrame.classList.add('google-active');
-    openMapButton.hidden = false;
+    openMapButton.setAttribute('aria-pressed', 'false');
     for (const [name, button] of Object.entries(googleButtons)) {
       const selected = name === type;
       button.classList.toggle('active', selected);
@@ -298,6 +321,7 @@ async function showGoogleMap(type) {
     googleStatus(googleAnalysis
       ? (googleAnalysis.mode==='regional_10m'?'ESA WorldCover 2021, 10 m bölgesel sınıflama gösteriliyor.':'Konarı ortofotosu ve SegFormer maskesi gösteriliyor.')
       : 'Google uydu haritasında Alan seç ile dikdörtgen çizin veya Görünümü seç kullanın. Pilot dışında 10 m ESA WorldCover sınıflaması gösterilir.');
+    window.updateBasemapButtons?.();
   } catch (error) {
     googleStatus('Google haritası açılamadı: ' + error.message + ' Mevcut harita kullanılabilir.');
   }
@@ -323,5 +347,8 @@ viewButton.addEventListener('click', () => {
 });
 openMapButton.addEventListener('click', showOpenMap);
 $('offlineMode').addEventListener('click', () => {
-  if (offlinePilot) showOpenMap();
+  if (offlinePilot) {
+    showOpenMap();
+    if (!resultLayer && !aoiLayer) $('goPilot').click();
+  }
 });

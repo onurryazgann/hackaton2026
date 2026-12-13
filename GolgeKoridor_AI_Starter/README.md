@@ -1,4 +1,12 @@
 # GölgeKoridor — Karabük kırsal pilotu (CP5)
+
+## Güncel arayüz (CP12–CP15)
+
+Haritada **Alan seç** menüsünden dikdörtgen veya poligon çizin; poligonda en az üç köşe ekleyip **Poligonu tamamla** düğmesine basın. **Geri al** son köşeyi siler, Escape çizimi iptal eder. **Görünümü seç** mevcut harita kapsamını alır. **Katmanlar** menüsü altlıkları, analiz maskesini, yolları, planları ve maske saydamlığını yönetir.
+
+Sonuç ekranı pilotta izinli 2021 Konarı ortofotosuna uygulanan SegFormer tahminini, pilot dışında ESA WorldCover 2021'in 10 m yayımlanmış sınıflamasını açıkça ayırır. Google uydu görüntüsü analiz girdisi değildir. Öncelik kartı puanı, ağaç ve yapılaşma oranlarını, %30 başlangıç referansını, açığı ve karşılaştırma çubuklarını gösterir. Bölüm başlıklarındaki bilgi düğmeleri yöntem ve kaynakları fareyle, tıklamayla veya klavyeyle açar; Escape kapatır. Veri tarihi, çözünürlük, atıf ve temel sınırlamalar sonuçta görünür kalır.
+
+Windows'ta `run.bat` ile açılan **güncel portu** kullanın; eski sekmenin yenilenmesi çalışan eski Python sürecini güncellemez. Kontrol: `.\.venv\Scripts\python.exe -m pytest -q` ve `node --test tests/*.test.cjs`. [CP12](docs/CP12_REPORT.md), [CP13](docs/CP13_REPORT.md), [CP14](docs/CP14_REPORT.md) ve [CP15](docs/CP15_REPORT.md) raporları değişiklikleri ve sınırları açıklar.
 Türkiye'deki 81 ili keşfetmek ve Karabük Konarı Köyü'ndeki izinli UAV ortofotosu üzerinde gerçek SegFormer arazi sınıflandırmasını çalıştırmak için yerel harita demosu. Gerçek OSM yol geometrilerinden açıklanabilir koridor önceliği ve aynı müdahale adediyle iki koşullu yeşil altyapı senaryosu hesaplanır. Yağış, akış katsayısı ve müdahale adedi değiştirilebilir. Konarı dışındaki bölgelerde ayrı bir 10 m ESA WorldCover 2021 arazi örtüsü özeti sunulur; yol ve dikim noktası hesabı burada yapılmaz. Yerel etiketli referans bulunmadığından IoU veya yerel doğruluk ölçülmedi.
 
 Doğrulanmış özel pakette pinlenmiş model ağırlıkları `models/satlens/`, iki lisanslı Karabük GeoTIFF'i `data/imagery/`, OSM pilot snapshot'ı `data/roads/`, kaynaklı koşullu tür listesi `data/species.json`, gerçek ekran, sunum ve video bulunur. Public kaynak depoya büyük özel veri/model kopyaları otomatik gönderilmez. Windows RTX 4060 üzerinde gerçek görüntü/yol/plan analizi ve `pytest -q` testleri geçti.

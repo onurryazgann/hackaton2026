@@ -6,8 +6,9 @@ const trName = code => names[Number(code.slice(-2))-1] || code;
 const fold = s => s.toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('ı','i');
 let offlinePilot = false;
 let cityLayer, cityFeatures = new Map(), selectedLayer, pilot, previewLayer, resultLayer, roadLayer, aoiLayer, drawing = false, dragStart = null, requestNumber = 0, activeController = null;
+let drawingMode = 'rectangle', polygonVertices = [], polygonPreview = null;
 const provinceMap = L.map('provinceMap',{zoomControl:false,scrollWheelZoom:false,dragging:false,doubleClickZoom:false,boxZoom:false,attributionControl:false});
-const satelliteMap = L.map('satelliteMap',{zoomControl:true,preferCanvas:true}).setView([40,34],6);
+const satelliteMap = L.map('satelliteMap',{zoomControl:false,preferCanvas:true}).setView([40,34],6);
 const osmLayer = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:20,attribution:'© OpenStreetMap contributors'}).addTo(satelliteMap);
 const oamLayer = L.tileLayer('https://global.imagery.hotosm.org/{z}/{x}/{y}.png',{maxZoom:21,attribution:'Imagery © OpenAerialMap / OIN (CC BY 4.0)',opacity:1});
 // At overview zooms the OAM service shows a density grid, so show raster pixels only at z14+.
@@ -15,14 +16,68 @@ satelliteMap.on('zoomend',()=>{if(offlinePilot || window.googleViewActive)return
 
 function setMessage(text,state='idle'){
   $('message').textContent=text;$('message').classList.toggle('error',state==='error');
-  $('stateBadge').textContent=({idle:'BEKLEMEDE',loading:'ÇALIŞIYOR',success:'TAMAMLANDI',error:'HATA',empty:'VERİ YOK'})[state];
+  $('stateBadge').textContent=({idle:'',loading:'Analiz ediliyor',success:'Analiz tamamlandı',error:'Analiz hatası',empty:'Veri yok'})[state];
 }
 function boundsFrom(b){return [[b[1],b[0]],[b[3],b[2]]]}
 function currentBox(){if(!aoiLayer)return null;const b=aoiLayer.getBounds();return {west:b.getWest(),south:b.getSouth(),east:b.getEast(),north:b.getNorth()}}
+function currentGeometry(){
+  if(!(aoiLayer instanceof L.Polygon) || aoiLayer instanceof L.Rectangle)return null;
+  const ring=aoiLayer.getLatLngs()[0].map(p=>[p.lng,p.lat]);
+  return {type:'Polygon',coordinates:[[...ring,ring[0]]]};
+}
+function polygonAreaSquareMeters(points){
+  const radians=Math.PI/180, radius=6371008.8;
+  let sum=0;
+  for(let i=0;i<points.length;i++){
+    const a=points[i],b=points[(i+1)%points.length];
+    sum+=(b.lng-a.lng)*radians*(2+Math.sin(a.lat*radians)+Math.sin(b.lat*radians));
+  }
+  return Math.abs(sum)*radius*radius/2;
+}
+function areaSquareMeters(b){
+  const radius=6371008.8, toRad=Math.PI/180;
+  const longitudeSpan=(b.east-b.west)*toRad;
+  return radius*radius*longitudeSpan*(Math.sin(b.north*toRad)-Math.sin(b.south*toRad));
+}
+function formatArea(b){
+  const squareMeters=currentGeometry()?polygonAreaSquareMeters(aoiLayer.getLatLngs()[0]):areaSquareMeters(b);
+  if(squareMeters<10000)return `${Math.round(squareMeters).toLocaleString('tr-TR')} m²`;
+  if(squareMeters<1000000)return `${(squareMeters/10000).toLocaleString('tr-TR',{maximumFractionDigits:2})} ha`;
+  return `${(squareMeters/1000000).toLocaleString('tr-TR',{maximumFractionDigits:2})} km²`;
+}
 function withinPilot(b){const p=pilot?.bounds;return !!p && b.west>=p[0] && b.south>=p[1] && b.east<=p[2] && b.north<=p[3]}
+function segmentCrosses(a,b,c,d){
+  const orient=(p,q,r)=>(q.lng-p.lng)*(r.lat-p.lat)-(q.lat-p.lat)*(r.lng-p.lng);
+  return orient(a,b,c)*orient(a,b,d)<0 && orient(c,d,a)*orient(c,d,b)<0;
+}
+function validPolygon(points){
+  if(points.length<3 || polygonAreaSquareMeters(points)<1)return false;
+  for(let i=0;i<points.length;i++)for(let j=i+1;j<points.length;j++){
+    if(Math.abs(i-j)<=1 || (i===0 && j===points.length-1))continue;
+    if(segmentCrosses(points[i],points[(i+1)%points.length],points[j],points[(j+1)%points.length]))return false;
+  }
+  return true;
+}
+function drawPolygonPreview(){
+  if(polygonPreview)satelliteMap.removeLayer(polygonPreview);
+  polygonPreview=polygonVertices.length?L.polyline(polygonVertices,{color:'#d37b2e',weight:2,dashArray:'6 4',interactive:false}).addTo(satelliteMap):null;
+  $('undoVertex').disabled=!polygonVertices.length;
+  $('finishPolygon').disabled=!validPolygon(polygonVertices);
+  $('polygonHint').textContent=polygonVertices.length<3?'En az üç köşe ekleyin.':validPolygon(polygonVertices)?`${polygonVertices.length} köşe seçildi.`:'Geçersiz poligon; köşeleri düzenleyin.';
+  window.onPolygonPreview?.(polygonVertices);
+}
+function finishPolygon(){
+  if(!validPolygon(polygonVertices))return;
+  const vertices=polygonVertices.slice();
+  setDrawing(false);
+  if(aoiLayer)satelliteMap.removeLayer(aoiLayer);
+  aoiLayer=L.polygon(vertices,{color:'#d37b2e',weight:2,fillOpacity:.08}).addTo(satelliteMap);
+  window.syncAreaToGoogle?.();
+  updateArea();
+}
 function abortOld(){requestNumber++;if(activeController){activeController.abort();activeController=null}}
-function resetResult(){abortOld();resetPlans();window.onGoogleAnalysisReset?.();if(roadLayer){satelliteMap.removeLayer(roadLayer);roadLayer=null;}if(roadList){roadList.replaceChildren();roadStatus.textContent='Yol verisi bekleniyor.';}if(resultLayer){satelliteMap.removeLayer(resultLayer);resultLayer=null}$('resultBody').hidden=true;$('analyzeBtn').disabled=true}
-function clearArea(){setDrawing(false);resetResult();if(aoiLayer){satelliteMap.removeLayer(aoiLayer);aoiLayer=null}window.onAreaCleared?.();$('aoiLabel').textContent='Henüz alan seçilmedi';$('aoiDetail').textContent='Haritada dikdörtgen bir alan seçin.';setMessage('Analiz için haritada bir alan seçin.','idle')}
+function resetResult(){abortOld();setIconLabel($('analyzeBtn'),'scan-search','Analiz et');$('resultTechnical').textContent='';if($('analysisModeLine'))$('analysisModeLine').hidden=true;resetPlans();window.onGoogleAnalysisReset?.();if(roadLayer){satelliteMap.removeLayer(roadLayer);roadLayer=null;}if(roadList){roadList.replaceChildren();roadStatus.textContent='Yol verisi bekleniyor.';}if(resultLayer){satelliteMap.removeLayer(resultLayer);resultLayer=null}$('resultBody').hidden=true;$('analyzeBtn').disabled=true;window.refreshLayerAvailability?.()}
+function clearArea(){setDrawing(false);resetResult();if(aoiLayer){satelliteMap.removeLayer(aoiLayer);aoiLayer=null}window.onAreaCleared?.();$('aoiLabel').textContent='Henüz alan seçilmedi';$('aoiDetail').textContent='Haritada bir alan seçin.';setMessage('Analiz için haritada bir alan seçin.','idle')}
 function updateArea(){
   resetResult();
   const b=currentBox();
@@ -31,16 +86,32 @@ function updateArea(){
   const available=detailed || !offlinePilot;
   const coords=`${b.south.toFixed(5)}, ${b.west.toFixed(5)} - ${b.north.toFixed(5)}, ${b.east.toFixed(5)}`;
   $('aoiLabel').textContent=available?(detailed?'Yüksek çözünürlüklü analiz hazır':'Bölgesel analiz hazır'):'Çevrimiçi veri gerekli';
-  $('aoiDetail').textContent=coords+(detailed?' | Konarı · 0,3 m SegFormer':' | ESA WorldCover 2021 · 10 m');
+  $('aoiDetail').textContent=formatArea(b)+' | '+coords+(detailed?' | Konarı · 0,3 m SegFormer':' | ESA WorldCover 2021 · 10 m');
   $('analyzeBtn').disabled=!available;
   setMessage(!available?'Pilot dışı bölgesel veri için çevrimiçi haritaya geçin.':detailed?'Seçilen izinli ortofoto SegFormer ile analiz edilecek.':'Bu alan 2021 ESA WorldCover ile 10 m ölçekte incelenebilir. Yol/dikim noktası analizi yapılmaz.',available?'idle':'empty');
 }
-function setDrawing(on){drawing=on;dragStart=null;$('drawArea').classList.toggle('active',on);$('drawArea').textContent=on?'Seçimi iptal et':'Alan seç';satelliteMap.getContainer().style.cursor=on?'crosshair':'';if(on)satelliteMap.dragging.disable();else satelliteMap.dragging.enable();window.onDrawingChanged?.(on)}
-satelliteMap.on('mousedown',e=>{if(!drawing)return;dragStart=e.latlng;if(aoiLayer)satelliteMap.removeLayer(aoiLayer);aoiLayer=L.rectangle([dragStart,dragStart],{color:'#d37b2e',weight:2,fillOpacity:.08}).addTo(satelliteMap)});
-satelliteMap.on('mousemove',e=>{if(drawing&&dragStart&&aoiLayer)aoiLayer.setBounds([dragStart,e.latlng])});
-satelliteMap.on('mouseup',e=>{if(!drawing||!dragStart)return;aoiLayer.setBounds([dragStart,e.latlng]);setDrawing(false);if(aoiLayer.getBounds().getNorth()===aoiLayer.getBounds().getSouth()){clearArea();return}updateArea()});
+function setDrawing(on, mode='rectangle'){
+  drawing=on;drawingMode=mode;dragStart=null;polygonVertices=[];
+  if(polygonPreview){satelliteMap.removeLayer(polygonPreview);polygonPreview=null}
+  $('polygonActions').hidden=!(on && mode==='polygon');
+  $('drawArea').classList.toggle('active',on&&mode==='rectangle');
+  $('drawPolygon').classList.toggle('active',on&&mode==='polygon');
+  $('selectionMenuButton').classList.toggle('active',on);
+  setIconLabel($('drawArea'),on&&mode==='rectangle'?'eraser':'square-dashed',on&&mode==='rectangle'?'Seçimi iptal et':'Dikdörtgen seçimi');
+  satelliteMap.getContainer().style.cursor=on?'crosshair':'';
+  if(on)satelliteMap.dragging.disable();else satelliteMap.dragging.enable();
+  window.onDrawingChanged?.(on,mode);drawPolygonPreview();
+}
+satelliteMap.on('mousedown',e=>{if(!drawing||drawingMode!=='rectangle')return;dragStart=e.latlng;if(aoiLayer)satelliteMap.removeLayer(aoiLayer);aoiLayer=L.rectangle([dragStart,dragStart],{color:'#d37b2e',weight:2,fillOpacity:.08}).addTo(satelliteMap)});
+satelliteMap.on('mousemove',e=>{if(drawing&&drawingMode==='rectangle'&&dragStart&&aoiLayer)aoiLayer.setBounds([dragStart,e.latlng])});
+satelliteMap.on('mouseup',e=>{if(!drawing||drawingMode!=='rectangle'||!dragStart)return;aoiLayer.setBounds([dragStart,e.latlng]);setDrawing(false);if(aoiLayer.getBounds().getNorth()===aoiLayer.getBounds().getSouth()){clearArea();return}updateArea()});
+satelliteMap.on('click',e=>{if(drawing&&drawingMode==='polygon'){polygonVertices.push(e.latlng);drawPolygonPreview()}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')setDrawing(false)});
 $('drawArea').addEventListener('click',()=>setDrawing(!drawing));
+$('drawPolygon').addEventListener('click',()=>setDrawing(!(drawing&&drawingMode==='polygon'),'polygon'));
+$('undoVertex').addEventListener('click',()=>{polygonVertices.pop();drawPolygonPreview()});
+$('finishPolygon').addEventListener('click',finishPolygon);
+$('cancelPolygon').addEventListener('click',()=>setDrawing(false));
 $('clearArea').addEventListener('click',clearArea);
 $('useView').addEventListener('click',()=>{if(window.googleViewActive)return;clearArea();aoiLayer=L.rectangle(satelliteMap.getBounds(),{color:'#d37b2e',weight:2,fillOpacity:.08}).addTo(satelliteMap);updateArea()});
 
@@ -95,7 +166,7 @@ function renderGreening(data) {
   }
   $('greeningSummary').textContent=p.score===null?'Öncelik puanı uygulanmadı':`Öncelik: ${p.level} · ${p.score.toFixed(1)}/100`;
   $('greeningBar').style.width=`${p.score??0}%`;
-  $('greeningDetails').textContent=`Ağaç: %${p.tree_percent.toFixed(1)} · Yapılaşma göstergesi: %${p.built_percent.toFixed(1)} · Referans: %${p.target_percent.toFixed(0)} · Fark: ${p.gap_percentage_points.toFixed(1)} yüzde puan · Göreli açık: %${p.relative_deficit_percent.toFixed(1)}. ${p.reason}`;
+  $('greeningDetails').textContent='Bu puan kesin gölge, sıcaklık veya dikim uygunluğu ölçümü değildir.';
 }
 async function startAnalysis(){
   const b=currentBox();
@@ -104,11 +175,14 @@ async function startAnalysis(){
   resetResult();
   const mine=requestNumber;
   activeController=new AbortController();
+  $('analyzeBtn').disabled=true;
+  setIconLabel($('analyzeBtn'),'loader-circle','Analiz ediliyor…',true);
   setMessage(detailed?'İzinli ortofoto kırpılıyor ve SegFormer çalışıyor…':'ESA WorldCover 2021 sınıflaması getiriliyor…','loading');
   try{
     const response=await fetch(detailed?'/api/analyses':'/api/regional-analyses',{
       method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify(detailed?{bbox:b,source_id:pilot.source_id}:b),
+      body:JSON.stringify(detailed?{bbox:b,source_id:pilot.source_id,geometry:currentGeometry()}:
+        currentGeometry()?{bbox:b,geometry:currentGeometry()}:b),
       signal:activeController.signal
     });
     const data=await response.json();
@@ -118,19 +192,22 @@ async function startAnalysis(){
       : data.detail||`HTTP ${response.status}`);
     resultLayer=L.imageOverlay(data.overlay_url,boundsFrom(data.bounds),{
       opacity:Number($('opacity').value)/100,interactive:false
-    }).addTo(satelliteMap);
+    });
+    if($('showOverlay').checked)resultLayer.addTo(satelliteMap);
+    window.refreshLayerAvailability?.();
     satelliteMap.fitBounds(boundsFrom(data.bounds),{padding:[25,25],maxZoom:20});
     renderLandCover(data);
     renderGreening(data);
+    window.renderGreeningCard?.(data);
     $('treeMetric').textContent=data.classes.Tree.percent_of_valid.toFixed(1)+'%';
     $('roadMetric').textContent=(detailed?data.classes.Road:data.classes.BuiltUp).percent_of_valid.toFixed(1)+'%';
     $('coverageMetric').textContent=data.coverage_percent.toFixed(1)+'%';
     $('timeMetric').textContent=data.seconds_total.toFixed(1)+' sn';
     $('resultSource').textContent=detailed
-      ?`Analiz edilen görüntü: OpenAerialMap / OIN · ${data.source_date.slice(0,10)} · ${data.source_license} · ${data.width}×${data.height} piksel · ${data.device.toUpperCase()} · ${data.model_revision.slice(0,8)}. Google uydu yalnızca harita altlığıdır.`
+      ?`Analiz edilen görüntü: OpenAerialMap / OIN · ${data.source_date.slice(0,10)} · ${data.source_license} · ${data.width}×${data.height} piksel. Google uydu yalnızca harita altlığıdır.`
       :`Bölgesel veri: © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium · CC BY 4.0 · 10 m · ${data.width}×${data.height} piksel. Bu istekte yerel SegFormer çalışmadı. Google uydu yalnızca harita altlığıdır.`;
+    $('resultTechnical').textContent=detailed?`İşlemci: ${data.device.toUpperCase()} · Model revizyonu: ${data.model_revision.slice(0,8)}`:'Bölgesel veri modu; yerel model çalıştırılmadı.';
     $('resultBody').hidden=false;
-    $('showOverlay').checked=true;
     window.onGoogleAnalysisReady?.(data);
     setMessage(detailed?'Gerçek ortofoto analizi tamamlandı. Renkli katmanı inceleyin.':'Bölgesel 10 m sınıflama gösteriliyor. Bu sonuç kaldırım, gölge veya dikim yeri ölçmez.','success');
     if(detailed){await loadRoads(data,mine);await loadPlans(data,mine)}
@@ -138,7 +215,7 @@ async function startAnalysis(){
     if(error.name==='AbortError'||mine!==requestNumber)return;
     setMessage('Analiz yapılamadı: '+error.message,'error');
   }finally{
-    if(mine===requestNumber){activeController=null;$('analyzeBtn').disabled=false}
+    if(mine===requestNumber){activeController=null;$('analyzeBtn').disabled=false;setIconLabel($('analyzeBtn'),'scan-search','Analiz et')}
   }
 }
 $('analyzeBtn').addEventListener('click',startAnalysis);

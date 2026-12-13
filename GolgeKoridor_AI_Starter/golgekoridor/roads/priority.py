@@ -35,7 +35,8 @@ def _lines(geometry):
 
 
 def analyze_roads(mask, affine, bounds_lonlat, osm_path: Path,
-                  buffer_m=BUFFER_M, segment_m=SEGMENT_M, min_coverage=MIN_COVERAGE):
+                  buffer_m=BUFFER_M, segment_m=SEGMENT_M, min_coverage=MIN_COVERAGE,
+                  aoi_geometry=None):
     if mask.ndim != 2 or mask.dtype != np.uint8:
         raise ValueError('An 8-bit class mask is required')
     if not (0 < buffer_m <= 50 and 10 <= segment_m <= 250 and 0 <= min_coverage <= 1):
@@ -44,7 +45,7 @@ def analyze_roads(mask, affine, bounds_lonlat, osm_path: Path,
     to_web = _transformer(METRIC_CRS, 'EPSG:3857')
     to_lonlat = _transformer(METRIC_CRS, 'EPSG:4326')
     west, south, east, north = bounds_lonlat
-    aoi = _project(box(west, south, east, north), to_metric)
+    aoi = _project(aoi_geometry if aoi_geometry is not None else box(west, south, east, north), to_metric)
     raw = []
     for way in read_osm(osm_path):
         clipped = _project(way.line, to_metric).intersection(aoi)

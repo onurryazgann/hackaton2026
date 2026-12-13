@@ -15,7 +15,7 @@ test('Google satellite keeps the selected AOI and displays only licensed analysi
     });
     return elements.get(id);
   }
-  const overlays = [], lines = [], circles = [], maps = [];
+  const overlays = [], lines = [], circles = [], polygons = [], maps = [];
   class Bounds {
     constructor(a,b) {this.south=Math.min(a.lat(),b.lat());this.north=Math.max(a.lat(),b.lat());
       this.west=Math.min(a.lng(),b.lng());this.east=Math.max(a.lng(),b.lng())}
@@ -49,7 +49,8 @@ test('Google satellite keeps the selected AOI and displays only licensed analysi
   class Polyline extends Shape {constructor(options){super(options);lines.push(this)}}
   class Circle extends Shape {constructor(options){super(options);circles.push(this)}}
   class Rectangle extends Shape {setBounds(bounds){this.bounds=bounds}}
-  const google = {maps:{Map:FakeMap,GroundOverlay,Polyline,Circle,Rectangle,LatLngBounds:Bounds}};
+  class Polygon extends Shape {constructor(options){super(options);polygons.push(this)}}
+  const google = {maps:{Map:FakeMap,GroundOverlay,Polyline,Circle,Rectangle,Polygon,LatLngBounds:Bounds}};
   const satelliteMap = {on(){},getCenter(){return {lat:41.232,lng:32.779}},getZoom(){return 18},
     hasLayer(){return false},removeLayer(){},setView(){},invalidateSize(){}};
   let selected=null;
@@ -59,8 +60,10 @@ test('Google satellite keeps the selected AOI and displays only licensed analysi
     $:element,document:{createElement:()=>element('newButton'),createTextNode:text=>text,
       head:{append(){}}},fetch:async()=>({ok:true,json:async()=>({enabled:true,api_key:'demo-test'})}),
     setTimeout,clearTimeout,console,
-    drawing:false,setDrawing:on=>{context.drawing=on},
-    L:{rectangle:bounds=>({bounds,getBounds(){return this.bounds},addTo(){return this}})},
+    drawing:false,drawingMode:'rectangle',polygonVertices:[],
+    drawPolygonPreview:()=>{},currentGeometry:()=>null,
+    setDrawing:on=>{context.drawing=on},
+    L:{latLng:(lat,lng)=>({lat,lng}),rectangle:bounds=>({bounds,getBounds(){return this.bounds},addTo(){return this}})},
     updateArea:()=>{selected=context.aoiLayer.bounds},
     showRoadDetail:()=>{},cityFeatures:new Map(),chooseCity:()=>{},aoiLayer:null
   };
@@ -101,4 +104,15 @@ test('Google satellite keeps the selected AOI and displays only licensed analysi
   assert.equal(overlays.at(-2).map,null);
   assert.equal(lines.at(-1).map,null);
   assert.equal(circles.at(-1).map,null);
+
+  // Google clicks feed the same shared vertex list; a completed AOI renders as a polygon.
+  context.drawing=true;context.drawingMode='polygon';
+  maps[0].listeners.click({latLng:ll(41.231,32.777)});
+  maps[0].listeners.click({latLng:ll(41.232,32.778)});
+  maps[0].listeners.click({latLng:ll(41.231,32.779)});
+  assert.equal(context.polygonVertices.length,3);
+  context.currentGeometry=()=>({type:'Polygon',coordinates:[[[32.777,41.231],[32.778,41.232],[32.779,41.231],[32.777,41.231]]]});
+  context.window.syncAreaToGoogle();
+  assert.equal(polygons.at(-1).options.paths.length,3);
+  assert.equal(polygons.at(-1).map,maps[0]);
 });

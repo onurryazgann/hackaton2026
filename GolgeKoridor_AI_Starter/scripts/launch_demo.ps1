@@ -13,6 +13,13 @@ if ($LASTEXITCODE -ne 0) {
 }
 
 $expectedKey = [string][Environment]::GetEnvironmentVariable('GOOGLE_MAPS_API_KEY')
+if (-not $expectedKey) {
+    $localKeyFile = Join-Path $root '.env.local'
+    if (Test-Path -LiteralPath $localKeyFile) {
+        $expectedKey = (Get-Content -LiteralPath $localKeyFile -Raw).Trim()
+        $env:GOOGLE_MAPS_API_KEY = $expectedKey
+    }
+}
 # A previous local demo may have been started with a session-only Maps key.
 # Recover its browser key in memory when launching a new backend on another port.
 # Never write it to a file or print it to the console.

@@ -20,6 +20,7 @@ from rasterio.transform import array_bounds
 from rasterio.warp import transform_bounds
 
 from golgekoridor.analysis.application.analyze import segment_image
+from golgekoridor.analysis.application.aoi import matching_bbox, parse_polygon, selection_mask
 from golgekoridor.analysis.application.geo_crop import crop_bbox
 from golgekoridor.analysis.application.worldcover import (
     COLORS as WORLDCOVER_COLORS, NAMES as WORLDCOVER_NAMES,
@@ -55,6 +56,12 @@ class BBox(BaseModel):
 class AnalysisRequest(BaseModel):
     bbox: BBox
     source_id: str = PILOT_ID
+    geometry: dict | None = None
+
+
+class RegionalRequest(BaseModel):
+    bbox: BBox
+    geometry: dict | None = None
 
 
 class PlanningRequest(BaseModel):
@@ -148,13 +155,20 @@ def analyze(request: AnalysisRequest):
     b=request.bbox
     if b.west>=b.east or b.south>=b.north:
         raise HTTPException(422,'Invalid bbox order')
+    try:
+        polygon=parse_polygon(request.geometry)
+        matching_bbox(polygon,(b.west,b.south,b.east,b.north))
+    except ValueError as exc:
+        raise HTTPException(422,str(exc)) from exc
     started=time.perf_counter()
     with rasterio.open(source_file(request.source_id)) as src:
         try:
             rgb,valid,transform=crop_bbox(src,(b.west,b.south,b.east,b.north))
+            inside=selection_mask(polygon,transform,valid.shape)
         except ValueError as exc:
             raise HTTPException(422,str(exc)) from exc
-        if valid.mean()<.25:
+        valid &= inside
+        if valid.sum()/inside.sum()<.25:
             raise HTTPException(422,'Less than 25% of selected area has valid imagery')
         with MODEL_LOCK:
             try:
@@ -181,7 +195,7 @@ def analyze(request: AnalysisRequest):
         roads_file = ROOT/'data'/'roads'/'konari_osm.xml'
         if request.source_id == PILOT_ID and roads_file.is_file():
             try:
-                road_data = analyze_roads(mask, transform, bounds, roads_file)
+                road_data = analyze_roads(mask, transform, bounds, roads_file, aoi_geometry=polygon)
                 road_source = json.loads((roads_file.parent/'konari_metadata.json').read_text(encoding='utf-8'))
                 road_data['metadata']['retrieved_at_utc'] = road_source['retrieved_at_utc']
                 road_data['metadata']['source_url'] = road_source['url']
@@ -196,8 +210,8 @@ def analyze(request: AnalysisRequest):
             'source_license':SOURCES[request.source_id]['properties']['license'],
             'model_id':MODEL_ID,'model_revision':REVISION,'device':str(model().device),
             'crs':'EPSG:3857','bounds':bounds,'width':rgb.shape[1],'height':rgb.shape[0],
-            'valid_pixels':total,'nodata_pixels':int((~valid).sum()),
-            'coverage_percent':round(100*total/valid.size,2),
+            'valid_pixels':total,'nodata_pixels':int(inside.sum()-total),
+            'coverage_percent':round(100*total/inside.sum(),2),
             'ground_gsd_m_approx':.30,
             'classes':{LABELS[i]:{'pixels':int(c),'percent_of_valid':round(100*int(c)/total,2)} for i,c in enumerate(counts)},
             'rgb_url':f'/api/analyses/{output_id}/rgb.png',
@@ -215,33 +229,45 @@ def analyze(request: AnalysisRequest):
     result['greening_priority'] = greening_priority(
         result['classes']['Tree']['percent_of_valid'], built_percent,
         result['coverage_percent'])
+    if polygon is not None:
+        result['geometry'] = request.geometry
     (directory/'report.json').write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding='utf-8')
     return result
 
 
 @app.post('/api/regional-analyses')
-def regional_analyze(bbox: BBox):
+def regional_analyze(request: BBox | RegionalRequest):
     """Coarse, published 2021 classification for locations outside the pilot.
 
     This endpoint never claims to run SegFormer or to measure street-level shade.
     """
     started = time.perf_counter()
+    bbox = request.bbox if isinstance(request, RegionalRequest) else request
+    try:
+        polygon = parse_polygon(request.geometry) if isinstance(request, RegionalRequest) else None
+        matching_bbox(polygon,(bbox.west,bbox.south,bbox.east,bbox.north))
+    except ValueError as exc:
+        raise HTTPException(422,str(exc)) from exc
     try:
         classes, transform = fetch_worldcover((bbox.west, bbox.south, bbox.east, bbox.north))
-    except RegionalDataError as exc:
+        inside = selection_mask(polygon, transform, classes.shape)
+    except (RegionalDataError, ValueError) as exc:
         raise HTTPException(422, str(exc)) from exc
-    valid = np.isin(classes, list(WORLDCOVER_COLORS))
+    valid = inside & np.isin(classes, list(WORLDCOVER_COLORS))
     total = int(valid.sum())
+    if not total:
+        raise HTTPException(422,'No valid classification pixels inside AOI')
     output_id = uuid.uuid4().hex
     directory = OUTPUT / output_id
     directory.mkdir(parents=True, exist_ok=False)
     rgba = colorize(classes)
+    rgba[~valid,3] = 0
     Image.fromarray(rgba).save(directory / 'mask.png')
     Image.fromarray(rgba).save(directory / 'overlay.png')
     bounds = transform_bounds('EPSG:3857', 'EPSG:4326',
                               *array_bounds(*classes.shape, transform))
-    amounts = {str(code): {'name': name, 'pixels': int(np.count_nonzero(classes == code)),
-                           'percent_of_valid': round(100 * np.count_nonzero(classes == code) / total, 2)}
+    amounts = {str(code): {'name': name, 'pixels': int(np.count_nonzero(valid & (classes == code))),
+                           'percent_of_valid': round(100 * np.count_nonzero(valid & (classes == code)) / total, 2)}
                for code, name in WORLDCOVER_NAMES.items()}
     result = {
         'id': output_id, 'status': 'success', 'mode': 'regional_10m',
@@ -250,8 +276,8 @@ def regional_analyze(bbox: BBox):
         'model_revision': 'v200', 'device': 'remote-data',
         'crs': 'EPSG:3857', 'bounds': bounds, 'width': classes.shape[1],
         'height': classes.shape[0], 'valid_pixels': total,
-        'nodata_pixels': int(valid.size - total),
-        'coverage_percent': round(100 * total / valid.size, 2),
+        'nodata_pixels': int(inside.sum() - total),
+        'coverage_percent': round(100 * total / inside.sum(), 2),
         'ground_gsd_m_approx': 10,
         'land_cover': amounts,
         'classes': {
@@ -270,6 +296,8 @@ def regional_analyze(bbox: BBox):
         result['classes']['Tree']['percent_of_valid'],
         result['classes']['BuiltUp']['percent_of_valid'],
         result['coverage_percent'])
+    if polygon is not None:
+        result['geometry'] = request.geometry
     (directory / 'report.json').write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding='utf-8')
     return result
 
@@ -298,8 +326,11 @@ def plan_analysis(analysis_id: str, request: PlanningRequest):
     with rasterio.open(directory/'mask_ids.tif') as src:
         mask=src.read(1)
         bounds=transform_bounds(src.crs,'EPSG:4326',*src.bounds)
+        report=json.loads((directory/'report.json').read_text(encoding='utf-8'))
+        polygon=parse_polygon(report.get('geometry'))
         response=create_plans(mask,src.transform,bounds,roads,species,
-                              request.rainfall_mm,request.runoff_coefficient,request.intervention_count)
+                              request.rainfall_mm,request.runoff_coefficient,request.intervention_count,
+                              aoi_geometry=polygon)
     response['analysis_id']=analysis_id
     (directory/'plans.json').write_text(json.dumps(response,ensure_ascii=False,indent=2),encoding='utf-8')
     return response

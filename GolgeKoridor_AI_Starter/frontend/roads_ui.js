@@ -27,6 +27,7 @@ async function loadRoads(data,mine){
         layer.bindTooltip(`OSM ${p.osm_way_id}: ${p.priority_score===null?'veri yok':p.priority_score+'/100'}`);
         layer.on('click',()=>showRoadDetail(feature));
       }});
+    window.refreshLayerAvailability?.();
     if($('showRoads').checked)roadLayer.addTo(satelliteMap);
     const ordered=[...features].sort((a,b)=>(b.properties.priority_score??-1)-(a.properties.priority_score??-1));
     for(const feature of ordered.slice(0,8)){

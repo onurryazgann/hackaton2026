@@ -29,11 +29,13 @@ def _raster_area(geometry, mask, affine, metric_to_web):
                          transform=affine, invert=True)
 
 
-def build_candidates(mask, affine, roads, bounds, max_candidates=60):
+def build_candidates(mask, affine, roads, bounds, max_candidates=60, aoi_geometry=None):
     """Find illustrative open-looking points near assessable OSM road segments."""
     to_metric = Transformer.from_crs('EPSG:4326', 'EPSG:32636', always_xy=True).transform
     to_web = Transformer.from_crs('EPSG:32636', 'EPSG:3857', always_xy=True).transform
     to_lonlat = Transformer.from_crs('EPSG:32636', 'EPSG:4326', always_xy=True).transform
+    aoi_metric = (shapely_transform(aoi_geometry, to_metric, interleaved=False)
+                  if aoi_geometry is not None else None)
     center_lat = (bounds[1] + bounds[3]) / 2
     # Web Mercator pixel areas shrink by cos(latitude)^2 on the ground.
     pixel_m2 = abs(affine.a * affine.e) * np.cos(np.deg2rad(center_lat)) ** 2
@@ -58,16 +60,22 @@ def build_candidates(mask, affine, roads, bounds, max_candidates=60):
                     point = Point(middle.x + side * -dy / distance * offset,
                                   middle.y + side * dx / distance * offset)
                     wx, wy = to_web(point.x, point.y)
+                    if aoi_metric is not None and not aoi_metric.covers(point):
+                        continue
                     r, c = rowcol(affine, wx, wy)
                     if not (0 <= r < mask.shape[0] and 0 <= c < mask.shape[1]):
                         continue
                     if int(mask[r, c]) not in OPEN_CLASSES:
                         continue
                     crown = point.buffer(CROWN_RADIUS_M, quad_segs=12)
+                    if aoi_metric is not None:
+                        crown = crown.intersection(aoi_metric)
                     covered = _raster_area(crown, mask, affine, to_web)
                     if covered.sum() == 0 or np.isin(mask[covered], list(OPEN_CLASSES)).mean() < .55:
                         continue
                     catchment = point.buffer(CATCHMENT_RADIUS_M, quad_segs=16)
+                    if aoi_metric is not None:
+                        catchment = catchment.intersection(aoi_metric)
                     pixels = _raster_area(catchment, mask, affine, to_web) & np.isin(mask, list(PAVED_CLASSES))
                     # Road axis proximity only; there is no measured footpath, permission, slope, or drainage.
                     corridor = crown.intersection(line.buffer(10))
@@ -132,10 +140,10 @@ def _choose(candidates, count, rainfall_mm, coefficient, balanced, species):
 
 
 def create_plans(mask, affine, bounds, roads, species, rainfall_mm=20., runoff_coefficient=.8,
-                 intervention_count=3):
+                 intervention_count=3, aoi_geometry=None):
     if not (0 <= rainfall_mm <= 200 and 0 <= runoff_coefficient <= 1 and 1 <= intervention_count <= 10):
         raise ValueError('Scenario inputs outside allowed range')
-    candidates = build_candidates(mask, affine, roads, bounds)
+    candidates = build_candidates(mask, affine, roads, bounds, aoi_geometry=aoi_geometry)
     plans = {'maximum_shade':_choose(candidates, intervention_count, rainfall_mm, runoff_coefficient, False, species),
              'balanced_sustainability':_choose(candidates, intervention_count, rainfall_mm, runoff_coefficient, True, species)}
     return {'status':'success' if candidates else 'no_candidates', 'candidate_count':len(candidates),

@@ -1,4 +1,5 @@
 .venv/
+.env.local
 .cp5_tools/
 .geo_packages/
 models/
