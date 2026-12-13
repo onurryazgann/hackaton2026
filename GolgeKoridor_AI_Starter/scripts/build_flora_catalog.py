@@ -4,6 +4,7 @@ GBIF rows are a dated snapshot of occurrence records, not native-range data.
 """
 
 import json
+from html import unescape
 from pathlib import Path
 
 
@@ -74,7 +75,7 @@ def main():
                 "dataset": row.get("dataset") or "GBIF occurrence",
             })
         data["provinces"][code] = {
-            "scope": (f"{province['province']} il adıyla GBIF'de yayımlanan, konumlu ve açık lisanslı "
+            "scope": (f"{unescape(province['province'])} il adıyla GBIF'de yayımlanan, konumlu ve açık lisanslı "
                       "üç örnek kayıt. Tam flora envanteri, doğal/yerli tür veya dikim önerisi değildir. "
                       "Kayıtların coğrafi ve taksonomik doğruluğu bağımsız olarak doğrulanmadı."),
             "source": "https://www.gbif.org/occurrence/search",

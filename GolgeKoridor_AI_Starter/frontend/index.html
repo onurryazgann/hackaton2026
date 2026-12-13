@@ -21,7 +21,7 @@
       <div id="provinceMap" role="application" aria-label="Türkiye il seçimi haritası"></div>
       <button id="resetCity" class="text-button" type="button" data-icon="arrow-left">Türkiye görünümüne dön</button>
       <div class="pilot-card"><strong>Konarı Köyü · Karabük</strong><p>17 Mayıs 2021 tarihli izinli UAV ortofotosu. Şehir merkezi veya KBÜ alanı değildir.</p><button id="goPilot" class="secondary" type="button" data-icon="map-pin">Pilot görüntüsüne git</button></div>
-      <section id="floraPanel" class="flora-panel" aria-live="polite" hidden><h2 id="floraTitle">Yerel flora kayıtları</h2><p id="floraNote"></p><div id="floraList"></div><a id="floraSource" target="_blank" rel="noopener noreferrer" data-icon="external-link">OGM kaynağı</a></section>
+      <section id="floraPanel" class="flora-panel" aria-live="polite" hidden><h2 id="floraTitle">Yerel flora kayıtları</h2><p id="floraNote"></p><p id="floraScope" hidden></p><div id="floraList"></div><a id="floraSource" target="_blank" rel="noopener noreferrer" data-icon="external-link">OGM kaynağı</a></section>
       <p class="source-note">İl sınırları: geoBoundaries / OSM Boundaries, CC BY-SA 2.0. Fotoğraf: OpenAerialMap / Open Imagery Network, CC BY 4.0.</p>
     </aside>
     <section class="workspace">
@@ -87,6 +87,11 @@
       </section>
     </section>
   </main>
+  <dialog id="floraDialog" class="flora-dialog" aria-labelledby="floraDialogTitle">
+    <div class="flora-dialog-head"><h2 id="floraDialogTitle"></h2><form method="dialog"><button class="flora-dialog-close" type="submit" aria-label="Kapat" data-icon="x"></button></form></div>
+    <div id="floraDialogImage" class="flora-dialog-image"></div>
+    <div id="floraDialogBody" class="flora-dialog-body"></div>
+  </dialog>
   <script src="/assets/vendor/leaflet/leaflet.js"></script>
   <script src="/assets/icons.js" defer></script>
   <script src="/assets/app.js" defer></script>

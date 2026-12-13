@@ -57,8 +57,10 @@ document.addEventListener('click', event => {
 const greeningMethod = document.querySelector('#greeningPanel > .source-note');
 addInfo(document.getElementById('floraPanel'), 'Flora kayıtları', [
   'Kayıtlar il düzeyindedir. Tekil gözlemler yerel yetişme koşullarını, doğal yayılışı veya dikim uygunluğunu kanıtlamaz.',
-  'Kayıtların kapsamı, doğrulama durumu ve kaynak bağlantıları listede gösterilir.'
+  'Kayıtların kapsamı, doğrulama durumu ve kaynak bağlantıları listede gösterilir.',
+  document.getElementById('floraScope')
 ]);
+document.getElementById('floraScope').hidden = false;
 addInfo(document.getElementById('greeningPanel'), 'Ağaçlandırma önceliği', [
   greeningMethod,
   'Puan, ağaç açığına %70 ve yapılaşma göstergesine %30 ağırlık veren, kalibre edilmemiş bir tarama göstergesidir. %30 referansı her bölgede kesin dikim hedefi değildir.'
