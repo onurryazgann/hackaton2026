@@ -12,6 +12,17 @@
       "scientific_name": "Acanthus hirsutus",
       "reference_only": true
     },
+    "acer campestre": {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/604493494/original.jpg",
+      "source": "https://www.gbif.org/occurrence/5938115504",
+      "author": "Mary E. Macaulay, P.Eng.",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "provider": "GBIF",
+      "path": "flora_photos/e1b644e0e539b681.webp",
+      "scientific_name": "Acer campestre",
+      "reference_only": true
+    },
     "acer negundo": {
       "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/605493380/original.jpg",
       "source": "https://www.gbif.org/occurrence/5938352834",
@@ -21,6 +32,17 @@
       "provider": "GBIF",
       "path": "flora_photos/5036bfbd0dcd6022.webp",
       "scientific_name": "Acer negundo",
+      "reference_only": true
+    },
+    "acer platanoides": {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/606190959/original.jpg",
+      "source": "https://www.gbif.org/occurrence/6129831576",
+      "author": "Aaron W.",
+      "license": "CC0 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "provider": "GBIF",
+      "path": "flora_photos/9f06041cddf902a9.webp",
+      "scientific_name": "Acer platanoides",
       "reference_only": true
     },
     "ailanthus altissima": {
@@ -263,6 +285,17 @@
       "provider": "GBIF",
       "path": "flora_photos/69be13f54fddcb7b.webp",
       "scientific_name": "Carpinus betulus",
+      "reference_only": true
+    },
+    "celtis australis": {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/625775732/original.jpg",
+      "source": "https://www.gbif.org/occurrence/6185609778",
+      "author": "Nicolas Olejnik",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "provider": "GBIF",
+      "path": "flora_photos/f513574df487e487.webp",
+      "scientific_name": "Celtis australis",
       "reference_only": true
     },
     "centaurea iberica": {
@@ -1563,6 +1596,17 @@
       "scientific_name": "Thymus kotschyanus",
       "reference_only": true
     },
+    "tilia tomentosa": {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/648454369/original.jpg",
+      "source": "https://www.gbif.org/occurrence/6234473546",
+      "author": "betsyyyy",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "provider": "GBIF",
+      "path": "flora_photos/e95c66ebf5a49795.webp",
+      "scientific_name": "Tilia tomentosa",
+      "reference_only": true
+    },
     "trifolium repens": {
       "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/282857711/original.jpeg",
       "source": "https://www.gbif.org/occurrence/4137672831",
@@ -1774,8 +1818,8 @@
     }
   },
   "coverage": {
-    "identified_names": 171,
-    "photos": 161,
+    "identified_names": 175,
+    "photos": 165,
     "unidentified_entries": 36
   }
 }
