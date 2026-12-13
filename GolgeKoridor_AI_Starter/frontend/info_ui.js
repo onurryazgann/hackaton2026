@@ -117,6 +117,16 @@ modeLine.className = 'analysis-mode-line';
 modeLine.hidden = true;
 document.getElementById('message').after(modeLine);
 
+// Clear only per-analysis content; the scientific method, sources and limits remain.
+window.resetAnalysisInfo = function () {
+  modeLine.hidden = true;
+  modeLine.textContent = '';
+  grid.replaceChildren();
+  comparison.replaceChildren();
+  greeningReason.textContent = '';
+  document.querySelectorAll('.info-holder.is-open').forEach(closeInfo);
+};
+
 window.renderGreeningCard = function (data) {
   const regional = data.mode === 'regional_10m';
   modeLine.hidden = false;

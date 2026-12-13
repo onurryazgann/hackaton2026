@@ -10,7 +10,7 @@ test('Google satellite keeps the selected AOI and displays only licensed analysi
     if (!elements.has(id)) elements.set(id, {
       hidden:false, checked:true, value:'60', listeners:{}, classList:{add(){},remove(){},toggle(){}},
       addEventListener(event,callback){this.listeners[event]=callback},
-      before(){}, replaceChildren(){}, append(){}, setAttribute(){},
+      before(){}, replaceChildren(...children){this.textContent=children.join('')}, append(){}, setAttribute(){},
       closest(){return element('frame')}
     });
     return elements.get(id);
@@ -100,10 +100,20 @@ test('Google satellite keeps the selected AOI and displays only licensed analysi
   assert.equal(overlays.at(-1).opacity,.25);
   element('showOverlay').checked=false;element('showOverlay').listeners.change();
   assert.equal(overlays.at(-1).map,null);
+  assert.match(element('googleMapNote').textContent,/AI maskesi gösteriliyor/);
   context.window.onGoogleAnalysisReset();
+  assert.match(element('googleMapNote').textContent,/Yeni alan seçin/);
+  assert.doesNotMatch(element('googleMapNote').textContent,/AI maskesi gösteriliyor/);
   assert.equal(overlays.at(-2).map,null);
   assert.equal(lines.at(-1).map,null);
   assert.equal(circles.at(-1).map,null);
+
+  // A regional result must also be cleared without leaving its old status text.
+  context.window.onGoogleAnalysisReady({...result,mode:'regional_10m',rgb_url:null});
+  assert.match(element('googleMapNote').textContent,/sınıflama gösteriliyor/);
+  context.window.onGoogleAnalysisReset();
+  assert.doesNotMatch(element('googleMapNote').textContent,/sınıflama gösteriliyor/);
+  assert.match(element('googleMapNote').textContent,/Yeni alan seçin/);
 
   // Google clicks feed the same shared vertex list; a completed AOI renders as a polygon.
   context.drawing=true;context.drawingMode='polygon';
